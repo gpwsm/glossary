@@ -1,0 +1,126 @@
+{
+  "version": 2,
+  "nextId": 11,
+  "objects": [
+    {
+      "id": "p1",
+      "kind": "point",
+      "inputs": [],
+      "params": {
+        "coords": [
+          -2,
+          0,
+          -2
+        ]
+      },
+      "name": "A"
+    },
+    {
+      "id": "p2",
+      "kind": "point",
+      "inputs": [],
+      "params": {
+        "coords": [
+          2,
+          0,
+          -2
+        ]
+      },
+      "name": "B"
+    },
+    {
+      "id": "p3",
+      "kind": "point",
+      "inputs": [],
+      "params": {
+        "coords": [
+          0,
+          0,
+          2
+        ]
+      },
+      "name": "C"
+    },
+    {
+      "id": "p4",
+      "kind": "point",
+      "inputs": [],
+      "params": {
+        "coords": [
+          1,
+          2,
+          1
+        ]
+      },
+      "name": "P"
+    },
+    {
+      "id": "p5",
+      "kind": "point",
+      "inputs": [],
+      "params": {
+        "coords": [
+          -2,
+          2,
+          0
+        ]
+      },
+      "name": "L"
+    },
+    {
+      "id": "p6",
+      "kind": "point",
+      "inputs": [],
+      "params": {
+        "coords": [
+          -3,
+          0,
+          0
+        ]
+      },
+      "name": "M"
+    },
+    {
+      "kind": "plane",
+      "name": "α",
+      "id": "plane7",
+      "inputs": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "params": {}
+    },
+    {
+      "kind": "line",
+      "name": "LM",
+      "id": "line8",
+      "inputs": [
+        "p5",
+        "p6"
+      ],
+      "params": {}
+    },
+    {
+      "kind": "segment",
+      "name": "AP",
+      "id": "segment9",
+      "inputs": [
+        "p1",
+        "p4"
+      ],
+      "params": {}
+    },
+    {
+      "kind": "projParallel",
+      "name": "Q",
+      "id": "projParallel10",
+      "inputs": [
+        "p4",
+        "plane7",
+        "line8"
+      ],
+      "params": {}
+    }
+  ]
+}

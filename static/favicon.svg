@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="8" fill="#f3f8ff"/>
+  <g stroke="#0052b7" stroke-width="2" fill="none">
+    <ellipse cx="16" cy="16" rx="13" ry="6" transform="rotate(-42 16 16)"/>
+    <ellipse cx="16" cy="16" rx="13" ry="6" transform="rotate(42 16 16)"/>
+  </g>
+  <circle r="2.8" cx="16" cy="16" fill="#0052b7"/>
+</svg>

@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Поиск (Физика) — Глоссарий</title>
+<meta name="description" content="Поиск по терминам и конспектам.">
+<link rel="icon" type="image/svg+xml" href="/glossary/static/favicon.svg">
+<link rel="canonical" href="/glossary/search/">
+
+<meta property="og:site_name" content="Глоссарий">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Поиск — Глоссарий">
+<meta property="og:description" content="Поиск по терминам и конспектам.">
+<meta property="og:url" content="https://gpwsm.github.io/glossary/search">
+<meta property="og:image" content="https://gpwsm.github.io/glossary/static/share-glossary.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Глоссарий по физике и геометрии">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Math&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var allowed = {
+    "source-serif": 1, "noto-serif": 1, "pt-serif": 1, "literata": 1,
+    "plex": 1, "merriweather": 1, "source-sans": 1
+  };
+  var fontUrls = {
+    "noto-serif": "https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "pt-serif": "https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap",
+    "literata": "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap",
+    "plex": "https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "merriweather": "https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap",
+    "source-sans": "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+  };
+  window.glossaryEnsureFont = function (key) {
+    var href = fontUrls[key];
+    if (!href || document.querySelector('link[data-gfont="' + key + '"]')) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.setAttribute("data-gfont", key);
+    document.head.appendChild(link);
+  };
+  try {
+    var v = localStorage.getItem("glossary-font");
+    if (allowed[v]) {
+      document.documentElement.setAttribute("data-font", v);
+      if (localStorage.getItem("glossary-glass") === "off") window.glossaryEnsureFont(v);
+    }
+    var theme = localStorage.getItem("glossary-theme");
+    if (localStorage.getItem("glossary-pattern") === "on") document.documentElement.dataset.pattern = "on";
+    var glassOn = localStorage.getItem("glossary-glass") !== "off";
+    if (glassOn) {
+      document.documentElement.dataset.glass = "on";
+      document.documentElement.dataset.glassVersion = "refraction";
+      document.documentElement.dataset.theme = "light";
+    }
+    var accent = localStorage.getItem("glossary-accent");
+    if (theme === "light" || glassOn) document.documentElement.dataset.theme = "light";
+    if (["amber", "blue", "green", "violet"].includes(accent)) {
+      document.documentElement.dataset.accent = accent;
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --font-sans: "Work Sans", sans-serif;
+    --font-serif: "Source Serif 4", "Noto Sans Math", Georgia, serif;
+    --ink: #1B1D22;
+    --surface: #24262C;
+    --surface-2: #2C2E35;
+    --line: #3A3C43;
+    --paper: #EFE9DD;
+    --paper-line: #DAD2C0;
+    --text: #EDEAE1;
+    --text-dim: #9C978A;
+    --amber: #E3A548;
+    --amber-dim: #7A5A2C;
+    --teal: #4E9E86;
+    --terracotta: #C1614B;
+  }
+  html[data-font="noto-serif"] { --font-serif: "Noto Serif", "Noto Sans Math", serif; }
+  html[data-font="pt-serif"] { --font-serif: "PT Serif", "Noto Sans Math", serif; }
+  html[data-font="literata"] { --font-serif: "Literata", "Noto Sans Math", serif; }
+  html[data-font="plex"] { --font-serif: "IBM Plex Serif", "Noto Sans Math", serif; }
+  html[data-font="merriweather"] { --font-serif: "Merriweather", "Noto Sans Math", serif; }
+  html[data-font="source-sans"] { --font-serif: "Source Sans 3", "Noto Sans Math", sans-serif; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  .serif { font-family: var(--font-serif); }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+  header.site {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 20px;
+    margin-bottom: 8px;
+  }
+  .font-pick select {
+    width: auto;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 5px 8px;
+    cursor: pointer;
+  }
+  .font-pick select:focus { outline: none; border-color: var(--amber-dim); }
+  input, textarea {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 3px;
+    padding: 9px 11px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    width: 100%;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--amber-dim); }
+  label { display: block; font-size: 12px; color: var(--text-dim); margin: 14px 0 5px; }
+  button, .btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  button:hover, .btn:hover { border-color: var(--text-dim); text-decoration: none; }
+  button.primary, .btn.primary { background: var(--amber); border-color: var(--amber); color: #24170a; }
+  button.primary:hover { background: #edb35f; }
+  button.danger { color: var(--terracotta); }
+  button.ghost { background: none; border: none; color: var(--text-dim); padding: 4px 8px; }
+  .muted { color: var(--text-dim); }
+  .mono { font-variant-numeric: tabular-nums; }
+
+  /* ——— public motion ——— */
+  body.public {
+    background:
+      radial-gradient(900px 480px at 12% -10%, rgba(227,165,72,.08), transparent 55%),
+      radial-gradient(700px 420px at 110% 8%, rgba(78,158,134,.07), transparent 50%),
+      var(--ink);
+  }
+  body.public::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+    opacity: .55;
+    animation: grain 8s steps(6) infinite;
+  }
+  body.public > .wrap { position: relative; z-index: 1; }
+  body.public .brand span {
+    display: inline-block;
+    animation: pulse-dot 2.8s ease-in-out infinite;
+  }
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 8px 18px 16px;
+    border-left: 3px solid var(--accent, var(--amber));
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: background .3s ease, padding-left .35s cubic-bezier(.22,1,.36,1), border-color .3s ease;
+  }
+  .topic-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent, var(--amber)) 16%, transparent), transparent);
+    transition: width .4s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link { display: block; text-decoration: none; color: inherit; }
+  a.topic-link:hover { text-decoration: none; }
+  a.topic-link:hover .topic-row {
+    padding-left: 22px;
+    background: var(--surface);
+  }
+  a.topic-link:hover .topic-row::before { width: 100%; }
+  a.topic-link:hover .topic-name { color: var(--paper); }
+  .topic-name { font-size: 19px; color: var(--text); font-weight: 600; transition: color .25s ease, transform .35s cubic-bezier(.22,1,.36,1); }
+  a.topic-link:hover .topic-name { transform: translateX(2px); }
+  .topic-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link:hover .topic-arrow { opacity: 1; transform: translateX(0); }
+
+  .term-row {
+    padding: 18px 4px 18px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background .3s ease, padding-left .35s ease, border-color .3s ease;
+    border-radius: 2px;
+  }
+  .term-row:hover {
+    padding-left: 10px;
+    background: linear-gradient(90deg, rgba(227,165,72,.07), transparent 70%);
+    border-color: var(--amber-dim);
+  }
+  .term-word {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--amber);
+    display: inline-block;
+    transition: letter-spacing .35s ease, color .25s ease;
+  }
+  .term-row:hover .term-word { letter-spacing: .02em; color: #edb35f; }
+  .term-def { font-size: 16px; margin-top: 6px; color: var(--text); white-space: pre-wrap; text-transform: none; }
+  .preserve-lines { white-space: pre-wrap; text-transform: none; }
+  .term-ex { font-size: 14px; margin-top: 8px; color: var(--text-dim); font-style: italic; }
+  .math-inline {
+    display: inline;
+    white-space: normal;
+    vertical-align: baseline;
+  }
+  .math-block {
+    display: block;
+    margin: 0.35em 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  /* в карточках/определениях не раздувать высоту */
+  .term-def .math-block,
+  .term-ex .math-block,
+  .term-word .math-block,
+  .face .math-block,
+  .preserve-lines .math-block {
+    display: inline;
+    margin: 0 0.15em;
+    text-align: inherit;
+    overflow: visible;
+  }
+  .katex { font-size: 1.05em; color: inherit; }
+  .katex-display { margin: 0.35em 0; overflow-x: auto; overflow-y: hidden; }
+  .katex-display > .katex { text-align: center; }
+  .term-def .katex-display,
+  .term-ex .katex-display,
+  .face .katex-display {
+    display: inline-block;
+    margin: 0.1em 0;
+    text-align: left;
+  }
+  .face .katex, .term-def .katex, .term-ex .katex { color: inherit; }
+
+  .empty-state { animation: rise .7s cubic-bezier(.22,1,.36,1) .1s both; }
+  .btn.primary, button.primary {
+    transition: background .2s ease, transform .2s ease, box-shadow .25s ease;
+  }
+  body.public .btn.primary:hover, body.public button.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(227,165,72,.22);
+  }
+  body.public .btn.primary:active, body.public button.primary:active { transform: translateY(0); }
+
+  a.realm-switch, a.realm-cta {
+    border-color: #C1614B;
+    color: #E8C4B8;
+  }
+  a.realm-cta {
+    background: rgba(193, 97, 75, 0.14);
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(193, 97, 75, 0.45);
+    font-size: 14px;
+    color: #EFE9DD;
+  }
+  a.realm-cta:hover { border-color: #C1614B; background: rgba(193, 97, 75, 0.22); text-decoration: none; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.85); }
+  }
+  @keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-1%, 1%); }
+    40% { transform: translate(1%, -1%); }
+    60% { transform: translate(-1%, -1%); }
+    80% { transform: translate(1%, 1%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.public::before, body.public .brand span { animation: none; }
+    .hero-block, .topic-row, .term-row, .empty-state {
+      animation: none;
+    }
+    .topic-row, .term-row, .topic-name, .topic-arrow, a.topic-link:hover .topic-row { transition: none; }
+  }
+
+  /* Reading layout refinement */
+  :root { --text-dim: #bbb5a8; }
+  .font-pick select { min-height:36px; border-radius:8px; }
+  input, textarea, button, .btn { border-radius:10px; }
+  input:not([type="hidden"]), button, .btn { min-height:44px; }
+  .search-form { display:flex; gap:10px; align-items:stretch; }
+  .search-form input { flex:1; min-width:0; }
+  .search-form button { flex:none; }
+  .topic-list { display:grid; gap:10px; padding-block:10px; }
+  .topic-row { background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent,var(--amber)); border-radius:12px; padding:18px; }
+  .topic-name { line-height:1.4; overflow-wrap:anywhere; }
+  .term-row { padding-block:22px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+  body.public::before, body.public .brand span { animation:none; }
+  @media(max-width:480px) {
+    .wrap { padding-inline:16px; }
+    .topic-row { gap:10px; padding:15px 12px; }
+    .topic-name { font-size:19px; }
+    .topic-arrow { display:none; }
+  }
+
+</style>
+<link rel="stylesheet" href="/glossary/static/katex/katex.min.css">
+
+<link rel="stylesheet" href="/glossary/static/search-suggest.css?v=2">
+
+<link rel="stylesheet" href="/glossary/static/blocks.css?v=3">
+<link rel="stylesheet" href="/glossary/static/appearance.css?v=6">
+<link rel="stylesheet" href="/glossary/static/site-header.css?v=6">
+<link rel="stylesheet" href="/glossary/static/liquid-glass.css?v=10">
+<link rel="stylesheet" href="/glossary/static/crystal-v4/glass.css">
+<script type="module">
+  const html = document.documentElement;
+  const observe = new MutationObserver(enableCrystal);
+  function enableCrystal() {
+    if (html.dataset.glass === 'on' && html.dataset.glassVersion === 'refraction') {
+      observe.disconnect();
+      import('/glossary/static/crystal-v4/glass.js').catch(() => observe.observe(html, options));
+    }
+  }
+  const options = {attributes:true, attributeFilter:['data-glass','data-glass-version']};
+  observe.observe(html, options);
+  enableCrystal();
+</script>
+</head>
+<body class="public">
+<a class="skip-content" href="#main-content">К содержанию</a>
+
+
+
+<header class="site-header">
+  
+  
+  <div class="site-header__inner">
+    <a href="/glossary/" class="site-header__brand">Глоссарий<span>.</span></a>
+    <details class="compact-menu site-header__menu" name="header-menu">
+      <summary>Меню</summary>
+      <div class="compact-menu__panel">
+       <div class="site-header__menu-content">
+        <nav class="site-header__nav" aria-label="Разделы сайта">
+          
+          
+          <a href="/glossary/physics/" aria-current="true">Физика</a>
+          <a href="/glossary/geom/">Геометрия</a>
+        </nav>
+        
+       </div>
+      </div>
+    </details>
+    <details class="appearance site-header__appearance" name="header-menu">
+      <summary title="Оформление" aria-label="Оформление">◐</summary>
+      <div class="appearance-panel">
+       <div class="appearance-panel__content">
+        <p class="appearance-panel__title">Оформление</p>
+        <label class="pattern-option glass-option" for="site-glass">
+          <span><strong>Liquid Glass</strong><small>Стеклянные панели и переходы</small></span>
+          <input id="site-glass" type="checkbox" role="switch" aria-label="Liquid Glass">
+        </label>
+        <p class="glass-override-note" id="glass-override-note" hidden>Liquid Glass использует свой набор цветов и шрифтов.</p>
+        <fieldset><legend>Тема</legend>
+          <div class="theme-track">
+            <input type="range" min="0" max="1" step="1" id="theme-slide" aria-label="Тема">
+            <span>Светлая</span><span>Тёмная</span>
+          </div>
+        </fieldset>
+        <fieldset><legend>Шрифт текста</legend>
+          <div class="font-wheel">
+            <button type="button" data-step="-1" aria-label="Предыдущий шрифт">‹</button>
+            <output id="style-font" aria-live="polite"></output>
+            <button type="button" data-step="1" aria-label="Следующий шрифт">›</button>
+          </div>
+          <input id="font-slide" type="range" min="0" max="6" step="1" aria-label="Шрифт текста">
+        </fieldset>
+        <fieldset><legend>Акцентный цвет</legend><div class="swatches">
+          
+          <label title="Янтарный" style="--swatch:#e3a548"><input type="radio" name="style-accent" value="amber" aria-label="Янтарный"><span aria-hidden="true"></span></label>
+          
+          <label title="Синий" style="--swatch:#78adf2"><input type="radio" name="style-accent" value="blue" aria-label="Синий"><span aria-hidden="true"></span></label>
+          
+          <label title="Зелёный" style="--swatch:#79bfa1"><input type="radio" name="style-accent" value="green" aria-label="Зелёный"><span aria-hidden="true"></span></label>
+          
+          <label title="Сиреневый" style="--swatch:#bd99ed"><input type="radio" name="style-accent" value="violet" aria-label="Сиреневый"><span aria-hidden="true"></span></label>
+          
+        </div></fieldset>
+        <label class="pattern-option" for="site-pattern">Фоновый узор<input id="site-pattern" type="checkbox" role="switch"></label>
+       </div>
+      </div>
+    </details>
+  </div>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+
+
+
+
+
+<div class="hero-block" style="padding: 36px 0 22px;">
+  <a href="/glossary/physics/" class="back-link">&larr; физика</a>
+  <h1 class="serif" style="font-size: 28px; font-weight: 600; margin: 10px 0 14px;">
+    Поиск по физике
+  </h1>
+  <form class="search-form" action="/glossary/search/" method="get" role="search" data-scope="physics" id="static-search-form">
+    <input type="hidden" name="scope" value="physics">
+    <input
+      type="search"
+      name="q"
+      value=""
+      placeholder="термин, определение, конспект…"
+      autofocus
+      autocomplete="off"
+      aria-label="Поиск по физике"
+    >
+    <button type="submit" class="primary">Найти</button>
+  </form>
+  <p class="muted" style="font-size:13px; margin:12px 0 0;">
+    
+      Ищет по терминам и конспектам физики · <a href="/glossary/search/?scope=geometry">Искать в геометрии</a>
+    
+  </p>
+</div>
+
+
+  <div id="static-search-results" aria-live="polite"></div>
+
+
+<style>
+  a.search-hit { display: block; color: inherit; text-decoration: none; }
+  a.search-hit:hover { text-decoration: none; }
+  a.search-hit:hover .term-row {
+    padding-left: 10px;
+    background: linear-gradient(90deg, rgba(227,165,72,.07), transparent 70%);
+    border-color: var(--amber-dim);
+  }
+</style>
+
+
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span class="site-footer__brand">Глоссарий.</span>
+    <nav class="site-footer__nav" aria-label="Навигация в подвале">
+      <a href="/glossary/physics/">Физика</a>
+      <a href="/glossary/geom/">Геометрия</a>
+    </nav>
+  </div>
+</footer>
+<script defer src="/glossary/static/katex/katex.min.js"></script>
+<script defer src="/glossary/static/katex/auto-render.min.js"></script>
+<script defer src="/glossary/static/style-menu.js?v=14"></script>
+<script>
+window.glossaryRenderMath = function (root) {
+  if (!window.renderMathInElement) return;
+  window.renderMathInElement(root || document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    ignoredClasses: ["no-katex"],
+    throwOnError: false,
+    strict: "ignore",
+    trust: false
+  });
+};
+document.addEventListener("DOMContentLoaded", function () {
+  window.glossaryRenderMath(document.body);
+});
+</script>
+<script src="/glossary/search/browser.js" defer></script></body>
+</html>

@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Повторение: Термодинамика — Глоссарий</title>
+<meta name="description" content="Глоссарий по физике и геометрии: термины, формулы, конспекты и 3D-песочница.">
+<link rel="icon" type="image/svg+xml" href="/glossary/static/favicon.svg">
+<link rel="canonical" href="/glossary/topics/termodinamika/quiz/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Math&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var allowed = {
+    "source-serif": 1, "noto-serif": 1, "pt-serif": 1, "literata": 1,
+    "plex": 1, "merriweather": 1, "source-sans": 1
+  };
+  var fontUrls = {
+    "noto-serif": "https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "pt-serif": "https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap",
+    "literata": "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap",
+    "plex": "https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "merriweather": "https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap",
+    "source-sans": "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+  };
+  window.glossaryEnsureFont = function (key) {
+    var href = fontUrls[key];
+    if (!href || document.querySelector('link[data-gfont="' + key + '"]')) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.setAttribute("data-gfont", key);
+    document.head.appendChild(link);
+  };
+  try {
+    var v = localStorage.getItem("glossary-font");
+    if (allowed[v]) {
+      document.documentElement.setAttribute("data-font", v);
+      if (localStorage.getItem("glossary-glass") === "off") window.glossaryEnsureFont(v);
+    }
+    var theme = localStorage.getItem("glossary-theme");
+    if (localStorage.getItem("glossary-pattern") === "on") document.documentElement.dataset.pattern = "on";
+    var glassOn = localStorage.getItem("glossary-glass") !== "off";
+    if (glassOn) {
+      document.documentElement.dataset.glass = "on";
+      document.documentElement.dataset.glassVersion = "refraction";
+      document.documentElement.dataset.theme = "light";
+    }
+    var accent = localStorage.getItem("glossary-accent");
+    if (theme === "light" || glassOn) document.documentElement.dataset.theme = "light";
+    if (["amber", "blue", "green", "violet"].includes(accent)) {
+      document.documentElement.dataset.accent = accent;
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --font-sans: "Work Sans", sans-serif;
+    --font-serif: "Source Serif 4", "Noto Sans Math", Georgia, serif;
+    --ink: #1B1D22;
+    --surface: #24262C;
+    --surface-2: #2C2E35;
+    --line: #3A3C43;
+    --paper: #EFE9DD;
+    --paper-line: #DAD2C0;
+    --text: #EDEAE1;
+    --text-dim: #9C978A;
+    --amber: #E3A548;
+    --amber-dim: #7A5A2C;
+    --teal: #4E9E86;
+    --terracotta: #C1614B;
+  }
+  html[data-font="noto-serif"] { --font-serif: "Noto Serif", "Noto Sans Math", serif; }
+  html[data-font="pt-serif"] { --font-serif: "PT Serif", "Noto Sans Math", serif; }
+  html[data-font="literata"] { --font-serif: "Literata", "Noto Sans Math", serif; }
+  html[data-font="plex"] { --font-serif: "IBM Plex Serif", "Noto Sans Math", serif; }
+  html[data-font="merriweather"] { --font-serif: "Merriweather", "Noto Sans Math", serif; }
+  html[data-font="source-sans"] { --font-serif: "Source Sans 3", "Noto Sans Math", sans-serif; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  .serif { font-family: var(--font-serif); }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+  header.site {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 20px;
+    margin-bottom: 8px;
+  }
+  .font-pick select {
+    width: auto;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 5px 8px;
+    cursor: pointer;
+  }
+  .font-pick select:focus { outline: none; border-color: var(--amber-dim); }
+  input, textarea {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 3px;
+    padding: 9px 11px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    width: 100%;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--amber-dim); }
+  label { display: block; font-size: 12px; color: var(--text-dim); margin: 14px 0 5px; }
+  button, .btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  button:hover, .btn:hover { border-color: var(--text-dim); text-decoration: none; }
+  button.primary, .btn.primary { background: var(--amber); border-color: var(--amber); color: #24170a; }
+  button.primary:hover { background: #edb35f; }
+  button.danger { color: var(--terracotta); }
+  button.ghost { background: none; border: none; color: var(--text-dim); padding: 4px 8px; }
+  .muted { color: var(--text-dim); }
+  .mono { font-variant-numeric: tabular-nums; }
+
+  /* ——— public motion ——— */
+  body.public {
+    background:
+      radial-gradient(900px 480px at 12% -10%, rgba(227,165,72,.08), transparent 55%),
+      radial-gradient(700px 420px at 110% 8%, rgba(78,158,134,.07), transparent 50%),
+      var(--ink);
+  }
+  body.public::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+    opacity: .55;
+    animation: grain 8s steps(6) infinite;
+  }
+  body.public > .wrap { position: relative; z-index: 1; }
+  body.public .brand span {
+    display: inline-block;
+    animation: pulse-dot 2.8s ease-in-out infinite;
+  }
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 8px 18px 16px;
+    border-left: 3px solid var(--accent, var(--amber));
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: background .3s ease, padding-left .35s cubic-bezier(.22,1,.36,1), border-color .3s ease;
+  }
+  .topic-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent, var(--amber)) 16%, transparent), transparent);
+    transition: width .4s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link { display: block; text-decoration: none; color: inherit; }
+  a.topic-link:hover { text-decoration: none; }
+  a.topic-link:hover .topic-row {
+    padding-left: 22px;
+    background: var(--surface);
+  }
+  a.topic-link:hover .topic-row::before { width: 100%; }
+  a.topic-link:hover .topic-name { color: var(--paper); }
+  .topic-name { font-size: 19px; color: var(--text); font-weight: 600; transition: color .25s ease, transform .35s cubic-bezier(.22,1,.36,1); }
+  a.topic-link:hover .topic-name { transform: translateX(2px); }
+  .topic-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link:hover .topic-arrow { opacity: 1; transform: translateX(0); }
+
+  .term-row {
+    padding: 18px 4px 18px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background .3s ease, padding-left .35s ease, border-color .3s ease;
+    border-radius: 2px;
+  }
+  .term-row:hover {
+    padding-left: 10px;
+    background: linear-gradient(90deg, rgba(227,165,72,.07), transparent 70%);
+    border-color: var(--amber-dim);
+  }
+  .term-word {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--amber);
+    display: inline-block;
+    transition: letter-spacing .35s ease, color .25s ease;
+  }
+  .term-row:hover .term-word { letter-spacing: .02em; color: #edb35f; }
+  .term-def { font-size: 16px; margin-top: 6px; color: var(--text); white-space: pre-wrap; text-transform: none; }
+  .preserve-lines { white-space: pre-wrap; text-transform: none; }
+  .term-ex { font-size: 14px; margin-top: 8px; color: var(--text-dim); font-style: italic; }
+  .math-inline {
+    display: inline;
+    white-space: normal;
+    vertical-align: baseline;
+  }
+  .math-block {
+    display: block;
+    margin: 0.35em 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  /* в карточках/определениях не раздувать высоту */
+  .term-def .math-block,
+  .term-ex .math-block,
+  .term-word .math-block,
+  .face .math-block,
+  .preserve-lines .math-block {
+    display: inline;
+    margin: 0 0.15em;
+    text-align: inherit;
+    overflow: visible;
+  }
+  .katex { font-size: 1.05em; color: inherit; }
+  .katex-display { margin: 0.35em 0; overflow-x: auto; overflow-y: hidden; }
+  .katex-display > .katex { text-align: center; }
+  .term-def .katex-display,
+  .term-ex .katex-display,
+  .face .katex-display {
+    display: inline-block;
+    margin: 0.1em 0;
+    text-align: left;
+  }
+  .face .katex, .term-def .katex, .term-ex .katex { color: inherit; }
+
+  .empty-state { animation: rise .7s cubic-bezier(.22,1,.36,1) .1s both; }
+  .btn.primary, button.primary {
+    transition: background .2s ease, transform .2s ease, box-shadow .25s ease;
+  }
+  body.public .btn.primary:hover, body.public button.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(227,165,72,.22);
+  }
+  body.public .btn.primary:active, body.public button.primary:active { transform: translateY(0); }
+
+  a.realm-switch, a.realm-cta {
+    border-color: #C1614B;
+    color: #E8C4B8;
+  }
+  a.realm-cta {
+    background: rgba(193, 97, 75, 0.14);
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(193, 97, 75, 0.45);
+    font-size: 14px;
+    color: #EFE9DD;
+  }
+  a.realm-cta:hover { border-color: #C1614B; background: rgba(193, 97, 75, 0.22); text-decoration: none; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.85); }
+  }
+  @keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-1%, 1%); }
+    40% { transform: translate(1%, -1%); }
+    60% { transform: translate(-1%, -1%); }
+    80% { transform: translate(1%, 1%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.public::before, body.public .brand span { animation: none; }
+    .hero-block, .topic-row, .term-row, .empty-state {
+      animation: none;
+    }
+    .topic-row, .term-row, .topic-name, .topic-arrow, a.topic-link:hover .topic-row { transition: none; }
+  }
+
+  /* Reading layout refinement */
+  :root { --text-dim: #bbb5a8; }
+  .font-pick select { min-height:36px; border-radius:8px; }
+  input, textarea, button, .btn { border-radius:10px; }
+  input:not([type="hidden"]), button, .btn { min-height:44px; }
+  .search-form { display:flex; gap:10px; align-items:stretch; }
+  .search-form input { flex:1; min-width:0; }
+  .search-form button { flex:none; }
+  .topic-list { display:grid; gap:10px; padding-block:10px; }
+  .topic-row { background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent,var(--amber)); border-radius:12px; padding:18px; }
+  .topic-name { line-height:1.4; overflow-wrap:anywhere; }
+  .term-row { padding-block:22px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+  body.public::before, body.public .brand span { animation:none; }
+  @media(max-width:480px) {
+    .wrap { padding-inline:16px; }
+    .topic-row { gap:10px; padding:15px 12px; }
+    .topic-name { font-size:19px; }
+    .topic-arrow { display:none; }
+  }
+
+</style>
+<link rel="stylesheet" href="/glossary/static/katex/katex.min.css">
+
+<style>
+  .stage { padding: 26px 0 60px; }
+  .quiz-top { display:flex; align-items:center; justify-content:space-between; gap:16px; animation: rise .6s cubic-bezier(.22,1,.36,1) both; }
+  .progress-track { flex:1; height:4px; background: var(--line); border-radius: 2px; margin: 0 18px; overflow:hidden; }
+  .progress-fill {
+    height:100%; background: linear-gradient(90deg, var(--teal), #7bc4ae);
+    width:0%; transition: width .55s cubic-bezier(.22,1,.36,1);
+    box-shadow: 0 0 12px rgba(78,158,134,.55);
+  }
+  .card-scene {
+    perspective: 1600px;
+    perspective-origin: 50% 42%;
+    margin: 40px auto 0;
+    max-width: 520px;
+  }
+  .card-spinner {
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .card {
+    position: relative; height: 320px; cursor: pointer;
+    transform-style: preserve-3d;
+  }
+  .card-flip {
+    position: relative; height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .55s cubic-bezier(.4,.2,.2,1);
+  }
+  .card.flipped .card-flip { transform: rotateY(180deg); }
+  .card.enter { animation: card-in .5s cubic-bezier(.22,1,.36,1) both; }
+  .card.leave-know { animation: card-out-know .38s cubic-bezier(.4,0,.7,.2) both; pointer-events: none; }
+  .card.leave-learn { animation: card-out-learn .42s cubic-bezier(.4,0,.7,.2) both; pointer-events: none; }
+
+  /* крутим отдельный слой — perspective на родителе остаётся (фикс для ПК) */
+  .card-scene.spinning .card-spinner {
+    animation: spin-chaos 1.05s linear infinite !important;
+    transform-style: preserve-3d;
+    transform-origin: 50% 50%;
+  }
+  .card-scene.spinning .card {
+    transform-style: preserve-3d;
+  }
+  .card-scene.spinning .card-flip {
+    transition: none !important;
+  }
+  .card-scene.spinning .face {
+    box-shadow:
+      0 0 50px rgba(227,165,72,.55),
+      0 0 24px rgba(255,64,129,.25),
+      0 18px 40px rgba(0,0,0,.28);
+  }
+  .spin-caption {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--amber);
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .spin-caption.on { opacity: 1; animation: hint-pulse 1.2s ease-in-out infinite; }
+
+  /* ——— festive disco ——— */
+  .party-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 40;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .45s ease, visibility .45s ease;
+    overflow: hidden;
+  }
+  .party-layer.on {
+    opacity: 1;
+    visibility: visible;
+  }
+  .party-glow {
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255,64,129,.22), transparent 42%),
+      radial-gradient(circle at 80% 25%, rgba(68,138,255,.22), transparent 40%),
+      radial-gradient(circle at 50% 80%, rgba(227,165,72,.2), transparent 45%),
+      radial-gradient(circle at 70% 60%, rgba(78,158,134,.18), transparent 40%);
+    animation: party-hue 4s ease-in-out infinite alternate;
+  }
+  .party-spots span {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    filter: blur(18px);
+    opacity: .55;
+    animation: spot-dance 2.4s ease-in-out infinite alternate;
+  }
+  .party-spots span:nth-child(1) { left: 8%; top: 18%; background: #ff4081; animation-delay: 0s; }
+  .party-spots span:nth-child(2) { right: 10%; top: 22%; background: #448aff; animation-delay: .4s; width: 90px; height: 90px; }
+  .party-spots span:nth-child(3) { left: 18%; bottom: 16%; background: #e3a548; animation-delay: .8s; width: 140px; height: 140px; }
+  .party-spots span:nth-child(4) { right: 16%; bottom: 20%; background: #4e9e86; animation-delay: 1.1s; }
+  .party-spots span:nth-child(5) { left: 45%; top: 8%; background: #c1614b; animation-delay: .2s; width: 70px; height: 70px; }
+
+  .disco-wrap {
+    position: absolute;
+    top: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 220px;
+    z-index: 41;
+    perspective: 800px;
+  }
+  .disco-chain {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    height: 36px;
+    margin-bottom: 2px;
+  }
+  .disco-chain i {
+    display: block;
+    width: 11px;
+    height: 14px;
+    border: 2px solid #c2bbb0;
+    border-radius: 50%;
+    margin-top: -6px;
+    box-shadow: inset 0 0 2px rgba(255,255,255,.35);
+  }
+  .disco-chain i:first-child { margin-top: 0; width: 9px; height: 11px; }
+  .disco-ball {
+    width: 148px;
+    height: 148px;
+    margin: 0 auto;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: disco-spin 2.6s linear infinite !important;
+  }
+  .disco-ball-core {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 28% 22%, rgba(255,255,255,.98) 0 6%, transparent 22%),
+      radial-gradient(circle at 68% 30%, rgba(255,180,210,.35), transparent 35%),
+      radial-gradient(circle at 40% 75%, rgba(160,210,255,.28), transparent 40%),
+      radial-gradient(circle at 50% 50%, #dce3ea, #8b95a2 55%, #3a424c 100%);
+    box-shadow:
+      inset -18px -22px 32px rgba(0,0,0,.5),
+      inset 14px 16px 26px rgba(255,255,255,.32),
+      0 8px 28px rgba(0,0,0,.35),
+      0 0 42px rgba(227,165,72,.45),
+      0 0 80px rgba(68,138,255,.25);
+  }
+  .disco-facets {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    gap: 1.5px;
+    padding: 8px;
+    border-radius: 50%;
+    overflow: hidden;
+    animation: disco-tiles-shift 1.8s linear infinite;
+  }
+  .disco-facets b {
+    display: block;
+    border-radius: 1.5px;
+    background: linear-gradient(145deg, var(--a, #f4f7fb), var(--b, #7d8794));
+    box-shadow:
+      inset 0 0 0 0.5px rgba(255,255,255,.35),
+      inset -1px -1px 2px rgba(0,0,0,.2);
+    opacity: .95;
+  }
+  .disco-ball-shine {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 28% 22%, rgba(255,255,255,.85), transparent 26%),
+      radial-gradient(circle at 72% 78%, rgba(255,64,129,.2), transparent 30%);
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  .disco-ball-beams {
+    position: absolute;
+    inset: -28px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0 35deg,
+      rgba(255,64,129,.45) 35deg 48deg,
+      transparent 48deg 110deg,
+      rgba(68,138,255,.4) 110deg 128deg,
+      transparent 128deg 200deg,
+      rgba(227,165,72,.5) 200deg 220deg,
+      transparent 220deg 290deg,
+      rgba(78,158,134,.35) 290deg 305deg,
+      transparent 305deg 360deg
+    );
+    filter: blur(7px);
+    animation: disco-beams 2.2s linear infinite;
+    z-index: -1;
+  }
+  .disco-sparkles i {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px #fff;
+    animation: spark-pop 1.6s ease-in-out infinite;
+    opacity: 0;
+  }
+
+  .fake-stop {
+    position: fixed;
+    z-index: 60;
+    pointer-events: auto;
+    min-width: 96px;
+    padding: 12px 20px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .02em;
+    color: #24170a;
+    background: var(--amber);
+    border: 2px solid #edb35f;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 8px 28px rgba(227,165,72,.4);
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    display: none;
+    left: 50%;
+    top: 70%;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  .fake-stop.on { display: block; }
+  .fake-stop.flee {
+    transition: left .15s cubic-bezier(.2,.85,.2,1), top .15s cubic-bezier(.2,.85,.2,1), transform .15s ease;
+  }
+  .fake-stop.chaos {
+    transition: left .32s cubic-bezier(.34,1.45,.64,1), top .32s cubic-bezier(.34,1.45,.64,1), transform .32s ease;
+  }
+  .fake-stop.tease {
+    background: var(--terracotta);
+    border-color: #d97864;
+    color: #fff;
+  }
+  .face {
+    position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    background: var(--paper); border: 1px solid var(--paper-line); border-radius: 4px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding: 28px 32px 36px; color: #2A2620;
+    box-shadow: 0 18px 40px rgba(0,0,0,.28);
+    transition: box-shadow .35s ease;
+    transform: rotateY(0deg);
+  }
+  .card:hover .face { box-shadow: 0 22px 48px rgba(0,0,0,.38); }
+  .face.back { transform: rotateY(180deg); }
+  .face .inner { max-height: 100%; overflow: auto; width: 100%; }
+  .face .term { font-family: var(--font-serif); font-weight:600; font-size: 28px; }
+  .face .def { font-family: var(--font-serif); font-size: 18px; line-height:1.5; white-space:pre-wrap; text-transform:none; color: var(--ink); }
+  .face .example { font-family: var(--font-serif); font-size: 14px; font-style: italic; color: #6b6455; margin-top: 10px; }
+  .face .example .katex, .face .def .katex { font-style: normal; color: var(--ink); }
+  .face .math-inline, .face .math-block { color: var(--ink); }
+  .face .tex { font-style: normal; font-family: var(--font-serif); }
+  .face .tex sub, .face .tex sup { font-size: 0.72em; font-style: normal; }
+  .face .tex-op {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 0.12em;
+    line-height: 1;
+    font-style: normal;
+  }
+  .face .tex-op-sup, .face .tex-op-sub { font-size: 0.62em; line-height: 1.05; }
+  .face .tex-op-sym { font-size: 1.15em; line-height: 1; }
+  .face .tex-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    margin: 0 0.12em;
+    line-height: 1.05;
+    font-style: normal;
+  }
+  .face .tex-frac-num,
+  .face .tex-frac-den {
+    padding: 0 0.18em;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .face .tex-frac-bar {
+    display: block;
+    align-self: stretch;
+    border-top: 1.6px solid currentColor;
+    margin: 1px 0;
+  }
+  .face .tex-frac .tex-frac { font-size: 0.82em; }
+  .face .tex-overline {
+    display: inline-block;
+    border-top: 1.6px solid currentColor;
+    line-height: 1.05;
+    padding-top: 1px;
+    margin: 0 0.04em;
+    white-space: nowrap;
+  }
+  .face .tex-nuclide {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    vertical-align: middle;
+    line-height: 1;
+    margin-right: 0.06em;
+  }
+  .face .tex-nuclide sup,
+  .face .tex-nuclide sub {
+    position: static;
+    font-size: 0.58em;
+    line-height: 1.05;
+    vertical-align: baseline;
+  }
+  .face .hint {
+    position:absolute; bottom:14px; font-size:11px; color:#9a917d; font-family:var(--font-sans);
+    animation: hint-pulse 2.4s ease-in-out infinite;
+  }
+  .actions { display:flex; gap:12px; justify-content:center; margin-top: 26px; animation: rise .7s cubic-bezier(.22,1,.36,1) .12s both; }
+  .actions button { flex: 0 0 160px; padding: 12px; font-size:14px; transition: transform .2s ease, background .2s ease, box-shadow .25s ease; }
+  .actions button:hover { transform: translateY(-2px); }
+  .actions button:active { transform: translateY(0) scale(.98); }
+  .btn-know { border-color: var(--teal); color: var(--teal); }
+  .btn-know:hover { background: rgba(78,158,134,.12); box-shadow: 0 8px 20px rgba(78,158,134,.18); }
+  .btn-dontknow { border-color: var(--terracotta); color: var(--terracotta); }
+  .btn-dontknow:hover { background: rgba(193,97,75,.12); box-shadow: 0 8px 20px rgba(193,97,75,.16); }
+  .done { text-align:center; padding: 60px 0; position: relative; }
+  .done.show { animation: done-pop .7s cubic-bezier(.22,1,.36,1) both; }
+  .hidden { display:none; }
+  .burst {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+  .burst i {
+    position: absolute; left: 50%; top: 42%;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--p, var(--amber));
+    animation: burst-fly .9s cubic-bezier(.2,.7,.2,1) both;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes card-in {
+    from { opacity: 0; transform: translateY(28px) rotateX(8deg) scale(.96); }
+    to { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+  }
+  @keyframes card-out-know {
+    to { opacity: 0; transform: translateX(48px) rotateZ(4deg) scale(.92); }
+  }
+  @keyframes card-out-learn {
+    0% { transform: translateX(0); }
+    18% { transform: translateX(-10px) rotateZ(-1.5deg); }
+    36% { transform: translateX(8px); }
+    100% { opacity: 0; transform: translateX(-36px) scale(.94); }
+  }
+  @keyframes hint-pulse {
+    0%, 100% { opacity: .55; }
+    50% { opacity: 1; }
+  }
+  @keyframes done-pop {
+    from { opacity: 0; transform: scale(.94) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes burst-fly {
+    to { opacity: 0; transform: translate(var(--x), var(--y)) scale(.3); }
+  }
+  @keyframes spin-chaos {
+    0%   { transform: rotateX(0deg)    rotateY(0deg)    rotateZ(0deg)   scale(1); }
+    20%  { transform: rotateX(72deg)   rotateY(144deg)  rotateZ(40deg)  scale(1.04); }
+    40%  { transform: rotateX(160deg)  rotateY(300deg)  rotateZ(-30deg) scale(.96); }
+    60%  { transform: rotateX(250deg)  rotateY(480deg)  rotateZ(70deg)  scale(1.06); }
+    80%  { transform: rotateX(310deg)  rotateY(600deg)  rotateZ(-20deg) scale(1.02); }
+    100% { transform: rotateX(360deg)  rotateY(720deg)  rotateZ(360deg) scale(1); }
+  }
+  @keyframes disco-spin {
+    0%   { transform: rotateY(0deg) rotateZ(-8deg) rotateX(8deg); }
+    50%  { transform: rotateY(180deg) rotateZ(8deg) rotateX(-6deg); }
+    100% { transform: rotateY(360deg) rotateZ(-8deg) rotateX(8deg); }
+  }
+  @keyframes disco-tiles-shift {
+    from { transform: rotate(0deg) scale(1.04); }
+    to { transform: rotate(360deg) scale(1.04); }
+  }
+  @keyframes disco-beams {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+  @keyframes party-hue {
+    from { filter: hue-rotate(0deg) saturate(1); }
+    to { filter: hue-rotate(40deg) saturate(1.25); }
+  }
+  @keyframes spot-dance {
+    from { transform: translate(0, 0) scale(1); opacity: .4; }
+    to { transform: translate(24px, -18px) scale(1.25); opacity: .75; }
+  }
+  @keyframes spark-pop {
+    0%, 100% { opacity: 0; transform: scale(.4); }
+    40% { opacity: 1; transform: scale(1.4); }
+    70% { opacity: .6; transform: scale(1); }
+  }
+  body.party-on {
+    background:
+      radial-gradient(900px 480px at 12% -10%, rgba(255,64,129,.12), transparent 55%),
+      radial-gradient(700px 420px at 110% 8%, rgba(68,138,255,.12), transparent 50%),
+      var(--ink) !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card.enter, .card.leave-know, .card.leave-learn, .face .hint, .done.show, .burst i, .quiz-top, .actions {
+      animation: none;
+    }
+    /* пасхалку не глушим — иначе на ПК с «уменьшить движение» карточка не крутится */
+    .actions button:hover { transform: none; }
+  }
+</style>
+
+<link rel="stylesheet" href="/glossary/static/blocks.css?v=3">
+<link rel="stylesheet" href="/glossary/static/appearance.css?v=6">
+<link rel="stylesheet" href="/glossary/static/site-header.css?v=6">
+<link rel="stylesheet" href="/glossary/static/liquid-glass.css?v=10">
+<link rel="stylesheet" href="/glossary/static/crystal-v4/glass.css">
+<script type="module">
+  const html = document.documentElement;
+  const observe = new MutationObserver(enableCrystal);
+  function enableCrystal() {
+    if (html.dataset.glass === 'on' && html.dataset.glassVersion === 'refraction') {
+      observe.disconnect();
+      import('/glossary/static/crystal-v4/glass.js').catch(() => observe.observe(html, options));
+    }
+  }
+  const options = {attributes:true, attributeFilter:['data-glass','data-glass-version']};
+  observe.observe(html, options);
+  enableCrystal();
+</script>
+</head>
+<body class="public">
+<a class="skip-content" href="#main-content">К содержанию</a>
+
+
+
+<header class="site-header">
+  
+  
+  <div class="site-header__inner">
+    <a href="/glossary/" class="site-header__brand">Глоссарий<span>.</span></a>
+    <details class="compact-menu site-header__menu" name="header-menu">
+      <summary>Меню</summary>
+      <div class="compact-menu__panel">
+       <div class="site-header__menu-content">
+        <nav class="site-header__nav" aria-label="Разделы сайта">
+          
+          
+          <a href="/glossary/physics/" aria-current="true">Физика</a>
+          <a href="/glossary/geom/">Геометрия</a>
+        </nav>
+        
+       </div>
+      </div>
+    </details>
+    <details class="appearance site-header__appearance" name="header-menu">
+      <summary title="Оформление" aria-label="Оформление">◐</summary>
+      <div class="appearance-panel">
+       <div class="appearance-panel__content">
+        <p class="appearance-panel__title">Оформление</p>
+        <label class="pattern-option glass-option" for="site-glass">
+          <span><strong>Liquid Glass</strong><small>Стеклянные панели и переходы</small></span>
+          <input id="site-glass" type="checkbox" role="switch" aria-label="Liquid Glass">
+        </label>
+        <p class="glass-override-note" id="glass-override-note" hidden>Liquid Glass использует свой набор цветов и шрифтов.</p>
+        <fieldset><legend>Тема</legend>
+          <div class="theme-track">
+            <input type="range" min="0" max="1" step="1" id="theme-slide" aria-label="Тема">
+            <span>Светлая</span><span>Тёмная</span>
+          </div>
+        </fieldset>
+        <fieldset><legend>Шрифт текста</legend>
+          <div class="font-wheel">
+            <button type="button" data-step="-1" aria-label="Предыдущий шрифт">‹</button>
+            <output id="style-font" aria-live="polite"></output>
+            <button type="button" data-step="1" aria-label="Следующий шрифт">›</button>
+          </div>
+          <input id="font-slide" type="range" min="0" max="6" step="1" aria-label="Шрифт текста">
+        </fieldset>
+        <fieldset><legend>Акцентный цвет</legend><div class="swatches">
+          
+          <label title="Янтарный" style="--swatch:#e3a548"><input type="radio" name="style-accent" value="amber" aria-label="Янтарный"><span aria-hidden="true"></span></label>
+          
+          <label title="Синий" style="--swatch:#78adf2"><input type="radio" name="style-accent" value="blue" aria-label="Синий"><span aria-hidden="true"></span></label>
+          
+          <label title="Зелёный" style="--swatch:#79bfa1"><input type="radio" name="style-accent" value="green" aria-label="Зелёный"><span aria-hidden="true"></span></label>
+          
+          <label title="Сиреневый" style="--swatch:#bd99ed"><input type="radio" name="style-accent" value="violet" aria-label="Сиреневый"><span aria-hidden="true"></span></label>
+          
+        </div></fieldset>
+        <label class="pattern-option" for="site-pattern">Фоновый узор<input id="site-pattern" type="checkbox" role="switch"></label>
+       </div>
+      </div>
+    </details>
+  </div>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+
+
+
+
+
+<div class="party-layer" id="party-layer" aria-hidden="true">
+  <div class="party-glow"></div>
+  <div class="party-spots">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="disco-wrap">
+    <div class="disco-chain" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="disco-ball" id="disco-ball">
+      <div class="disco-ball-beams"></div>
+      <div class="disco-ball-core">
+        <div class="disco-facets" id="disco-facets"></div>
+        <div class="disco-ball-shine"></div>
+      </div>
+    </div>
+    <div class="disco-sparkles" id="disco-sparkles"></div>
+  </div>
+</div>
+
+<button type="button" class="fake-stop" id="fake-stop" aria-hidden="true">⏹ Стоп</button>
+
+<div class="stage">
+  <a href="/glossary/topics/termodinamika/" class="muted" style="font-size:13px;">&larr; Термодинамика</a>
+
+  <div class="quiz-top" style="margin-top:14px;">
+    <div class="mono muted" style="font-size:13px; white-space:nowrap;" id="count-label">…</div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <button class="ghost" id="reset-btn" style="font-size:12px;">начать заново</button>
+  </div>
+
+  <div id="quiz-area">
+    <div class="card-scene" id="card-scene">
+      <div class="card-spinner" id="card-spinner">
+        <div class="card enter" id="card">
+          <div class="card-flip">
+            <div class="face front">
+              <div class="inner">
+                <div class="term" id="term-text">…</div>
+              </div>
+              <div class="hint">нажми, чтобы увидеть определение</div>
+            </div>
+            <div class="face back">
+              <div class="inner">
+                <div class="def" id="def-text"></div>
+                <div class="example" id="example-text"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="spin-caption" id="spin-caption" aria-live="polite">you spin me right round, baby</p>
+    <div class="actions">
+      <button class="btn-dontknow" id="btn-dontknow">не знаю</button>
+      <button class="btn-know" id="btn-know">знаю</button>
+    </div>
+  </div>
+
+  <div id="done-area" class="done hidden">
+    <div class="burst" id="burst" aria-hidden="true"></div>
+    <div class="serif" style="font-size:22px;">Готово. Все карточки в этой теме отмечены как «знаю».</div>
+    <p class="muted" style="margin-top:8px;">Можно начать заново, чтобы закрепить.</p>
+    <button class="primary" id="restart-btn" style="margin-top:16px;">начать заново</button>
+  </div>
+</div>
+
+<script>
+const slug = "termodinamika";
+let cards = [];
+let idx = 0;
+let flipped = false;
+let busy = false;
+let cardTaps = 0;
+let tapTermId = null;
+let spinning = false;
+let spinAudio = null;
+let spinCtx = null;
+let spinNodes = [];
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const cardEl = document.getElementById('card');
+const cardScene = document.getElementById('card-scene');
+const spinCaption = document.getElementById('spin-caption');
+const partyLayer = document.getElementById('party-layer');
+const discoSparkles = document.getElementById('disco-sparkles');
+const fakeStop = document.getElementById('fake-stop');
+const termEl = document.getElementById('term-text');
+const defEl = document.getElementById('def-text');
+const exEl = document.getElementById('example-text');
+const countLabel = document.getElementById('count-label');
+const progressFill = document.getElementById('progress-fill');
+const quizArea = document.getElementById('quiz-area');
+const doneArea = document.getElementById('done-area');
+
+const wait = (ms) => new Promise(r => setTimeout(r, ms));
+
+function stopSpinMusic() {
+  if (spinAudio) {
+    try { spinAudio.pause(); spinAudio.currentTime = 0; } catch (_) {}
+    spinAudio = null;
+  }
+  spinNodes.forEach((n) => {
+    try { n.stop(); } catch (_) {}
+    try { n.disconnect(); } catch (_) {}
+  });
+  spinNodes = [];
+  if (spinCtx) {
+    try { spinCtx.close(); } catch (_) {}
+    spinCtx = null;
+  }
+}
+
+function startSynthSpinLoop() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  spinCtx = new AC();
+  const ctx = spinCtx;
+  const master = ctx.createGain();
+  master.gain.value = 0.09;
+  master.connect(ctx.destination);
+
+  // ритм в духе «spin me round» — синтезатор, не оригинал трека
+  const melody = [
+    0, 7, 0, 7, 8, 7, 5, 3,
+    0, 7, 0, 7, 8, 10, 8, 7,
+  ];
+  const base = 110; // A2
+  const step = 0.22;
+  let t0 = ctx.currentTime + 0.05;
+
+  function scheduleBar(offset) {
+    melody.forEach((semi, i) => {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = i % 2 ? 'square' : 'sawtooth';
+      osc.frequency.value = base * Math.pow(2, semi / 12);
+      const start = t0 + offset + i * step;
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.7, start + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + step * 0.9);
+      osc.connect(g);
+      g.connect(master);
+      osc.start(start);
+      osc.stop(start + step);
+      spinNodes.push(osc);
+    });
+    // бас-удар
+    for (let i = 0; i < 8; i++) {
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = 55;
+      const start = t0 + offset + i * step * 2;
+      g.gain.setValueAtTime(0.0001, start);
+      g.gain.exponentialRampToValueAtTime(0.9, start + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 0.18);
+      osc.connect(g);
+      g.connect(master);
+      osc.start(start);
+      osc.stop(start + 0.2);
+      spinNodes.push(osc);
+    }
+  }
+
+  const barLen = melody.length * step;
+  let bar = 0;
+  scheduleBar(0);
+  scheduleBar(barLen);
+  const timer = setInterval(() => {
+    if (!spinning || !spinCtx) {
+      clearInterval(timer);
+      return;
+    }
+    bar += 1;
+    scheduleBar(bar * barLen);
+    // подчистить старые ноды
+    if (spinNodes.length > 80) spinNodes.splice(0, 40);
+  }, barLen * 1000);
+}
+
+function playSpinMusic() {
+  stopSpinMusic();
+  const audio = new Audio();
+  audio.loop = true;
+  audio.volume = 0.7;
+  spinAudio = audio;
+  const fallback = () => {
+    spinAudio = null;
+    startSynthSpinLoop();
+  };
+  audio.addEventListener('error', fallback, { once: true });
+  audio.play().catch(fallback);
+}
+
+function buildDiscoFacets() {
+  const root = document.getElementById('disco-facets');
+  if (!root || root.childElementCount) return;
+  const lights = ['#ffffff', '#f0f4f8', '#cfd8e3', '#9aa6b4', '#6f7b8a', '#e8eef5', '#b7c3d0'];
+  const tints = ['#ffd6e6', '#c9d9ff', '#ffe6b8', '#c5f2e6', '#e6d4ff'];
+  const n = 12;
+  for (let i = 0; i < n * n; i++) {
+    const b = document.createElement('b');
+    const row = Math.floor(i / n);
+    const col = i % n;
+    const cx = (col - (n - 1) / 2) / ((n - 1) / 2);
+    const cy = (row - (n - 1) / 2) / ((n - 1) / 2);
+    const r = Math.sqrt(cx * cx + cy * cy);
+    if (r > 1.02) {
+      b.style.opacity = '0';
+    } else {
+      const hi = lights[(row + col) % lights.length];
+      const tint = tints[(row * 2 + col) % tints.length];
+      const mix = Math.random() > 0.65 ? tint : lights[(row * 3 + col) % lights.length];
+      b.style.setProperty('--a', hi);
+      b.style.setProperty('--b', mix);
+      const bright = Math.max(0.4, 1.15 - r * 0.85 + (cx < -0.1 && cy < -0.1 ? 0.25 : 0));
+      b.style.filter = `brightness(${bright}) contrast(1.08)`;
+    }
+    root.appendChild(b);
+  }
+}
+
+let fakeStopTimer = null;
+let fakeStopFleeBound = null;
+const hasFinePointer = window.matchMedia('(pointer: fine)').matches
+  || window.matchMedia('(hover: hover)').matches;
+
+function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+
+function placeFakeStop(x, y, rot) {
+  if (!fakeStop) return;
+  const w = fakeStop.offsetWidth || 90;
+  const h = fakeStop.offsetHeight || 44;
+  const maxX = Math.max(8, window.innerWidth - w - 8);
+  const maxY = Math.max(8, window.innerHeight - h - 8);
+  const px = clamp(x, 8, maxX);
+  const py = clamp(y, 8, maxY);
+  const r = rot == null ? (Math.random() * 36 - 18) : rot;
+  fakeStop.style.left = `${px}px`;
+  fakeStop.style.top = `${py}px`;
+  fakeStop.style.transform = `translate(0, 0) rotate(${r}deg)`;
+}
+
+function randomFakeStopPlace() {
+  const w = fakeStop.offsetWidth || 90;
+  const h = fakeStop.offsetHeight || 44;
+  placeFakeStop(
+    Math.random() * (window.innerWidth - w - 16) + 8,
+    Math.random() * (window.innerHeight - h - 16) + 8,
+    Math.random() * 50 - 25
+  );
+}
+
+function fleeFromPointer(clientX, clientY) {
+  if (!fakeStop || !spinning) return;
+  const rect = fakeStop.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2;
+  const cy = rect.top + rect.height / 2;
+  let dx = cx - clientX;
+  let dy = cy - clientY;
+  const dist = Math.hypot(dx, dy) || 1;
+  if (dist > 180) return;
+  const strength = dist < 80 ? 170 : 110;
+  dx = (dx / dist) * strength + (Math.random() * 30 - 15);
+  dy = (dy / dist) * strength + (Math.random() * 30 - 15);
+  // от краёв — в центр, чтобы не прилипала
+  let nx = rect.left + dx;
+  let ny = rect.top + dy;
+  if (nx < 12 || nx > window.innerWidth - rect.width - 12) nx = window.innerWidth * 0.2 + Math.random() * window.innerWidth * 0.6;
+  if (ny < 12 || ny > window.innerHeight - rect.height - 12) ny = window.innerHeight * 0.2 + Math.random() * window.innerHeight * 0.6;
+  placeFakeStop(nx, ny, Math.random() * 48 - 24);
+}
+
+function startFakeStop() {
+  if (!fakeStop) return;
+  stopFakeStop();
+  fakeStop.classList.add('on');
+  fakeStop.classList.remove('tease');
+  fakeStop.classList.toggle('flee', hasFinePointer);
+  fakeStop.classList.toggle('chaos', !hasFinePointer);
+  fakeStop.setAttribute('aria-hidden', 'false');
+  fakeStop.textContent = '⏹ Стоп';
+  placeFakeStop(window.innerWidth * 0.5 - 48, window.innerHeight * 0.72, 0);
+
+  if (hasFinePointer) {
+    fakeStopFleeBound = (e) => fleeFromPointer(e.clientX, e.clientY);
+    window.addEventListener('mousemove', fakeStopFleeBound, { passive: true });
+    fakeStop.addEventListener('mouseenter', onFakeStopHover);
+  } else {
+    fakeStopTimer = setInterval(() => {
+      if (!spinning) return;
+      randomFakeStopPlace();
+    }, 420);
+  }
+}
+
+function onFakeStopHover(e) {
+  fleeFromPointer(e.clientX, e.clientY);
+}
+
+function stopFakeStop() {
+  if (fakeStopTimer) {
+    clearInterval(fakeStopTimer);
+    fakeStopTimer = null;
+  }
+  if (fakeStopFleeBound) {
+    window.removeEventListener('mousemove', fakeStopFleeBound);
+    fakeStopFleeBound = null;
+  }
+  if (fakeStop) {
+    fakeStop.removeEventListener('mouseenter', onFakeStopHover);
+    fakeStop.classList.remove('on', 'tease', 'flee', 'chaos');
+    fakeStop.setAttribute('aria-hidden', 'true');
+    fakeStop.textContent = '⏹ Стоп';
+  }
+}
+
+function teaseFakeStop() {
+  if (!fakeStop) return;
+  const phrases = ['не-а', 'lol', 'ещё крути', 'нет)', 'убежал', 'ха'];
+  fakeStop.classList.add('tease');
+  fakeStop.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+  randomFakeStopPlace();
+  setTimeout(() => {
+    if (!spinning || !fakeStop) return;
+    fakeStop.classList.remove('tease');
+    fakeStop.textContent = '⏹ Стоп';
+    if (!hasFinePointer) randomFakeStopPlace();
+  }, 700);
+}
+
+if (fakeStop) {
+  fakeStop.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    teaseFakeStop();
+  });
+  // тач: при попытке нажать — сразу удрать
+  fakeStop.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    teaseFakeStop();
+  }, { passive: false });
+}
+
+function endSpin() {
+  spinning = false;
+  cardTaps = 0;
+  tapTermId = null;
+  stopSpinMusic();
+  stopFakeStop();
+  cardScene.classList.remove('spinning');
+  spinCaption.classList.remove('on');
+  setParty(false);
+  const spinner = document.getElementById('card-spinner');
+  if (spinner) {
+    spinner.style.animation = 'none';
+    void spinner.offsetWidth;
+    spinner.style.removeProperty('animation');
+  }
+  cardEl.classList.remove('flipped');
+  flipped = false;
+}
+
+function setParty(on) {
+  if (!partyLayer) return;
+  partyLayer.classList.toggle('on', on);
+  partyLayer.setAttribute('aria-hidden', on ? 'false' : 'true');
+  document.body.classList.toggle('party-on', on);
+  if (on) {
+    buildDiscoFacets();
+    if (discoSparkles && !discoSparkles.childElementCount) {
+      for (let i = 0; i < 20; i++) {
+        const d = document.createElement('i');
+        d.style.left = `${4 + Math.random() * 92}%`;
+        d.style.top = `${6 + Math.random() * 88}%`;
+        d.style.animationDelay = `${Math.random() * 1.6}s`;
+        discoSparkles.appendChild(d);
+      }
+    }
+  }
+}
+
+function startSpin() {
+  if (spinning) return;
+  spinning = true;
+  // пасхалка всегда с анимацией — даже если в ОС «уменьшить движение»
+  cardScene.classList.add('spinning');
+  spinCaption.classList.add('on');
+  setParty(true);
+  startFakeStop();
+  playSpinMusic();
+}
+
+async function loadData() {
+  const res = await fetch("data.json");
+  const data = await res.json();
+  const statuses = JSON.parse(localStorage.getItem('glossary.cards.' + slug) || '{}');
+  cards = data.cards.map(card => ({...card, status: statuses[card.id] || card.status}));
+  idx = 0;
+  render();
+}
+
+function playEnter() {
+  cardEl.classList.remove('leave-know', 'leave-learn', 'enter');
+  void cardEl.offsetWidth;
+  cardEl.classList.add('enter');
+}
+
+function render() {
+  const remaining = cards.filter(c => c.status !== 'know');
+  const known = cards.length - remaining.length;
+  countLabel.textContent = `${known} / ${cards.length} знаю`;
+  progressFill.style.width = cards.length ? `${(known / cards.length) * 100}%` : '0%';
+
+  if (remaining.length === 0) {
+    quizArea.classList.add('hidden');
+    doneArea.classList.remove('hidden');
+    doneArea.classList.add('show');
+    burst();
+    endSpin();
+    return;
+  }
+  quizArea.classList.remove('hidden');
+  doneArea.classList.add('hidden');
+  doneArea.classList.remove('show');
+
+  if (idx >= remaining.length) idx = 0;
+  const card = remaining[idx];
+  flipped = false;
+  cardEl.classList.remove('flipped');
+  termEl.innerHTML = card.term;
+  defEl.innerHTML = card.definition;
+  exEl.innerHTML = card.example || '';
+  if (window.glossaryRenderMath) window.glossaryRenderMath(cardEl);
+  cardEl.dataset.termId = card.id;
+  // счётчик только для этой карточки
+  if (String(card.id) !== String(tapTermId)) {
+    tapTermId = String(card.id);
+    cardTaps = 0;
+  }
+}
+
+function currentRemaining() {
+  return cards.filter(c => c.status !== 'know');
+}
+
+cardEl.addEventListener('click', () => {
+  if (busy || spinning) return;
+  const id = String(cardEl.dataset.termId || '');
+  if (id !== String(tapTermId)) {
+    tapTermId = id;
+    cardTaps = 0;
+  }
+  cardTaps += 1;
+  if (cardTaps >= 5) startSpin();
+  flipped = !flipped;
+  cardEl.classList.toggle('flipped', flipped);
+});
+
+async function mark(status) {
+  const termId = cardEl.dataset.termId;
+  if (busy || !termId) return;
+  busy = true;
+  const card = cards.find(c => String(c.id) === String(termId));
+  const wasSpinning = spinning;
+
+  // новая карточка — стопаем музыку и пати
+  if (wasSpinning) endSpin();
+
+  if (!reduceMotion && !wasSpinning) {
+    cardEl.classList.remove('enter');
+    cardEl.classList.add(status === 'know' ? 'leave-know' : 'leave-learn');
+    await wait(360);
+  } else {
+    await wait(wasSpinning ? 80 : 0);
+  }
+  if (card) card.status = status;
+  localStorage.setItem('glossary.cards.' + slug, JSON.stringify(Object.fromEntries(cards.map(card => [card.id, card.status]))));
+  render();
+  if (!reduceMotion && cards.some(c => c.status !== 'know')) playEnter();
+  busy = false;
+}
+
+document.getElementById('btn-know').addEventListener('click', () => mark('know'));
+document.getElementById('btn-dontknow').addEventListener('click', () => {
+  if (busy) return;
+  const remaining = currentRemaining();
+  if (remaining.length > 0) idx = (idx + 1) % remaining.length;
+  mark('learning');
+});
+
+function burst() {
+  const root = document.getElementById('burst');
+  if (!root || reduceMotion) return;
+  root.innerHTML = '';
+  const colors = ['#E3A548', '#4E9E86', '#C1614B', '#EFE9DD', '#7bc4ae'];
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('i');
+    const angle = (Math.PI * 2 * i) / 18;
+    const dist = 70 + Math.random() * 90;
+    d.style.setProperty('--x', `${Math.cos(angle) * dist}px`);
+    d.style.setProperty('--y', `${Math.sin(angle) * dist - 20}px`);
+    d.style.setProperty('--p', colors[i % colors.length]);
+    d.style.setProperty('--d', `${i * 18}ms`);
+    root.appendChild(d);
+  }
+}
+
+async function resetProgress(ev) {
+  const btn = ev && ev.currentTarget ? ev.currentTarget : null;
+  const fromHeader = btn && btn.id === 'reset-btn';
+  if (fromHeader && cards.length > 0) {
+    if (!window.confirm('Сбросить весь прогресс по этой теме и начать заново?')) return;
+  }
+  const prevText = btn ? btn.textContent : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'сбрасываю…';
+  }
+  try {
+    endSpin();
+    localStorage.removeItem('glossary.cards.' + slug);
+    await loadData();
+    playEnter();
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = prevText;
+    }
+  }
+}
+document.getElementById('reset-btn').addEventListener('click', resetProgress);
+document.getElementById('restart-btn').addEventListener('click', resetProgress);
+
+loadData();
+</script>
+
+
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span class="site-footer__brand">Глоссарий.</span>
+    <nav class="site-footer__nav" aria-label="Навигация в подвале">
+      <a href="/glossary/physics/">Физика</a>
+      <a href="/glossary/geom/">Геометрия</a>
+    </nav>
+  </div>
+</footer>
+<script defer src="/glossary/static/katex/katex.min.js"></script>
+<script defer src="/glossary/static/katex/auto-render.min.js"></script>
+<script defer src="/glossary/static/style-menu.js?v=14"></script>
+<script>
+window.glossaryRenderMath = function (root) {
+  if (!window.renderMathInElement) return;
+  window.renderMathInElement(root || document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    ignoredClasses: ["no-katex"],
+    throwOnError: false,
+    strict: "ignore",
+    trust: false
+  });
+};
+document.addEventListener("DOMContentLoaded", function () {
+  window.glossaryRenderMath(document.body);
+});
+</script>
+</body>
+</html>

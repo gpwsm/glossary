@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Параллельные плоскости — Глоссарий</title>
+<meta name="description" content="§ 3.2. Признак, свойства, построение и следствия с доказательствами по тетради.">
+<link rel="icon" type="image/svg+xml" href="/glossary/static/favicon.svg">
+<link rel="canonical" href="/glossary/notes/parallelnye-ploskosti/">
+
+<meta property="og:site_name" content="Глоссарий">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Параллельные плоскости">
+<meta property="og:description" content="§ 3.2. Признак, свойства, построение и следствия с доказательствами по тетради.">
+<meta property="og:url" content="https://gpwsm.github.io/glossary/notes/parallelnye-ploskosti">
+<meta property="og:image" content="https://gpwsm.github.io/glossary/static/share-glossary.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Глоссарий по физике и геометрии">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Math&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var allowed = {
+    "source-serif": 1, "noto-serif": 1, "pt-serif": 1, "literata": 1,
+    "plex": 1, "merriweather": 1, "source-sans": 1
+  };
+  var fontUrls = {
+    "noto-serif": "https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "pt-serif": "https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap",
+    "literata": "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap",
+    "plex": "https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "merriweather": "https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap",
+    "source-sans": "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+  };
+  window.glossaryEnsureFont = function (key) {
+    var href = fontUrls[key];
+    if (!href || document.querySelector('link[data-gfont="' + key + '"]')) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.setAttribute("data-gfont", key);
+    document.head.appendChild(link);
+  };
+  try {
+    var v = localStorage.getItem("glossary-font");
+    if (allowed[v]) {
+      document.documentElement.setAttribute("data-font", v);
+      if (localStorage.getItem("glossary-glass") === "off") window.glossaryEnsureFont(v);
+    }
+    var theme = localStorage.getItem("glossary-theme");
+    if (localStorage.getItem("glossary-pattern") === "on") document.documentElement.dataset.pattern = "on";
+    var glassOn = localStorage.getItem("glossary-glass") !== "off";
+    if (glassOn) {
+      document.documentElement.dataset.glass = "on";
+      document.documentElement.dataset.glassVersion = "refraction";
+      document.documentElement.dataset.theme = "light";
+    }
+    var accent = localStorage.getItem("glossary-accent");
+    if (theme === "light" || glassOn) document.documentElement.dataset.theme = "light";
+    if (["amber", "blue", "green", "violet"].includes(accent)) {
+      document.documentElement.dataset.accent = accent;
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --font-sans: "Work Sans", sans-serif;
+    --font-serif: "Source Serif 4", "Noto Sans Math", Georgia, serif;
+    --ink: #1B1D22;
+    --surface: #24262C;
+    --surface-2: #2C2E35;
+    --line: #3A3C43;
+    --paper: #EFE9DD;
+    --paper-line: #DAD2C0;
+    --text: #EDEAE1;
+    --text-dim: #9C978A;
+    --amber: #E3A548;
+    --amber-dim: #7A5A2C;
+    --teal: #4E9E86;
+    --terracotta: #C1614B;
+  }
+  html[data-font="noto-serif"] { --font-serif: "Noto Serif", "Noto Sans Math", serif; }
+  html[data-font="pt-serif"] { --font-serif: "PT Serif", "Noto Sans Math", serif; }
+  html[data-font="literata"] { --font-serif: "Literata", "Noto Sans Math", serif; }
+  html[data-font="plex"] { --font-serif: "IBM Plex Serif", "Noto Sans Math", serif; }
+  html[data-font="merriweather"] { --font-serif: "Merriweather", "Noto Sans Math", serif; }
+  html[data-font="source-sans"] { --font-serif: "Source Sans 3", "Noto Sans Math", sans-serif; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  .serif { font-family: var(--font-serif); }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+  header.site {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 20px;
+    margin-bottom: 8px;
+  }
+  .font-pick select {
+    width: auto;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 5px 8px;
+    cursor: pointer;
+  }
+  .font-pick select:focus { outline: none; border-color: var(--amber-dim); }
+  input, textarea {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 3px;
+    padding: 9px 11px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    width: 100%;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--amber-dim); }
+  label { display: block; font-size: 12px; color: var(--text-dim); margin: 14px 0 5px; }
+  button, .btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  button:hover, .btn:hover { border-color: var(--text-dim); text-decoration: none; }
+  button.primary, .btn.primary { background: var(--amber); border-color: var(--amber); color: #24170a; }
+  button.primary:hover { background: #edb35f; }
+  button.danger { color: var(--terracotta); }
+  button.ghost { background: none; border: none; color: var(--text-dim); padding: 4px 8px; }
+  .muted { color: var(--text-dim); }
+  .mono { font-variant-numeric: tabular-nums; }
+
+  /* ——— public motion ——— */
+  body.public {
+    background:
+      radial-gradient(900px 480px at 12% -10%, rgba(227,165,72,.08), transparent 55%),
+      radial-gradient(700px 420px at 110% 8%, rgba(78,158,134,.07), transparent 50%),
+      var(--ink);
+  }
+  body.public::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+    opacity: .55;
+    animation: grain 8s steps(6) infinite;
+  }
+  body.public > .wrap { position: relative; z-index: 1; }
+  body.public .brand span {
+    display: inline-block;
+    animation: pulse-dot 2.8s ease-in-out infinite;
+  }
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 8px 18px 16px;
+    border-left: 3px solid var(--accent, var(--amber));
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: background .3s ease, padding-left .35s cubic-bezier(.22,1,.36,1), border-color .3s ease;
+  }
+  .topic-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent, var(--amber)) 16%, transparent), transparent);
+    transition: width .4s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link { display: block; text-decoration: none; color: inherit; }
+  a.topic-link:hover { text-decoration: none; }
+  a.topic-link:hover .topic-row {
+    padding-left: 22px;
+    background: var(--surface);
+  }
+  a.topic-link:hover .topic-row::before { width: 100%; }
+  a.topic-link:hover .topic-name { color: var(--paper); }
+  .topic-name { font-size: 19px; color: var(--text); font-weight: 600; transition: color .25s ease, transform .35s cubic-bezier(.22,1,.36,1); }
+  a.topic-link:hover .topic-name { transform: translateX(2px); }
+  .topic-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link:hover .topic-arrow { opacity: 1; transform: translateX(0); }
+
+  .term-row {
+    padding: 18px 4px 18px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background .3s ease, padding-left .35s ease, border-color .3s ease;
+    border-radius: 2px;
+  }
+  .term-row:hover {
+    padding-left: 10px;
+    background: linear-gradient(90deg, rgba(227,165,72,.07), transparent 70%);
+    border-color: var(--amber-dim);
+  }
+  .term-word {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--amber);
+    display: inline-block;
+    transition: letter-spacing .35s ease, color .25s ease;
+  }
+  .term-row:hover .term-word { letter-spacing: .02em; color: #edb35f; }
+  .term-def { font-size: 16px; margin-top: 6px; color: var(--text); white-space: pre-wrap; text-transform: none; }
+  .preserve-lines { white-space: pre-wrap; text-transform: none; }
+  .term-ex { font-size: 14px; margin-top: 8px; color: var(--text-dim); font-style: italic; }
+  .math-inline {
+    display: inline;
+    white-space: normal;
+    vertical-align: baseline;
+  }
+  .math-block {
+    display: block;
+    margin: 0.35em 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  /* в карточках/определениях не раздувать высоту */
+  .term-def .math-block,
+  .term-ex .math-block,
+  .term-word .math-block,
+  .face .math-block,
+  .preserve-lines .math-block {
+    display: inline;
+    margin: 0 0.15em;
+    text-align: inherit;
+    overflow: visible;
+  }
+  .katex { font-size: 1.05em; color: inherit; }
+  .katex-display { margin: 0.35em 0; overflow-x: auto; overflow-y: hidden; }
+  .katex-display > .katex { text-align: center; }
+  .term-def .katex-display,
+  .term-ex .katex-display,
+  .face .katex-display {
+    display: inline-block;
+    margin: 0.1em 0;
+    text-align: left;
+  }
+  .face .katex, .term-def .katex, .term-ex .katex { color: inherit; }
+
+  .empty-state { animation: rise .7s cubic-bezier(.22,1,.36,1) .1s both; }
+  .btn.primary, button.primary {
+    transition: background .2s ease, transform .2s ease, box-shadow .25s ease;
+  }
+  body.public .btn.primary:hover, body.public button.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(227,165,72,.22);
+  }
+  body.public .btn.primary:active, body.public button.primary:active { transform: translateY(0); }
+
+  a.realm-switch, a.realm-cta {
+    border-color: #C1614B;
+    color: #E8C4B8;
+  }
+  a.realm-cta {
+    background: rgba(193, 97, 75, 0.14);
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(193, 97, 75, 0.45);
+    font-size: 14px;
+    color: #EFE9DD;
+  }
+  a.realm-cta:hover { border-color: #C1614B; background: rgba(193, 97, 75, 0.22); text-decoration: none; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.85); }
+  }
+  @keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-1%, 1%); }
+    40% { transform: translate(1%, -1%); }
+    60% { transform: translate(-1%, -1%); }
+    80% { transform: translate(1%, 1%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.public::before, body.public .brand span { animation: none; }
+    .hero-block, .topic-row, .term-row, .empty-state {
+      animation: none;
+    }
+    .topic-row, .term-row, .topic-name, .topic-arrow, a.topic-link:hover .topic-row { transition: none; }
+  }
+
+  /* Reading layout refinement */
+  :root { --text-dim: #bbb5a8; }
+  .font-pick select { min-height:36px; border-radius:8px; }
+  input, textarea, button, .btn { border-radius:10px; }
+  input:not([type="hidden"]), button, .btn { min-height:44px; }
+  .search-form { display:flex; gap:10px; align-items:stretch; }
+  .search-form input { flex:1; min-width:0; }
+  .search-form button { flex:none; }
+  .topic-list { display:grid; gap:10px; padding-block:10px; }
+  .topic-row { background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent,var(--amber)); border-radius:12px; padding:18px; }
+  .topic-name { line-height:1.4; overflow-wrap:anywhere; }
+  .term-row { padding-block:22px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+  body.public::before, body.public .brand span { animation:none; }
+  @media(max-width:480px) {
+    .wrap { padding-inline:16px; }
+    .topic-row { gap:10px; padding:15px 12px; }
+    .topic-name { font-size:19px; }
+    .topic-arrow { display:none; }
+  }
+
+</style>
+<link rel="stylesheet" href="/glossary/static/katex/katex.min.css">
+
+
+<style>
+  .conspect-article { margin-top: 8px; }
+  .conspect-h {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 28px 0 10px;
+    color: var(--paper);
+    line-height: 1.25;
+  }
+  h3.conspect-h { font-size: 18px; margin-top: 22px; color: var(--text); }
+  .conspect-p {
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 1.65;
+    margin: 0 0 14px;
+    color: var(--text);
+  }
+  .conspect-list {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0 0 16px;
+    padding-left: 1.25em;
+    color: var(--text);
+  }
+  .conspect-list li { margin: 4px 0; }
+  .conspect-plot {
+    margin: 18px 0 22px;
+    padding: 14px 14px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .conspect-plot .plot-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--paper);
+    text-align: center;
+    margin: 0 0 8px;
+  }
+  .conspect-plot .plot-frame {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 4px 6px;
+    align-items: stretch;
+  }
+  .conspect-plot .plot-ylabel {
+    grid-column: 1;
+    grid-row: 1;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: center;
+    justify-self: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    font-family: var(--font-serif);
+  }
+  .conspect-plot .plot-canvas { grid-column: 2; grid-row: 1; min-width: 0; }
+  .conspect-plot .plot-xlabel {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    font-family: var(--font-serif);
+    margin-top: 2px;
+  }
+  .conspect-plot .plot-svg { width: 100%; height: auto; display: block; color: var(--text-dim); }
+  .conspect-plot .plot-bg { fill: rgba(0,0,0,.18); }
+  .conspect-plot .plot-grid { stroke: var(--line); stroke-width: 1; opacity: .55; }
+  .conspect-plot .plot-axis { stroke: var(--text); stroke-width: 1.5; }
+  .conspect-plot .plot-tickmark { stroke: var(--text-dim); stroke-width: 1.2; }
+  .conspect-plot .plot-tick {
+    fill: var(--text-dim);
+    font-size: 11px;
+    font-family: var(--font-sans);
+  }
+  .conspect-plot .plot-legend {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .conspect-plot .plot-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .conspect-plot .plot-legend i {
+    width: 14px;
+    height: 3px;
+    border-radius: 1px;
+    display: inline-block;
+  }
+
+  .conspect-callout {
+    margin: 18px 0 20px;
+    padding: 14px 16px 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    position: relative;
+  }
+  .conspect-callout.axiom {
+    border-left: 3px solid var(--teal);
+    background: linear-gradient(135deg, rgba(78,158,134,.12), transparent 55%);
+  }
+  .conspect-callout.theorem {
+    border-left: 3px solid var(--amber);
+    background: linear-gradient(135deg, rgba(227,165,72,.12), transparent 55%);
+  }
+  .callout-kicker {
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .callout-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: var(--paper);
+  }
+  .callout-body {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .stereo-figure {
+    margin: 18px 0 22px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(500px 220px at 20% 0%, rgba(227,165,72,.08), transparent 60%),
+      var(--surface);
+  }
+  .stereo-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .stereo-toolbar-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .stereo-caption { font-size: 15px; color: var(--paper); }
+  .stereo-canvas {
+    position: relative;
+    width: 100%;
+    height: min(52vw, 360px);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #16181e;
+    border: 1px solid var(--line);
+  }
+  .stereo-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .stereo-gl {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    visibility: hidden;
+  }
+  .stereo-gl canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+  }
+  .stereo-figure.is-orbiting .stereo-gl canvas:active { cursor: grabbing; }
+  .stereo-overlay {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 3;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(239,233,221,.35);
+    background: rgba(22,24,30,.82);
+    color: #EFE9DD;
+    font-size: 14px;
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+  }
+  .stereo-overlay:hover { border-color: rgba(239,233,221,.6); }
+  .stereo-figure.is-orbiting .stereo-overlay { display: none; }
+  .stereo-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .stereo-labels span {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font: 600 13px Georgia, "Times New Roman", serif;
+    color: #EFE9DD;
+    text-shadow: 0 1px 3px rgba(0,0,0,.85);
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .stereo-hint { margin: 8px 0 0; font-size: 12px; text-align: center; }
+  [data-theme="light"] .stereo-canvas { background: #fff; }
+  [data-theme="light"] .stereo-labels span {
+    color: #242b37;
+    text-shadow: 0 0 3px #fff, 0 0 5px #fff;
+  }
+  [data-theme="light"] .stereo-overlay {
+    color: #242b37;
+    background: rgba(255,255,255,.92);
+    border-color: var(--line);
+  }
+  [data-theme="light"] .stereo-overlay:hover { border-color: var(--text-dim); }
+
+  .csug-hint {
+    margin: 8px 0 0;
+    font-size: 13px;
+  }
+  .csug-flash {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .csug-tip {
+    position: absolute;
+    z-index: 40;
+    transform: translate(-50%, -120%);
+    background: var(--amber);
+    color: #24170a;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    white-space: nowrap;
+  }
+  .csug-tip[hidden] { display: none !important; }
+  .csug-panel {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    width: min(420px, calc(100vw - 32px));
+    max-height: min(78vh, 640px);
+    overflow: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 16px 48px rgba(0,0,0,.45);
+    padding: 14px 16px 16px;
+  }
+  .csug-panel[hidden] { display: none !important; }
+  .csug-panel h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .csug-panel .csug-sec {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin: 0 0 10px;
+  }
+  .csug-quote {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 8px 10px;
+    background: var(--ink);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 4px 4px 0;
+    max-height: 120px;
+    overflow: auto;
+    white-space: pre-wrap;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .csug-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .csug-panel label { margin-top: 10px; }
+</style>
+
+<link rel="stylesheet" href="/glossary/static/blocks.css?v=3">
+<link rel="stylesheet" href="/glossary/static/appearance.css?v=6">
+<link rel="stylesheet" href="/glossary/static/site-header.css?v=6">
+<link rel="stylesheet" href="/glossary/static/liquid-glass.css?v=10">
+<link rel="stylesheet" href="/glossary/static/crystal-v4/glass.css">
+<script type="module">
+  const html = document.documentElement;
+  const observe = new MutationObserver(enableCrystal);
+  function enableCrystal() {
+    if (html.dataset.glass === 'on' && html.dataset.glassVersion === 'refraction') {
+      observe.disconnect();
+      import('/glossary/static/crystal-v4/glass.js').catch(() => observe.observe(html, options));
+    }
+  }
+  const options = {attributes:true, attributeFilter:['data-glass','data-glass-version']};
+  observe.observe(html, options);
+  enableCrystal();
+</script>
+</head>
+<body class="public geom-realm">
+<a class="skip-content" href="#main-content">К содержанию</a>
+
+
+
+<header class="site-header">
+  
+  
+  <div class="site-header__inner">
+    <a href="/glossary/" class="site-header__brand">Глоссарий<span>.</span></a>
+    <details class="compact-menu site-header__menu" name="header-menu">
+      <summary>Меню</summary>
+      <div class="compact-menu__panel">
+       <div class="site-header__menu-content">
+        <nav class="site-header__nav" aria-label="Разделы сайта">
+          
+          
+          <a href="/glossary/physics/">Физика</a>
+          <a href="/glossary/geom/" aria-current="true">Геометрия</a>
+        </nav>
+        
+       </div>
+      </div>
+    </details>
+    <details class="appearance site-header__appearance" name="header-menu">
+      <summary title="Оформление" aria-label="Оформление">◐</summary>
+      <div class="appearance-panel">
+       <div class="appearance-panel__content">
+        <p class="appearance-panel__title">Оформление</p>
+        <label class="pattern-option glass-option" for="site-glass">
+          <span><strong>Liquid Glass</strong><small>Стеклянные панели и переходы</small></span>
+          <input id="site-glass" type="checkbox" role="switch" aria-label="Liquid Glass">
+        </label>
+        <p class="glass-override-note" id="glass-override-note" hidden>Liquid Glass использует свой набор цветов и шрифтов.</p>
+        <fieldset><legend>Тема</legend>
+          <div class="theme-track">
+            <input type="range" min="0" max="1" step="1" id="theme-slide" aria-label="Тема">
+            <span>Светлая</span><span>Тёмная</span>
+          </div>
+        </fieldset>
+        <fieldset><legend>Шрифт текста</legend>
+          <div class="font-wheel">
+            <button type="button" data-step="-1" aria-label="Предыдущий шрифт">‹</button>
+            <output id="style-font" aria-live="polite"></output>
+            <button type="button" data-step="1" aria-label="Следующий шрифт">›</button>
+          </div>
+          <input id="font-slide" type="range" min="0" max="6" step="1" aria-label="Шрифт текста">
+        </fieldset>
+        <fieldset><legend>Акцентный цвет</legend><div class="swatches">
+          
+          <label title="Янтарный" style="--swatch:#e3a548"><input type="radio" name="style-accent" value="amber" aria-label="Янтарный"><span aria-hidden="true"></span></label>
+          
+          <label title="Синий" style="--swatch:#78adf2"><input type="radio" name="style-accent" value="blue" aria-label="Синий"><span aria-hidden="true"></span></label>
+          
+          <label title="Зелёный" style="--swatch:#79bfa1"><input type="radio" name="style-accent" value="green" aria-label="Зелёный"><span aria-hidden="true"></span></label>
+          
+          <label title="Сиреневый" style="--swatch:#bd99ed"><input type="radio" name="style-accent" value="violet" aria-label="Сиреневый"><span aria-hidden="true"></span></label>
+          
+        </div></fieldset>
+        <label class="pattern-option" for="site-pattern">Фоновый узор<input id="site-pattern" type="checkbox" role="switch"></label>
+       </div>
+      </div>
+    </details>
+  </div>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+
+
+
+
+
+
+<div class="hero-block" style="padding: 30px 0 18px;">
+  
+  <a href="/glossary/geom/" class="back-link">&larr; геометрия</a>
+  
+  <h1 class="serif" style="font-size:28px; font-weight:600; margin:10px 0 0; border-left: 4px solid #6DAFA6; padding-left:12px;">
+    Параллельные плоскости
+  </h1>
+  <p style="margin:12px 0;"><a href="/glossary/notes/parallelnye-ploskosti/export.pdf" class="btn" style="text-decoration:none;">Скачать PDF</a></p>
+  
+  <p class="muted" style="margin: 10px 0 0; font-size:14px; max-width: 560px;">§ 3.2. Признак, свойства, построение и следствия с доказательствами по тетради.</p>
+  
+  
+  
+  
+</div>
+
+
+
+<article class="conspect-article serif" id="conspect-body" data-slug="parallelnye-ploskosti">
+  <h2 class="serif conspect-h" id="3-2-parallelnye-ploskosti" data-section="§ 3.2. Параллельные плоскости">§ 3.2. Параллельные плоскости</h2>
+<h3 class="serif conspect-h" id="opredeleniya" data-section="Определения">Определения</h3>
+<div class="conspect-p">Если две плоскости имеют общую точку, то они пересекающиеся.</div>
+<div class="conspect-p">Если две плоскости не имеют общих точек, то они параллельные.</div>
+<h3 class="serif conspect-h" id="priznak-parallelnosti-ploskostey" data-section="Признак параллельности плоскостей">Признак параллельности плоскостей</h3>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Если две пересекающиеся прямые одной плоскости параллельны двум прямым другой плоскости, то плоскости параллельны.</div><div class="callout-body">Дано: <span class="math-inline" data-tex="$a,b\subset\alpha$">$\textcolor{#E15B4F}{a},\textcolor{#5B92E1}{b}\subset\alpha$</span>, <span class="math-inline" data-tex="$a_1,b_1\subset\beta$">$a_1,b_1\subset\beta$</span>, <span class="math-inline" data-tex="$a\parallel a_1$">$\textcolor{#E15B4F}{a}\parallel a_1$</span>, <span class="math-inline" data-tex="$b\parallel b_1$">$\textcolor{#5B92E1}{b}\parallel b_1$</span>. Прямые <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> пересекаются. Хотим доказать, что <span class="math-inline" data-tex="$\alpha\parallel\beta$">$\alpha\parallel\beta$</span>.<br>
+<br>
+Предположим, что <span class="math-inline" data-tex="$\alpha\cap\beta=c$">$\alpha\cap\beta=\textcolor{#E0A84A}{c}$</span>.<br>
+<br>
+1. Так как <span class="math-inline" data-tex="$a\parallel a_1$">$\textcolor{#E15B4F}{a}\parallel a_1$</span> и <span class="math-inline" data-tex="$a_1\subset\beta$">$a_1\subset\beta$</span>, то по признаку <span class="math-inline" data-tex="$a\parallel\beta$">$\textcolor{#E15B4F}{a}\parallel\beta$</span>, если <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> не лежит в <span class="math-inline" data-tex="$\beta$">$\beta$</span>. Тогда <span class="math-inline" data-tex="$c\parallel a$">$\textcolor{#E0A84A}{c}\parallel \textcolor{#E15B4F}{a}$</span> по теореме о линии пересечения. Если <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> лежит в <span class="math-inline" data-tex="$\beta$">$\beta$</span>, то <span class="math-inline" data-tex="$a=c$">$\textcolor{#E15B4F}{a}=\textcolor{#E0A84A}{c}$</span>.<br>
+2. Так как <span class="math-inline" data-tex="$b\parallel b_1$">$\textcolor{#5B92E1}{b}\parallel b_1$</span> и <span class="math-inline" data-tex="$b_1\subset\beta$">$b_1\subset\beta$</span>, то аналогично <span class="math-inline" data-tex="$b\parallel\beta$">$\textcolor{#5B92E1}{b}\parallel\beta$</span> и <span class="math-inline" data-tex="$b\parallel c$">$\textcolor{#5B92E1}{b}\parallel \textcolor{#E0A84A}{c}$</span>, либо <span class="math-inline" data-tex="$b=c$">$\textcolor{#5B92E1}{b}=\textcolor{#E0A84A}{c}$</span>.<br>
+3. Получили, что <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> имеют одно направление. Это противоречит тому, что они пересекаются. Значит, <span class="math-inline" data-tex="$\alpha\parallel\beta$">$\alpha\parallel\beta$</span>.</div></aside>
+<h3 class="serif conspect-h" id="peresechenie-parallelnyh-ploskostey-tretey" data-section="Пересечение параллельных плоскостей третьей">Пересечение параллельных плоскостей третьей</h3>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Прямые пересечения параллельных плоскостей третьей плоскостью параллельны.</div><div class="callout-body">Дано: <span class="math-inline" data-tex="$\alpha\parallel\beta$">$\alpha\parallel\beta$</span>, <span class="math-inline" data-tex="$\alpha\cap\gamma=a$">$\alpha\cap\gamma=\textcolor{#E15B4F}{a}$</span>, <span class="math-inline" data-tex="$\beta\cap\gamma=b$">$\beta\cap\gamma=\textcolor{#5B92E1}{b}$</span>.<br>
+<br>
+Допустим, что <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> не параллельна <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span>. Обе прямые лежат в <span class="math-inline" data-tex="$\gamma$">$\gamma$</span>, значит, они пересекаются в точке <span class="math-inline" data-tex="$X$">$X$</span>.<br>
+<br>
+<span class="math-inline" data-tex="$X\in a\implies X\in\alpha$">$X\in \textcolor{#E15B4F}{a}\implies X\in\alpha$</span>.<br>
+<br>
+<span class="math-inline" data-tex="$X\in b\implies X\in\beta$">$X\in \textcolor{#5B92E1}{b}\implies X\in\beta$</span>.<br>
+<br>
+Получили общую точку <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> и <span class="math-inline" data-tex="$\beta$">$\beta$</span>, что противоречит условию. Значит, <span class="math-inline" data-tex="$a\parallel b$">$\textcolor{#E15B4F}{a}\parallel \textcolor{#5B92E1}{b}$</span>.</div></aside>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Линии сечения двух параллельных плоскостей&quot;, &quot;points&quot;: {&quot;A&quot;: [-2, 0, -1], &quot;B&quot;: [2, 0, -1], &quot;C&quot;: [2, 0, 1], &quot;D&quot;: [-2, 0, 1], &quot;E&quot;: [-2, 1, -1], &quot;F&quot;: [2, 1, -1], &quot;G&quot;: [2, 1, 1], &quot;H&quot;: [-2, 1, 1]}, &quot;edges&quot;: [[&quot;A&quot;, &quot;B&quot;], [&quot;B&quot;, &quot;C&quot;], [&quot;C&quot;, &quot;D&quot;], [&quot;D&quot;, &quot;A&quot;], [&quot;E&quot;, &quot;F&quot;], [&quot;F&quot;, &quot;G&quot;], [&quot;G&quot;, &quot;H&quot;], [&quot;H&quot;, &quot;E&quot;], [&quot;A&quot;, &quot;E&quot;], [&quot;B&quot;, &quot;F&quot;]], &quot;faces&quot;: [[&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;], [&quot;E&quot;, &quot;F&quot;, &quot;G&quot;, &quot;H&quot;], [&quot;A&quot;, &quot;B&quot;, &quot;F&quot;, &quot;E&quot;]], &quot;labels&quot;: {&quot;B&quot;: &quot;a&quot;, &quot;F&quot;: &quot;b&quot;, &quot;C&quot;: &quot;α&quot;, &quot;G&quot;: &quot;β&quot;}, &quot;camera&quot;: {&quot;az&quot;: 32, &quot;el&quot;: 24}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Линии сечения двух параллельных плоскостей</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Линии сечения двух параллельных плоскостей"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+<h3 class="serif conspect-h" id="sledstvie-o-ravnyh-otrezkah" data-section="Следствие о равных отрезках">Следствие о равных отрезках</h3>
+<div class="conspect-p">Отрезки параллельных прямых, заключённые между параллельными плоскостями, равны.</div>
+<div class="conspect-p">Пусть <span class="math-inline" data-tex="$a\parallel b$">$\textcolor{#E15B4F}{a}\parallel \textcolor{#5B92E1}{b}$</span>, а <span class="math-inline" data-tex="$AA_1$">$\textcolor{#E15B4F}{AA_1}$</span> и <span class="math-inline" data-tex="$BB_1$">$\textcolor{#5B92E1}{BB_1}$</span> — отрезки этих прямых между плоскостями. Проведём <span class="math-inline" data-tex="$\gamma=(a,b)$">$\gamma=(\textcolor{#E15B4F}{a},\textcolor{#5B92E1}{b})$</span>. Прямые пересечения <span class="math-inline" data-tex="$\gamma$">$\gamma$</span> с параллельными плоскостями параллельны, то есть <span class="math-inline" data-tex="$AB\parallel A_1B_1$">$AB\parallel A_1B_1$</span>. Кроме того, <span class="math-inline" data-tex="$AA_1\parallel BB_1$">$\textcolor{#E15B4F}{AA_1}\parallel \textcolor{#5B92E1}{BB_1}$</span>. Значит, <span class="math-inline" data-tex="$AA_1B_1B$">$AA_1B_1B$</span> — параллелограмм и <span class="math-inline" data-tex="$AA_1=BB_1$">$\textcolor{#E15B4F}{AA_1}=\textcolor{#5B92E1}{BB_1}$</span>.</div>
+<h3 class="serif conspect-h" id="ploskost-cherez-tochku-vne-dannoy-ploskosti" data-section="Плоскость через точку вне данной плоскости">Плоскость через точку вне данной плоскости</h3>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Через точку, не лежащую на данной плоскости, можно провести плоскость, параллельную данной, причём единственную.</div><div class="callout-body">1. Существование. Возьмём <span class="math-inline" data-tex="$a,b\subset\alpha$">$\textcolor{#E15B4F}{a},\textcolor{#5B92E1}{b}\subset\alpha$</span>, <span class="math-inline" data-tex="$a\cap b=\{X\}$">$\textcolor{#E15B4F}{a}\cap \textcolor{#5B92E1}{b}=\{X\}$</span>. Через <span class="math-inline" data-tex="$A$">$A$</span> проведём <span class="math-inline" data-tex="$a_1\parallel a$">$a_1\parallel \textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b_1\parallel b$">$b_1\parallel \textcolor{#5B92E1}{b}$</span>. Плоскость <span class="math-inline" data-tex="$\beta=(a_1,b_1)$">$\beta=(a_1,b_1)$</span> параллельна <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> по признаку.<br>
+2. Единственность. Допустим, что есть две различные плоскости <span class="math-inline" data-tex="$\beta$">$\beta$</span> и <span class="math-inline" data-tex="$\beta_1$">$\beta_1$</span>, обе проходят через <span class="math-inline" data-tex="$A$">$A$</span> и параллельны <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>. Пусть <span class="math-inline" data-tex="$\beta\cap\beta_1=c$">$\beta\cap\beta_1=\textcolor{#E0A84A}{c}$</span>.<br>
+3. Возьмём в <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> прямую <span class="math-inline" data-tex="$l$">$\textcolor{#E15B4F}{l}$</span>, направление которой не параллельно <span class="math-inline" data-tex="$c$">$\textcolor{#E0A84A}{c}$</span>. Проведём <span class="math-inline" data-tex="$\gamma=(l,A)$">$\gamma=(\textcolor{#E15B4F}{l},A)$</span>. Тогда <span class="math-inline" data-tex="$\alpha\cap\gamma=l$">$\alpha\cap\gamma=\textcolor{#E15B4F}{l}$</span>, <span class="math-inline" data-tex="$\beta\cap\gamma=b$">$\beta\cap\gamma=\textcolor{#5B92E1}{b}$</span>. Из <span class="math-inline" data-tex="$\alpha\parallel\beta$">$\alpha\parallel\beta$</span> следует <span class="math-inline" data-tex="$l\parallel b$">$\textcolor{#E15B4F}{l}\parallel \textcolor{#5B92E1}{b}$</span>.<br>
+4. Для <span class="math-inline" data-tex="$\beta_1$">$\beta_1$</span> получаем <span class="math-inline" data-tex="$\beta_1\cap\gamma=b_1$">$\beta_1\cap\gamma=b_1$</span> и <span class="math-inline" data-tex="$b_1\parallel l$">$b_1\parallel \textcolor{#E15B4F}{l}$</span>. Прямые <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> и <span class="math-inline" data-tex="$b_1$">$b_1$</span> проходят через <span class="math-inline" data-tex="$A$">$A$</span> и параллельны <span class="math-inline" data-tex="$l$">$\textcolor{#E15B4F}{l}$</span>, поэтому <span class="math-inline" data-tex="$b_1=b$">$b_1=\textcolor{#5B92E1}{b}$</span>.<br>
+5. Значит, <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> лежит и в <span class="math-inline" data-tex="$\beta$">$\beta$</span>, и в <span class="math-inline" data-tex="$\beta_1$">$\beta_1$</span>, то есть <span class="math-inline" data-tex="$\beta\cap\beta_1=b$">$\beta\cap\beta_1=\textcolor{#5B92E1}{b}$</span>. Но эти плоскости пересекаются по <span class="math-inline" data-tex="$c$">$\textcolor{#E0A84A}{c}$</span>, а <span class="math-inline" data-tex="$b\ne c$">$\textcolor{#5B92E1}{b}\ne \textcolor{#E0A84A}{c}$</span> по выбору направления <span class="math-inline" data-tex="$l$">$\textcolor{#E15B4F}{l}$</span>. Противоречие.</div></aside>
+<h3 class="serif conspect-h" id="sledstvie-1-tranzitivnost" data-section="Следствие 1. Транзитивность">Следствие 1. Транзитивность</h3>
+<div class="conspect-p">Если <span class="math-inline" data-tex="$\alpha\parallel\beta$">$\alpha\parallel\beta$</span>, а <span class="math-inline" data-tex="$\beta\parallel\gamma$">$\beta\parallel\gamma$</span>, то различные плоскости <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> и <span class="math-inline" data-tex="$\gamma$">$\gamma$</span> параллельны.</div>
+<div class="conspect-p">Допустим, что <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> и <span class="math-inline" data-tex="$\gamma$">$\gamma$</span> пересекаются по прямой <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span>. Возьмём <span class="math-inline" data-tex="$A\in a$">$A\in \textcolor{#E15B4F}{a}$</span>. Через <span class="math-inline" data-tex="$A$">$A$</span> проходят <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> и <span class="math-inline" data-tex="$\gamma$">$\gamma$</span>, обе параллельные <span class="math-inline" data-tex="$\beta$">$\beta$</span>. Но через точку вне <span class="math-inline" data-tex="$\beta$">$\beta$</span> проходит только одна плоскость, параллельная <span class="math-inline" data-tex="$\beta$">$\beta$</span>. Противоречие.</div>
+<h3 class="serif conspect-h" id="sledstvie-2-ploskosti-cherez-skreschivayuschiesya-pryamye" data-section="Следствие 2. Плоскости через скрещивающиеся прямые">Следствие 2. Плоскости через скрещивающиеся прямые</h3>
+<div class="conspect-p">Через любые две скрещивающиеся прямые можно провести по плоскости так, чтобы они были параллельны.</div>
+<ol class="conspect-list"><li>Возьмём <span class="math-inline" data-tex="$A\in a$">$A\in \textcolor{#E15B4F}{a}$</span>.</li><li>Через <span class="math-inline" data-tex="$A$">$A$</span> проведём <span class="math-inline" data-tex="$b_1\parallel b$">$b_1\parallel \textcolor{#5B92E1}{b}$</span>.</li><li>Проведём <span class="math-inline" data-tex="$\alpha=(a,b_1)$">$\alpha=(\textcolor{#E15B4F}{a},b_1)$</span>.</li><li>Возьмём <span class="math-inline" data-tex="$B\in b$">$B\in \textcolor{#5B92E1}{b}$</span>.</li><li>Через <span class="math-inline" data-tex="$B$">$B$</span> проведём <span class="math-inline" data-tex="$a_1\parallel a$">$a_1\parallel \textcolor{#E15B4F}{a}$</span>.</li><li>Проведём <span class="math-inline" data-tex="$\beta=(a_1,b)$">$\beta=(a_1,\textcolor{#5B92E1}{b})$</span>.</li><li>По признаку параллельности плоскостей <span class="math-inline" data-tex="$\alpha\parallel\beta$">$\alpha\parallel\beta$</span>.</li></ol>
+</article>
+
+<section id="ticket" style="scroll-margin-top:110px;margin:2rem 0;line-height:1.6;overflow-wrap:anywhere">
+  <h2 class="serif">Задачи с разбором</h2>
+  
+  <details id="ticket-step-1" style="scroll-margin-top:112px;border-bottom:1px solid var(--line);padding:.8rem 0">
+    <summary style="cursor:pointer;font-weight:600">1. Дай определение и сформулируй признак параллельности двух различных плоскостей.</summary>
+    <p>Параллельными называют две плоскости без общих точек. Пусть в α пересекаются a и b, а в отличной от неё β есть прямые a′ и b′, соответственно параллельные a и b. Тогда α ∥ β.</p>
+  </details>
+  
+  <details id="ticket-step-2" style="scroll-margin-top:112px;border-bottom:1px solid var(--line);padding:.8rem 0">
+    <summary style="cursor:pointer;font-weight:600">2. Докажи признак. Объясни, почему одной пары параллельных прямых недостаточно.</summary>
+    <p>Если α и β пересекаются по c, то каждая из a и b либо лежит в β и совпадает с c, либо по признаку параллельности прямой и плоскости не пересекает β. Следовательно, в α каждая из этих прямых совпадает с c или параллельна c. Две различные такие прямые пересекаться не могут. Для одной пары контрпример дают две пересекающиеся плоскости с прямыми, параллельными линии пересечения.</p>
+  </details>
+  
+  <details id="ticket-step-3" style="scroll-margin-top:112px;border-bottom:1px solid var(--line);padding:.8rem 0">
+    <summary style="cursor:pointer;font-weight:600">3. Докажи свойство прямых пересечения двух параллельных плоскостей с третьей.</summary>
+    <p>Если третья плоскость пересекает α и β по a и b, то эти прямые лежат в одной плоскости. Их общая точка лежала бы и в α, и в β. Значит, они параллельны.</p>
+  </details>
+  
+  <details id="ticket-extra" style="scroll-margin-top:112px;padding:.8rem 0"><summary style="cursor:pointer">Дополнительный вопрос · Почему линии пересечения параллельных плоскостей третьей лежат в одной плоскости?</summary><p>Обе прямые по построению принадлежат третьей, секущей плоскости.</p></details>
+  <details id="warmup" style="padding:.8rem 0;scroll-margin-top:110px">
+    <summary style="cursor:pointer;font-weight:600">Разминка с разбором (2)</summary>
+    <p><b>Что достаточно проверить, чтобы доказать параллельность двух различных плоскостей?</b></p><p>Две пересекающиеся прямые одной плоскости соответственно параллельны двум пересекающимся прямым другой. Два пересекающихся направления задают направление плоскости. Параллельность лишь одной пары прямых недостаточна.</p><p><b>Третья плоскость пересекает две параллельные плоскости по прямым p и q. Как расположены p и q?</b></p><p>Параллельны. Обе прямые лежат в секущей плоскости. Если бы у них была общая точка, она принадлежала бы и обеим параллельным плоскостям.</p>
+  </details>
+</section>
+<script>
+(() => {
+  function revealAnswer() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || !target.matches("#ticket > details")) return;
+    target.open = true;
+    target.scrollIntoView({block:"start"});
+  }
+  window.addEventListener("hashchange", revealAnswer);
+  window.addEventListener("load", revealAnswer, {once:true});
+  revealAnswer();
+})();
+</script>
+
+<script src="/glossary/static/geometry-editor/vendor/three.min.js" defer></script>
+<script src="/glossary/static/stereo-viewer.js?v=15" defer></script>
+
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span class="site-footer__brand">Глоссарий.</span>
+    <nav class="site-footer__nav" aria-label="Навигация в подвале">
+      <a href="/glossary/physics/">Физика</a>
+      <a href="/glossary/geom/">Геометрия</a>
+    </nav>
+  </div>
+</footer>
+<script defer src="/glossary/static/katex/katex.min.js"></script>
+<script defer src="/glossary/static/katex/auto-render.min.js"></script>
+<script defer src="/glossary/static/style-menu.js?v=14"></script>
+<script>
+window.glossaryRenderMath = function (root) {
+  if (!window.renderMathInElement) return;
+  window.renderMathInElement(root || document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    ignoredClasses: ["no-katex"],
+    throwOnError: false,
+    strict: "ignore",
+    trust: false
+  });
+};
+document.addEventListener("DOMContentLoaded", function () {
+  window.glossaryRenderMath(document.body);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D-песочница — Глоссарий</title>
+  <link rel="icon" type="image/svg+xml" href="/glossary/static/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap">
+  <script>
+  (function () {
+    try {
+      var glass = localStorage.getItem("glossary-glass") === "on";
+      var theme = localStorage.getItem("glossary-theme");
+      var accent = localStorage.getItem("glossary-accent");
+      if (glass) {
+        document.documentElement.dataset.glass = "on";
+        document.documentElement.dataset.glassVersion = "refraction";
+        document.documentElement.dataset.theme = "light";
+      } else {
+        document.documentElement.dataset.glass = "off";
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      }
+      if (["amber", "blue", "green", "violet"].indexOf(accent) >= 0) {
+        document.documentElement.dataset.accent = accent;
+      }
+    } catch (e) {}
+  })();
+  </script>
+  <link rel="stylesheet" href="/glossary/static/site-header.css?v=6">
+  <link rel="stylesheet" href="static/editor.css?v=10">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="/glossary/" class="site-header__brand">Глоссарий<span>.</span></a>
+    <details class="compact-menu site-header__menu">
+      <summary>Меню</summary>
+      <div class="compact-menu__panel">
+      <nav class="site-header__nav" aria-label="Разделы сайта">
+        <a href="/glossary/physics/">Физика</a>
+        <a href="/glossary/geom/">Геометрия</a>
+      </nav>
+      </div>
+    </details>
+    <div class="site-header__appearance" id="style-host"></div>
+  </div>
+</header>
+<div class="editor-heading">
+  <h1>3D-песочница</h1>
+  <div class="editor-actions">
+    <div class="control-group" role="group" aria-label="История действий">
+      <button class="btn icon-btn" id="undo" type="button" aria-label="Отменить" title="Отменить (Ctrl+Z)">↶</button>
+      <button class="btn icon-btn" id="redo" type="button" aria-label="Повторить" title="Повторить (Ctrl+Y)">↷</button>
+    </div>
+    <details class="project-menu" id="project-menu">
+      <summary class="btn">Проект <span aria-hidden="true">▾</span></summary>
+      <div class="project-menu__items">
+        <label class="file-label btn">Импорт файла<input type="file" id="import-file" aria-label="Импорт файла" accept=".json,.md,.txt,application/json,text/markdown,text/plain"></label>
+        <button class="btn" id="show-calculations" type="button" hidden aria-controls="calculation-details" aria-expanded="false">Расчёты</button>
+        <button class="btn" id="export-project" type="button">Скачать проект JSON</button>
+        <button class="btn" id="export-json" type="button">Скачать снимок JSON</button>
+        <button class="btn" id="export-stereo" type="button">Скачать блок stereo</button>
+        <button class="btn danger" id="clear" type="button">Очистить сцену</button>
+      </div>
+    </details>
+  </div>
+</div>
+<main class="editor-workspace">
+  <section class="panel" id="left" aria-label="Инструменты и примеры">
+    <h2>Инструменты</h2>
+    <details class="tool-group" open><summary>Основные</summary>
+      <div class="tools">
+      <button class="btn" data-tool="segment">Отрезок</button>
+      <button class="btn" data-tool="line">Прямая</button>
+      <button class="btn" data-tool="midpoint">Середина отрезка</button>
+      <button class="btn" data-tool="lineParallel">Прямая ∥ прямой</button>
+      <button class="btn" data-tool="plane3">Плоскость</button>
+      <button class="btn" data-tool="planeLineParallel" title="Через одну прямую параллельно другой">Плоскость ∥ прямой</button>
+      </div>
+    </details>
+    <details class="tool-group"><summary>Проекции</summary>
+      <div class="tools">
+      <button class="btn" data-tool="projOrtho">Проекция ⊥</button>
+      <button class="btn" data-tool="projParallel">Проекция ∥</button>
+      <button class="btn" data-tool="projSegOrtho">Проекция отрезка ⊥</button>
+      <button class="btn" data-tool="projSegParallel">Проекция отрезка ∥</button>
+      </div>
+    </details>
+    <details class="tool-group"><summary>Пересечения</summary>
+      <div class="tools">
+      <button class="btn" data-tool="linePlane">Прямая ∩ плоскость</button>
+      <button class="btn" data-tool="planePlane">Плоскость ∩ плоскость</button>
+      </div>
+    </details>
+    <h2>Примеры</h2>
+    <div class="examples">
+      <button class="btn" data-example="construction">Построение проекций</button>
+      <button class="btn" data-example="cube">Куб</button>
+      <button class="btn" data-example="three-planes">Три плоскости</button>
+      <button class="btn" data-example="perpendiculars">Перпендикуляры</button>
+      <button class="btn" data-example="parallel-projection">Параллельная проекция</button>
+    </div>
+  </section>
+  <section id="viewport-wrap" aria-label="Рабочая область">
+    <div class="scene-toolbar">
+      <div class="control-group" role="group" aria-label="Выбор и точки">
+        <button class="btn active" data-tool="select" type="button">Выбор</button>
+        <button class="btn" data-tool="point" type="button">+ Точка</button>
+        <button class="btn" id="move-point" type="button" hidden>Переместить</button>
+        <button class="btn" id="toggle-panels" type="button" aria-controls="left right" aria-expanded="true">Панели</button>
+      </div>
+      <div class="control-group" role="group" aria-label="Камера">
+        <label class="camera-view">
+          <span class="visually-hidden">Вид камеры</span>
+          <span class="btn camera-view__face" aria-hidden="true">
+            <span id="camera-view-text">Свободный</span>
+            <span>▾</span>
+          </span>
+          <select class="camera-view__native" id="camera-view" data-camera-control>
+            <option value="free" hidden disabled>Свободный</option>
+            <option value="oblique">Объём</option>
+            <option value="top">Сверху</option>
+            <option value="front">Спереди</option>
+            <option value="right">Справа</option>
+          </select>
+        </label>
+        <button class="btn" id="pan-view" type="button" aria-label="Сдвиг камеры" aria-pressed="false" title="Сдвиг камеры (Shift + перетаскивание)" data-camera-control>Сдвиг</button>
+        <button class="btn icon-btn" id="zoom-out" type="button" aria-label="Отдалить" title="Отдалить" data-camera-control>−</button>
+        <button class="btn icon-btn" id="zoom-in" type="button" aria-label="Приблизить" title="Приблизить" data-camera-control>+</button>
+        <button class="btn icon-btn" id="reset-view" type="button" aria-label="Подогнать сцену" title="Подогнать сцену" data-camera-control>⌂</button>
+      </div>
+    </div>
+    <form id="point-form" class="point-form" aria-label="Координаты точки" hidden>
+      <div class="point-form__controls">
+        <label data-axis="x">X<input type="number" name="x" step="any" required inputmode="decimal" aria-label="Координата X"></label>
+        <label data-axis="y">Y<input type="number" name="y" step="any" required inputmode="decimal" aria-label="Высота Y"></label>
+        <label data-axis="z">Z<input type="number" name="z" step="any" required inputmode="decimal" aria-label="Координата Z"></label>
+        <button id="apply-point" class="btn primary" type="submit">Поставить</button>
+        <button id="cancel-point" class="btn icon-btn" type="button" aria-label="Отменить установку точки" title="Отмена">×</button>
+      </div>
+      <p id="point-help">Коснись сетки, затем потяни цветную ось или введи координаты.</p>
+    </form>
+    <div id="viewport" role="region" aria-label="3D-сцена" tabindex="0">
+      <div id="point-handles" aria-hidden="true" hidden>
+        <span class="point-handle" data-axis="x"><b>X</b></span>
+        <span class="point-handle" data-axis="y"><b>Y</b></span>
+        <span class="point-handle" data-axis="z"><b>Z</b></span>
+      </div>
+    </div>
+    <div class="scene-footer">
+      <div id="hint" role="status"></div>
+      <div id="status" role="status" aria-atomic="true"></div>
+    </div>
+  </section>
+  <section class="panel" id="right" aria-label="Объекты и свойства">
+    <h2>Объекты</h2>
+    <ul id="objects"></ul>
+    <h2>Свойства</h2>
+    <div id="properties"></div>
+  </section>
+</main>
+<script src="vendor/three.min.js"></script>
+<script src="js/geometry.js?v=1"></script>
+<script src="js/scene-core.js?v=6"></script>
+<script src="static/style-menu.js?v=3"></script>
+<script src="js/scene-calculations.js?v=1"></script>
+<script src="js/calculation-labels.js?v=2"></script>
+<script src="js/editor-view.js?v=13"></script>
+<script>
+(function () {
+  var sel = document.getElementById('camera-view');
+  var txt = document.getElementById('camera-view-text');
+  if (!sel || !txt) return;
+  function sync() {
+    var opt = sel.options[sel.selectedIndex];
+    txt.textContent = opt ? opt.textContent : 'Свободный';
+  }
+  var desc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  if (desc && desc.set && desc.get) {
+    Object.defineProperty(sel, 'value', {
+      configurable: true,
+      get: function () { return desc.get.call(this); },
+      set: function (v) { desc.set.call(this, v); sync(); }
+    });
+  }
+  sel.addEventListener('change', sync);
+  sync();
+})();
+</script>
+<script src="js/editor-app.js?v=12"></script>
+<script src="js/sandbox-api.js?v=2"></script>
+<footer class="site-footer editor-site-footer">
+  <div class="site-footer__inner">
+    <span class="site-footer__brand">Глоссарий.</span>
+    <nav class="site-footer__nav" aria-label="Навигация в подвале">
+      <a href="/glossary/physics/">Физика</a>
+      <a href="/glossary/geom/">Геометрия</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

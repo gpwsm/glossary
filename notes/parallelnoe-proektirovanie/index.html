@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Параллельное проектирование — Глоссарий</title>
+<meta name="description" content="§ 4.2 · Проекции точки, фигуры, прямой и отрезка. Пять свойств с доказательствами.">
+<link rel="icon" type="image/svg+xml" href="/glossary/static/favicon.svg">
+<link rel="canonical" href="/glossary/notes/parallelnoe-proektirovanie/">
+
+<meta property="og:site_name" content="Глоссарий">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Параллельное проектирование">
+<meta property="og:description" content="§ 4.2 · Проекции точки, фигуры, прямой и отрезка. Пять свойств с доказательствами.">
+<meta property="og:url" content="https://gpwsm.github.io/glossary/notes/parallelnoe-proektirovanie">
+<meta property="og:image" content="https://gpwsm.github.io/glossary/static/share-glossary.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Глоссарий по физике и геометрии">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Math&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var allowed = {
+    "source-serif": 1, "noto-serif": 1, "pt-serif": 1, "literata": 1,
+    "plex": 1, "merriweather": 1, "source-sans": 1
+  };
+  var fontUrls = {
+    "noto-serif": "https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "pt-serif": "https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap",
+    "literata": "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap",
+    "plex": "https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "merriweather": "https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap",
+    "source-sans": "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+  };
+  window.glossaryEnsureFont = function (key) {
+    var href = fontUrls[key];
+    if (!href || document.querySelector('link[data-gfont="' + key + '"]')) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.setAttribute("data-gfont", key);
+    document.head.appendChild(link);
+  };
+  try {
+    var v = localStorage.getItem("glossary-font");
+    if (allowed[v]) {
+      document.documentElement.setAttribute("data-font", v);
+      if (localStorage.getItem("glossary-glass") === "off") window.glossaryEnsureFont(v);
+    }
+    var theme = localStorage.getItem("glossary-theme");
+    if (localStorage.getItem("glossary-pattern") === "on") document.documentElement.dataset.pattern = "on";
+    var glassOn = localStorage.getItem("glossary-glass") !== "off";
+    if (glassOn) {
+      document.documentElement.dataset.glass = "on";
+      document.documentElement.dataset.glassVersion = "refraction";
+      document.documentElement.dataset.theme = "light";
+    }
+    var accent = localStorage.getItem("glossary-accent");
+    if (theme === "light" || glassOn) document.documentElement.dataset.theme = "light";
+    if (["amber", "blue", "green", "violet"].includes(accent)) {
+      document.documentElement.dataset.accent = accent;
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --font-sans: "Work Sans", sans-serif;
+    --font-serif: "Source Serif 4", "Noto Sans Math", Georgia, serif;
+    --ink: #1B1D22;
+    --surface: #24262C;
+    --surface-2: #2C2E35;
+    --line: #3A3C43;
+    --paper: #EFE9DD;
+    --paper-line: #DAD2C0;
+    --text: #EDEAE1;
+    --text-dim: #9C978A;
+    --amber: #E3A548;
+    --amber-dim: #7A5A2C;
+    --teal: #4E9E86;
+    --terracotta: #C1614B;
+  }
+  html[data-font="noto-serif"] { --font-serif: "Noto Serif", "Noto Sans Math", serif; }
+  html[data-font="pt-serif"] { --font-serif: "PT Serif", "Noto Sans Math", serif; }
+  html[data-font="literata"] { --font-serif: "Literata", "Noto Sans Math", serif; }
+  html[data-font="plex"] { --font-serif: "IBM Plex Serif", "Noto Sans Math", serif; }
+  html[data-font="merriweather"] { --font-serif: "Merriweather", "Noto Sans Math", serif; }
+  html[data-font="source-sans"] { --font-serif: "Source Sans 3", "Noto Sans Math", sans-serif; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  .serif { font-family: var(--font-serif); }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+  header.site {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 20px;
+    margin-bottom: 8px;
+  }
+  .font-pick select {
+    width: auto;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 5px 8px;
+    cursor: pointer;
+  }
+  .font-pick select:focus { outline: none; border-color: var(--amber-dim); }
+  input, textarea {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 3px;
+    padding: 9px 11px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    width: 100%;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--amber-dim); }
+  label { display: block; font-size: 12px; color: var(--text-dim); margin: 14px 0 5px; }
+  button, .btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  button:hover, .btn:hover { border-color: var(--text-dim); text-decoration: none; }
+  button.primary, .btn.primary { background: var(--amber); border-color: var(--amber); color: #24170a; }
+  button.primary:hover { background: #edb35f; }
+  button.danger { color: var(--terracotta); }
+  button.ghost { background: none; border: none; color: var(--text-dim); padding: 4px 8px; }
+  .muted { color: var(--text-dim); }
+  .mono { font-variant-numeric: tabular-nums; }
+
+  /* ——— public motion ——— */
+  body.public {
+    background:
+      radial-gradient(900px 480px at 12% -10%, rgba(227,165,72,.08), transparent 55%),
+      radial-gradient(700px 420px at 110% 8%, rgba(78,158,134,.07), transparent 50%),
+      var(--ink);
+  }
+  body.public::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+    opacity: .55;
+    animation: grain 8s steps(6) infinite;
+  }
+  body.public > .wrap { position: relative; z-index: 1; }
+  body.public .brand span {
+    display: inline-block;
+    animation: pulse-dot 2.8s ease-in-out infinite;
+  }
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 8px 18px 16px;
+    border-left: 3px solid var(--accent, var(--amber));
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: background .3s ease, padding-left .35s cubic-bezier(.22,1,.36,1), border-color .3s ease;
+  }
+  .topic-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent, var(--amber)) 16%, transparent), transparent);
+    transition: width .4s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link { display: block; text-decoration: none; color: inherit; }
+  a.topic-link:hover { text-decoration: none; }
+  a.topic-link:hover .topic-row {
+    padding-left: 22px;
+    background: var(--surface);
+  }
+  a.topic-link:hover .topic-row::before { width: 100%; }
+  a.topic-link:hover .topic-name { color: var(--paper); }
+  .topic-name { font-size: 19px; color: var(--text); font-weight: 600; transition: color .25s ease, transform .35s cubic-bezier(.22,1,.36,1); }
+  a.topic-link:hover .topic-name { transform: translateX(2px); }
+  .topic-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link:hover .topic-arrow { opacity: 1; transform: translateX(0); }
+
+  .term-row {
+    padding: 18px 4px 18px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background .3s ease, padding-left .35s ease, border-color .3s ease;
+    border-radius: 2px;
+  }
+  .term-row:hover {
+    padding-left: 10px;
+    background: linear-gradient(90deg, rgba(227,165,72,.07), transparent 70%);
+    border-color: var(--amber-dim);
+  }
+  .term-word {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--amber);
+    display: inline-block;
+    transition: letter-spacing .35s ease, color .25s ease;
+  }
+  .term-row:hover .term-word { letter-spacing: .02em; color: #edb35f; }
+  .term-def { font-size: 16px; margin-top: 6px; color: var(--text); white-space: pre-wrap; text-transform: none; }
+  .preserve-lines { white-space: pre-wrap; text-transform: none; }
+  .term-ex { font-size: 14px; margin-top: 8px; color: var(--text-dim); font-style: italic; }
+  .math-inline {
+    display: inline;
+    white-space: normal;
+    vertical-align: baseline;
+  }
+  .math-block {
+    display: block;
+    margin: 0.35em 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  /* в карточках/определениях не раздувать высоту */
+  .term-def .math-block,
+  .term-ex .math-block,
+  .term-word .math-block,
+  .face .math-block,
+  .preserve-lines .math-block {
+    display: inline;
+    margin: 0 0.15em;
+    text-align: inherit;
+    overflow: visible;
+  }
+  .katex { font-size: 1.05em; color: inherit; }
+  .katex-display { margin: 0.35em 0; overflow-x: auto; overflow-y: hidden; }
+  .katex-display > .katex { text-align: center; }
+  .term-def .katex-display,
+  .term-ex .katex-display,
+  .face .katex-display {
+    display: inline-block;
+    margin: 0.1em 0;
+    text-align: left;
+  }
+  .face .katex, .term-def .katex, .term-ex .katex { color: inherit; }
+
+  .empty-state { animation: rise .7s cubic-bezier(.22,1,.36,1) .1s both; }
+  .btn.primary, button.primary {
+    transition: background .2s ease, transform .2s ease, box-shadow .25s ease;
+  }
+  body.public .btn.primary:hover, body.public button.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(227,165,72,.22);
+  }
+  body.public .btn.primary:active, body.public button.primary:active { transform: translateY(0); }
+
+  a.realm-switch, a.realm-cta {
+    border-color: #C1614B;
+    color: #E8C4B8;
+  }
+  a.realm-cta {
+    background: rgba(193, 97, 75, 0.14);
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(193, 97, 75, 0.45);
+    font-size: 14px;
+    color: #EFE9DD;
+  }
+  a.realm-cta:hover { border-color: #C1614B; background: rgba(193, 97, 75, 0.22); text-decoration: none; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.85); }
+  }
+  @keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-1%, 1%); }
+    40% { transform: translate(1%, -1%); }
+    60% { transform: translate(-1%, -1%); }
+    80% { transform: translate(1%, 1%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.public::before, body.public .brand span { animation: none; }
+    .hero-block, .topic-row, .term-row, .empty-state {
+      animation: none;
+    }
+    .topic-row, .term-row, .topic-name, .topic-arrow, a.topic-link:hover .topic-row { transition: none; }
+  }
+
+  /* Reading layout refinement */
+  :root { --text-dim: #bbb5a8; }
+  .font-pick select { min-height:36px; border-radius:8px; }
+  input, textarea, button, .btn { border-radius:10px; }
+  input:not([type="hidden"]), button, .btn { min-height:44px; }
+  .search-form { display:flex; gap:10px; align-items:stretch; }
+  .search-form input { flex:1; min-width:0; }
+  .search-form button { flex:none; }
+  .topic-list { display:grid; gap:10px; padding-block:10px; }
+  .topic-row { background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent,var(--amber)); border-radius:12px; padding:18px; }
+  .topic-name { line-height:1.4; overflow-wrap:anywhere; }
+  .term-row { padding-block:22px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+  body.public::before, body.public .brand span { animation:none; }
+  @media(max-width:480px) {
+    .wrap { padding-inline:16px; }
+    .topic-row { gap:10px; padding:15px 12px; }
+    .topic-name { font-size:19px; }
+    .topic-arrow { display:none; }
+  }
+
+</style>
+<link rel="stylesheet" href="/glossary/static/katex/katex.min.css">
+
+
+<style>
+  .conspect-article { margin-top: 8px; }
+  .conspect-h {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 28px 0 10px;
+    color: var(--paper);
+    line-height: 1.25;
+  }
+  h3.conspect-h { font-size: 18px; margin-top: 22px; color: var(--text); }
+  .conspect-p {
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 1.65;
+    margin: 0 0 14px;
+    color: var(--text);
+  }
+  .conspect-list {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0 0 16px;
+    padding-left: 1.25em;
+    color: var(--text);
+  }
+  .conspect-list li { margin: 4px 0; }
+  .conspect-plot {
+    margin: 18px 0 22px;
+    padding: 14px 14px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .conspect-plot .plot-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--paper);
+    text-align: center;
+    margin: 0 0 8px;
+  }
+  .conspect-plot .plot-frame {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 4px 6px;
+    align-items: stretch;
+  }
+  .conspect-plot .plot-ylabel {
+    grid-column: 1;
+    grid-row: 1;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: center;
+    justify-self: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    font-family: var(--font-serif);
+  }
+  .conspect-plot .plot-canvas { grid-column: 2; grid-row: 1; min-width: 0; }
+  .conspect-plot .plot-xlabel {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    font-family: var(--font-serif);
+    margin-top: 2px;
+  }
+  .conspect-plot .plot-svg { width: 100%; height: auto; display: block; color: var(--text-dim); }
+  .conspect-plot .plot-bg { fill: rgba(0,0,0,.18); }
+  .conspect-plot .plot-grid { stroke: var(--line); stroke-width: 1; opacity: .55; }
+  .conspect-plot .plot-axis { stroke: var(--text); stroke-width: 1.5; }
+  .conspect-plot .plot-tickmark { stroke: var(--text-dim); stroke-width: 1.2; }
+  .conspect-plot .plot-tick {
+    fill: var(--text-dim);
+    font-size: 11px;
+    font-family: var(--font-sans);
+  }
+  .conspect-plot .plot-legend {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .conspect-plot .plot-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .conspect-plot .plot-legend i {
+    width: 14px;
+    height: 3px;
+    border-radius: 1px;
+    display: inline-block;
+  }
+
+  .conspect-callout {
+    margin: 18px 0 20px;
+    padding: 14px 16px 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    position: relative;
+  }
+  .conspect-callout.axiom {
+    border-left: 3px solid var(--teal);
+    background: linear-gradient(135deg, rgba(78,158,134,.12), transparent 55%);
+  }
+  .conspect-callout.theorem {
+    border-left: 3px solid var(--amber);
+    background: linear-gradient(135deg, rgba(227,165,72,.12), transparent 55%);
+  }
+  .callout-kicker {
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .callout-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: var(--paper);
+  }
+  .callout-body {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .stereo-figure {
+    margin: 18px 0 22px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(500px 220px at 20% 0%, rgba(227,165,72,.08), transparent 60%),
+      var(--surface);
+  }
+  .stereo-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .stereo-toolbar-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .stereo-caption { font-size: 15px; color: var(--paper); }
+  .stereo-canvas {
+    position: relative;
+    width: 100%;
+    height: min(52vw, 360px);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #16181e;
+    border: 1px solid var(--line);
+  }
+  .stereo-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .stereo-gl {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    visibility: hidden;
+  }
+  .stereo-gl canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+  }
+  .stereo-figure.is-orbiting .stereo-gl canvas:active { cursor: grabbing; }
+  .stereo-overlay {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 3;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(239,233,221,.35);
+    background: rgba(22,24,30,.82);
+    color: #EFE9DD;
+    font-size: 14px;
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+  }
+  .stereo-overlay:hover { border-color: rgba(239,233,221,.6); }
+  .stereo-figure.is-orbiting .stereo-overlay { display: none; }
+  .stereo-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .stereo-labels span {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font: 600 13px Georgia, "Times New Roman", serif;
+    color: #EFE9DD;
+    text-shadow: 0 1px 3px rgba(0,0,0,.85);
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .stereo-hint { margin: 8px 0 0; font-size: 12px; text-align: center; }
+  [data-theme="light"] .stereo-canvas { background: #fff; }
+  [data-theme="light"] .stereo-labels span {
+    color: #242b37;
+    text-shadow: 0 0 3px #fff, 0 0 5px #fff;
+  }
+  [data-theme="light"] .stereo-overlay {
+    color: #242b37;
+    background: rgba(255,255,255,.92);
+    border-color: var(--line);
+  }
+  [data-theme="light"] .stereo-overlay:hover { border-color: var(--text-dim); }
+
+  .csug-hint {
+    margin: 8px 0 0;
+    font-size: 13px;
+  }
+  .csug-flash {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .csug-tip {
+    position: absolute;
+    z-index: 40;
+    transform: translate(-50%, -120%);
+    background: var(--amber);
+    color: #24170a;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    white-space: nowrap;
+  }
+  .csug-tip[hidden] { display: none !important; }
+  .csug-panel {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    width: min(420px, calc(100vw - 32px));
+    max-height: min(78vh, 640px);
+    overflow: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 16px 48px rgba(0,0,0,.45);
+    padding: 14px 16px 16px;
+  }
+  .csug-panel[hidden] { display: none !important; }
+  .csug-panel h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .csug-panel .csug-sec {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin: 0 0 10px;
+  }
+  .csug-quote {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 8px 10px;
+    background: var(--ink);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 4px 4px 0;
+    max-height: 120px;
+    overflow: auto;
+    white-space: pre-wrap;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .csug-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .csug-panel label { margin-top: 10px; }
+</style>
+
+<link rel="stylesheet" href="/glossary/static/blocks.css?v=3">
+<link rel="stylesheet" href="/glossary/static/appearance.css?v=6">
+<link rel="stylesheet" href="/glossary/static/site-header.css?v=6">
+<link rel="stylesheet" href="/glossary/static/liquid-glass.css?v=10">
+<link rel="stylesheet" href="/glossary/static/crystal-v4/glass.css">
+<script type="module">
+  const html = document.documentElement;
+  const observe = new MutationObserver(enableCrystal);
+  function enableCrystal() {
+    if (html.dataset.glass === 'on' && html.dataset.glassVersion === 'refraction') {
+      observe.disconnect();
+      import('/glossary/static/crystal-v4/glass.js').catch(() => observe.observe(html, options));
+    }
+  }
+  const options = {attributes:true, attributeFilter:['data-glass','data-glass-version']};
+  observe.observe(html, options);
+  enableCrystal();
+</script>
+</head>
+<body class="public geom-realm">
+<a class="skip-content" href="#main-content">К содержанию</a>
+
+
+
+<header class="site-header">
+  
+  
+  <div class="site-header__inner">
+    <a href="/glossary/" class="site-header__brand">Глоссарий<span>.</span></a>
+    <details class="compact-menu site-header__menu" name="header-menu">
+      <summary>Меню</summary>
+      <div class="compact-menu__panel">
+       <div class="site-header__menu-content">
+        <nav class="site-header__nav" aria-label="Разделы сайта">
+          
+          
+          <a href="/glossary/physics/">Физика</a>
+          <a href="/glossary/geom/" aria-current="true">Геометрия</a>
+        </nav>
+        
+       </div>
+      </div>
+    </details>
+    <details class="appearance site-header__appearance" name="header-menu">
+      <summary title="Оформление" aria-label="Оформление">◐</summary>
+      <div class="appearance-panel">
+       <div class="appearance-panel__content">
+        <p class="appearance-panel__title">Оформление</p>
+        <label class="pattern-option glass-option" for="site-glass">
+          <span><strong>Liquid Glass</strong><small>Стеклянные панели и переходы</small></span>
+          <input id="site-glass" type="checkbox" role="switch" aria-label="Liquid Glass">
+        </label>
+        <p class="glass-override-note" id="glass-override-note" hidden>Liquid Glass использует свой набор цветов и шрифтов.</p>
+        <fieldset><legend>Тема</legend>
+          <div class="theme-track">
+            <input type="range" min="0" max="1" step="1" id="theme-slide" aria-label="Тема">
+            <span>Светлая</span><span>Тёмная</span>
+          </div>
+        </fieldset>
+        <fieldset><legend>Шрифт текста</legend>
+          <div class="font-wheel">
+            <button type="button" data-step="-1" aria-label="Предыдущий шрифт">‹</button>
+            <output id="style-font" aria-live="polite"></output>
+            <button type="button" data-step="1" aria-label="Следующий шрифт">›</button>
+          </div>
+          <input id="font-slide" type="range" min="0" max="6" step="1" aria-label="Шрифт текста">
+        </fieldset>
+        <fieldset><legend>Акцентный цвет</legend><div class="swatches">
+          
+          <label title="Янтарный" style="--swatch:#e3a548"><input type="radio" name="style-accent" value="amber" aria-label="Янтарный"><span aria-hidden="true"></span></label>
+          
+          <label title="Синий" style="--swatch:#78adf2"><input type="radio" name="style-accent" value="blue" aria-label="Синий"><span aria-hidden="true"></span></label>
+          
+          <label title="Зелёный" style="--swatch:#79bfa1"><input type="radio" name="style-accent" value="green" aria-label="Зелёный"><span aria-hidden="true"></span></label>
+          
+          <label title="Сиреневый" style="--swatch:#bd99ed"><input type="radio" name="style-accent" value="violet" aria-label="Сиреневый"><span aria-hidden="true"></span></label>
+          
+        </div></fieldset>
+        <label class="pattern-option" for="site-pattern">Фоновый узор<input id="site-pattern" type="checkbox" role="switch"></label>
+       </div>
+      </div>
+    </details>
+  </div>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+
+
+
+
+
+
+<div class="hero-block" style="padding: 30px 0 18px;">
+  
+  <a href="/glossary/geom/" class="back-link">&larr; геометрия</a>
+  
+  <h1 class="serif" style="font-size:28px; font-weight:600; margin:10px 0 0; border-left: 4px solid #4e9e86; padding-left:12px;">
+    Параллельное проектирование
+  </h1>
+  <p style="margin:12px 0;"><a href="/glossary/notes/parallelnoe-proektirovanie/export.pdf" class="btn" style="text-decoration:none;">Скачать PDF</a></p>
+  
+  <p class="muted" style="margin: 10px 0 0; font-size:14px; max-width: 560px;">§ 4.2 · Проекции точки, фигуры, прямой и отрезка. Пять свойств с доказательствами.</p>
+  
+  
+  
+  
+</div>
+
+
+
+<article class="conspect-article serif" id="conspect-body" data-slug="parallelnoe-proektirovanie">
+  <h2 class="serif conspect-h" id="4-2-parallelnoe-proektirovanie" data-section="§ 4.2. Параллельное проектирование">§ 4.2. Параллельное проектирование</h2>
+<div class="conspect-p">Даны плоскость <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> и прямая <span class="math-inline" data-tex="$\ell$">$\ell$</span>, пересекающая её. Через точку <span class="math-inline" data-tex="$M$">$M$</span> проведём прямую <span class="math-inline" data-tex="$m$">$m$</span> в направлении <span class="math-inline" data-tex="$\ell$">$\ell$</span>. Точка <span class="math-inline" data-tex="$M_1=m\cap\alpha$">$M_1=m\cap\alpha$</span> называется параллельной проекцией точки <span class="math-inline" data-tex="$M$">$M$</span> на плоскость <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> в направлении <span class="math-inline" data-tex="$\ell$">$\ell$</span>. Если <span class="math-inline" data-tex="$M\in\alpha$">$M\in\alpha$</span>, то <span class="math-inline" data-tex="$M_1=M$">$M_1=M$</span>. Если <span class="math-inline" data-tex="$M\in\ell$">$M\in\ell$</span>, то <span class="math-inline" data-tex="$M_1=\ell\cap\alpha$">$M_1=\ell\cap\alpha$</span>.</div>
+<div class="conspect-p">Плоскость <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> — плоскость проектирования. Прямая <span class="math-inline" data-tex="$\ell$">$\ell$</span> задаёт направление проектирования.</div>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Проекция точки M в направлении ℓ&quot;, &quot;points&quot;: {&quot;p&quot;: [-2, 0, -1.5], &quot;q&quot;: [2, 0, -1.5], &quot;r&quot;: [2, 0, 1.5], &quot;s&quot;: [-2, 0, 1.5], &quot;M&quot;: [0.3, 1.2, 0], &quot;M1&quot;: [-0.3, 0, 0], &quot;u&quot;: [-1.2, 1.3, -0.65], &quot;v&quot;: [-1.95, -0.2, -0.65], &quot;alpha&quot;: [1.8, 0, 1.25]}, &quot;edges&quot;: [[&quot;p&quot;, &quot;q&quot;], [&quot;q&quot;, &quot;r&quot;], [&quot;r&quot;, &quot;s&quot;], [&quot;s&quot;, &quot;p&quot;], [&quot;M&quot;, &quot;M1&quot;, &quot;a&quot;], [&quot;u&quot;, &quot;v&quot;, &quot;b&quot;]], &quot;faces&quot;: [[&quot;p&quot;, &quot;q&quot;, &quot;r&quot;, &quot;s&quot;]], &quot;labels&quot;: {&quot;M&quot;: &quot;M&quot;, &quot;M1&quot;: &quot;M₁&quot;, &quot;u&quot;: &quot;ℓ&quot;, &quot;alpha&quot;: &quot;α&quot;}, &quot;camera&quot;: {&quot;az&quot;: 53, &quot;el&quot;: 25}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Проекция точки M в направлении ℓ</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Проекция точки M в направлении ℓ"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+<div class="conspect-p">Параллельной проекцией фигуры <span class="math-inline" data-tex="$F$">$F$</span> на <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> в направлении <span class="math-inline" data-tex="$\ell$">$\ell$</span> называется множество проекций всех точек, входящих в <span class="math-inline" data-tex="$F$">$F$</span>.</div>
+<h2 class="serif conspect-h" id="svoystva" data-section="Свойства">Свойства</h2>
+<ol class="conspect-list"><li>Проекция прямой, направление которой отличается от <span class="math-inline" data-tex="$\ell$">$\ell$</span>, — прямая.</li><li>Проекция отрезка на такой прямой — отрезок.</li><li>Проекции двух параллельных прямых — одна прямая или две параллельные прямые.</li><li>Проекции отрезков, лежащих на параллельных прямых, — два параллельных отрезка или два отрезка на одной прямой.</li><li>Длины проекций параллельных отрезков пропорциональны длинам исходных отрезков.</li></ol>
+<div class="conspect-p">Если прямая имеет направление <span class="math-inline" data-tex="$\ell$">$\ell$</span>, все её точки проецируются в одну точку.</div>
+<h3 class="serif conspect-h" id="dokazatelstva-svoystv-1-i-2" data-section="Доказательства свойств 1 и 2">Доказательства свойств 1 и 2</h3>
+<div class="conspect-p">Возьмём прямую <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и прямую <span class="math-inline" data-tex="$\ell_1$">$\ell_1$</span> направления <span class="math-inline" data-tex="$\ell$">$\ell$</span>, пересекающую <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span>. Они задают плоскость <span class="math-inline" data-tex="$\beta$">$\beta$</span>. След <span class="math-inline" data-tex="$\beta$">$\beta$</span> на <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> — прямая <span class="math-inline" data-tex="$a_1=\alpha\cap\beta$">$a_1=\alpha\cap\beta$</span>. Проектирующая прямая через любую точку <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> лежит в <span class="math-inline" data-tex="$\beta$">$\beta$</span>, поэтому её пересечение с <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> лежит на <span class="math-inline" data-tex="$a_1$">$a_1$</span>. И обратно, проектирующая прямая через любую точку <span class="math-inline" data-tex="$a_1$">$a_1$</span> пересекает <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> в плоскости <span class="math-inline" data-tex="$\beta$">$\beta$</span>. Значит, <span class="math-inline" data-tex="$a_1$">$a_1$</span> — проекция всей прямой <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span>.</div>
+<div class="conspect-p">Пусть <span class="math-inline" data-tex="$A\mapsto A_1$">$A\mapsto \textcolor{#E15B4F}{A_1}$</span>, <span class="math-inline" data-tex="$B\mapsto B_1$">$B\mapsto \textcolor{#5B92E1}{B_1}$</span>. В плоскости <span class="math-inline" data-tex="$\beta$">$\beta$</span> прямые <span class="math-inline" data-tex="$AA_1$">$\textcolor{#E15B4F}{AA_1}$</span> и <span class="math-inline" data-tex="$BB_1$">$\textcolor{#5B92E1}{BB_1}$</span> имеют направление <span class="math-inline" data-tex="$\ell$">$\ell$</span>. Проектирующая прямая через любую точку между <span class="math-inline" data-tex="$A$">$A$</span> и <span class="math-inline" data-tex="$B$">$B$</span> пересекает <span class="math-inline" data-tex="$a_1$">$a_1$</span> между <span class="math-inline" data-tex="$A_1$">$\textcolor{#E15B4F}{A_1}$</span> и <span class="math-inline" data-tex="$B_1$">$\textcolor{#5B92E1}{B_1}$</span>, и наоборот. Следовательно, проекция <span class="math-inline" data-tex="$[AB]$">$[AB]$</span> — весь отрезок <span class="math-inline" data-tex="$[A_1B_1]$">$[A_1B_1]$</span>.</div>
+<h3 class="serif conspect-h" id="dokazatelstva-svoystv-3-i-4" data-section="Доказательства свойств 3 и 4">Доказательства свойств 3 и 4</h3>
+<div class="conspect-p">Пусть <span class="math-inline" data-tex="$a\parallel b$">$\textcolor{#E15B4F}{a}\parallel \textcolor{#5B92E1}{b}$</span>. Если существует прямая <span class="math-inline" data-tex="$\ell_1\parallel\ell$">$\ell_1\parallel\ell$</span>, пересекающая обе прямые, то <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span>, <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> и <span class="math-inline" data-tex="$\ell_1$">$\ell_1$</span> лежат в одной плоскости <span class="math-inline" data-tex="$\beta$">$\beta$</span>. Поэтому проекции <span class="math-inline" data-tex="$a_1$">$a_1$</span> и <span class="math-inline" data-tex="$b_1$">$b_1$</span> совпадают с <span class="math-inline" data-tex="$\alpha\cap\beta$">$\alpha\cap\beta$</span>.</div>
+<div class="conspect-p">Если ни одна проектирующая прямая, пересекающая <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span>, не пересекает <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span>, проектирующие плоскости <span class="math-inline" data-tex="$\beta_1$">$\beta_1$</span> и <span class="math-inline" data-tex="$\beta_2$">$\beta_2$</span> параллельны. В них попарно параллельны прямые <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> и пересекающие их проектирующие прямые. Следы <span class="math-inline" data-tex="$\beta_1$">$\beta_1$</span> и <span class="math-inline" data-tex="$\beta_2$">$\beta_2$</span> на <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> параллельны, значит <span class="math-inline" data-tex="$a_1\parallel b_1$">$a_1\parallel b_1$</span>. Для отрезков берём проекции концов по свойству 2: они лежат на совпавших или параллельных проекциях прямых.</div>
+<h3 class="serif conspect-h" id="dokazatelstvo-svoystva-5-tri-sluchaya" data-section="Доказательство свойства 5. Три случая">Доказательство свойства 5. Три случая</h3>
+<div class="conspect-p">Обозначим проекции исходных параллельных отрезков <span class="math-inline" data-tex="$AB$">$AB$</span> и <span class="math-inline" data-tex="$CD$">$CD$</span> через <span class="math-inline" data-tex="$A_1B_1$">$A_1B_1$</span> и <span class="math-inline" data-tex="$C_1D_1$">$C_1D_1$</span>. Докажем <span class="math-inline" data-tex="$\dfrac{AB}{CD}=\dfrac{A_1B_1}{C_1D_1}$">$\dfrac{AB}{CD}=\dfrac{A_1B_1}{C_1D_1}$</span>.</div>
+<h3 class="serif conspect-h" id="obschiy-sluchay" data-section="Общий случай">Общий случай</h3>
+<div class="conspect-p">Для параллельных отрезков на разных прямых отложим на прямой <span class="math-inline" data-tex="$CD$">$CD$</span> от точки <span class="math-inline" data-tex="$C$">$C$</span> отрезок <span class="math-inline" data-tex="$CE=AB$">$CE=AB$</span> и обозначим его проекцию <span class="math-inline" data-tex="$C_1E_1$">$C_1E_1$</span>. По первому вспомогательному случаю имеем <span class="math-inline" data-tex="$A_1B_1=C_1E_1$">$A_1B_1=C_1E_1$</span>. По второму вспомогательному случаю имеем <span class="math-inline" data-tex="$\dfrac{CE}{CD}=\dfrac{C_1E_1}{C_1D_1}$">$\dfrac{CE}{CD}=\dfrac{C_1E_1}{C_1D_1}$</span>. Подстановка даёт <span class="math-inline" data-tex="$\dfrac{AB}{CD}=\dfrac{CE}{CD}=\dfrac{C_1E_1}{C_1D_1}=\dfrac{A_1B_1}{C_1D_1}$">$\dfrac{AB}{CD}=\dfrac{CE}{CD}=\dfrac{C_1E_1}{C_1D_1}=\dfrac{A_1B_1}{C_1D_1}$</span>.</div>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Отрезки AB и CE равны. Точка E лежит на прямой CD&quot;, &quot;points&quot;: {&quot;p&quot;: [-2, 0, -1.5], &quot;q&quot;: [2, 0, -1.5], &quot;r&quot;: [2, 0, 1.5], &quot;s&quot;: [-2, 0, 1.5], &quot;A&quot;: [-1.5, 1, -0.65], &quot;B&quot;: [-0.3, 1, -0.65], &quot;C&quot;: [-1.5, 1.35, 0.75], &quot;D&quot;: [1.4, 1.35, 0.75], &quot;E&quot;: [-0.3, 1.35, 0.75], &quot;A1&quot;: [-1.3, 0, -0.65], &quot;B1&quot;: [-0.1, 0, -0.65], &quot;C1&quot;: [-1.23, 0, 0.75], &quot;D1&quot;: [1.67, 0, 0.75], &quot;E1&quot;: [-0.03, 0, 0.75]}, &quot;edges&quot;: [[&quot;p&quot;, &quot;q&quot;], [&quot;q&quot;, &quot;r&quot;], [&quot;r&quot;, &quot;s&quot;], [&quot;s&quot;, &quot;p&quot;], [&quot;A&quot;, &quot;B&quot;, &quot;a&quot;], [&quot;C&quot;, &quot;D&quot;, &quot;a&quot;], [&quot;A1&quot;, &quot;B1&quot;, &quot;b&quot;], [&quot;C1&quot;, &quot;D1&quot;, &quot;b&quot;], [&quot;A&quot;, &quot;A1&quot;], [&quot;B&quot;, &quot;B1&quot;], [&quot;C&quot;, &quot;C1&quot;], [&quot;D&quot;, &quot;D1&quot;], [&quot;E&quot;, &quot;E1&quot;]], &quot;faces&quot;: [[&quot;p&quot;, &quot;q&quot;, &quot;r&quot;, &quot;s&quot;]], &quot;labels&quot;: {&quot;A&quot;: &quot;A&quot;, &quot;B&quot;: &quot;B&quot;, &quot;C&quot;: &quot;C&quot;, &quot;D&quot;: &quot;D&quot;, &quot;E&quot;: &quot;E&quot;, &quot;A1&quot;: &quot;A₁&quot;, &quot;B1&quot;: &quot;B₁&quot;, &quot;C1&quot;: &quot;C₁&quot;, &quot;D1&quot;: &quot;D₁&quot;, &quot;E1&quot;: &quot;E₁&quot;}, &quot;camera&quot;: {&quot;az&quot;: 53, &quot;el&quot;: 25}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Отрезки AB и CE равны. Точка E лежит на прямой CD</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Отрезки AB и CE равны. Точка E лежит на прямой CD"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+<h3 class="serif conspect-h" id="dva-vspomogatelnyh-sluchaya" data-section="Два вспомогательных случая">Два вспомогательных случая</h3>
+<ol class="conspect-list"><li>Пусть <span class="math-inline" data-tex="$AB$">$AB$</span> и <span class="math-inline" data-tex="$CD$">$CD$</span> лежат на разных параллельных прямых и имеют равную длину. Соединим концы так, чтобы <span class="math-inline" data-tex="$ABDC$">$ABDC$</span> был параллелограммом. Его противоположные стороны проецируются в параллельные отрезки или в отрезки на одной прямой. В первом случае получаем параллелограмм <span class="math-inline" data-tex="$A_1B_1D_1C_1$">$A_1B_1D_1C_1$</span> и равные стороны <span class="math-inline" data-tex="$A_1B_1=C_1D_1$">$A_1B_1=C_1D_1$</span>. Во втором случае равенство следует из теоремы Фалеса в проектирующей плоскости.</li><li>Если <span class="math-inline" data-tex="$AB$">$AB$</span> и <span class="math-inline" data-tex="$CD$">$CD$</span> лежат на одной прямой, проектирующие прямые через <span class="math-inline" data-tex="$A,B,C,D$">$A,B,C,D$</span> параллельны. По теореме Фалеса отношения соответствующих отрезков на исходной прямой и её проекции равны.</li></ol>
+</article>
+
+<section id="ticket" style="scroll-margin-top:110px;margin:2rem 0;line-height:1.6;overflow-wrap:anywhere">
+  <h2 class="serif">Задачи с разбором</h2>
+  
+  <details id="ticket-step-1" style="scroll-margin-top:112px;border-bottom:1px solid var(--line);padding:.8rem 0">
+    <summary style="cursor:pointer;font-weight:600">1. Дай определение проекции точки вдоль заданного направления. Какое ограничение есть на направление?</summary>
+    <p>Проекция точки — пересечение плоскости проекции с прямой, проходящей через точку в заданном направлении. Прямая, задающая направление, должна пересекать плоскость ровно в одной точке.</p>
+  </details>
+  
+  <details id="ticket-step-2" style="scroll-margin-top:112px;border-bottom:1px solid var(--line);padding:.8rem 0">
+    <summary style="cursor:pointer;font-weight:600">2. Докажи, что проекция прямой бывает прямой или точкой. Объясни, когда сохраняется параллельность проекций двух параллельных прямых.</summary>
+    <p>Если исходная прямая параллельна направлению проектирования, она целиком проецируется в точку. Иначе все проектирующие прямые её точек лежат во вспомогательной плоскости, а проекция — линия пересечения этой плоскости с плоскостью проекции. Для двух параллельных прямых вспомогательные плоскости либо совпадают, либо параллельны, поэтому невырожденные проекции либо совпадают, либо параллельны.</p>
+  </details>
+  
+  <details id="ticket-step-3" style="scroll-margin-top:112px;border-bottom:1px solid var(--line);padding:.8rem 0">
+    <summary style="cursor:pointer;font-weight:600">3. Сформулируй свойство отношений длин параллельных отрезков. Докажи его по конспекту через два вспомогательных случая и общий случай.</summary>
+    <p>Для параллельных отрезков, не вырождающихся в точки, AB/CD = A₁B₁/C₁D₁. Если отрезки лежат на одной прямой, это теорема Фалеса в проектирующей плоскости. Если отрезки равны и лежат на разных параллельных прямых, их можно сделать противоположными сторонами параллелограмма. Если проекция — параллелограмм, его противоположные стороны равны. При вырождении в прямую диагонали всё равно имеют общую середину по теореме Фалеса. Центральная симметрия относительно этой середины переводит одну проекцию стороны в другую, поэтому их длины равны. В общем случае откладываем на прямой CD отрезок CE = AB. Из равного случая A₁B₁ = C₁E₁, из случая одной прямой CE/CD = C₁E₁/C₁D₁. Подстановка даёт требуемое равенство.</p>
+  </details>
+  
+  <details id="ticket-extra" style="scroll-margin-top:112px;padding:.8rem 0"><summary style="cursor:pointer">Дополнительный вопрос · В каком из вспомогательных случаев отношения длин следуют непосредственно из теоремы Фалеса?</summary><p>Когда отрезки лежат на одной прямой. Их концы проектируются вдоль параллельных прямых в одной плоскости.</p></details>
+  <details id="warmup" style="padding:.8rem 0;scroll-margin-top:110px">
+    <summary style="cursor:pointer;font-weight:600">Разминка с разбором (3)</summary>
+    <p><b>M — середина AB. При параллельном проектировании A′ и B′ получились различными. Где лежит M′?</b></p><p>В середине A′B′. Параллельное проектирование сохраняет отношение отрезков на одной прямой, когда её проекция не вырождается в точку. Здесь A′M′ = M′B′.</p><p><b>Как выглядит проекция отрезка, параллельного направлению проектирования?</b></p><p>Точка. Все точки исходного отрезка лежат на одной проектирующей прямой. Она пересекает плоскость проекции в одной точке.</p><p><b>На отрезке AB отмечена точка M, причём AM : MB = 2 : 3. Проекция A′B′ имеет длину 15. Чему равна A′M′?</b></p><p>6. Отношение сохраняется. Проекцию разбиваем на 2 + 3 = 5 равных долей. Длина двух долей равна 15 × 2/5 = 6.</p>
+  </details>
+</section>
+<script>
+(() => {
+  function revealAnswer() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || !target.matches("#ticket > details")) return;
+    target.open = true;
+    target.scrollIntoView({block:"start"});
+  }
+  window.addEventListener("hashchange", revealAnswer);
+  window.addEventListener("load", revealAnswer, {once:true});
+  revealAnswer();
+})();
+</script>
+
+<script src="/glossary/static/geometry-editor/vendor/three.min.js" defer></script>
+<script src="/glossary/static/stereo-viewer.js?v=15" defer></script>
+
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span class="site-footer__brand">Глоссарий.</span>
+    <nav class="site-footer__nav" aria-label="Навигация в подвале">
+      <a href="/glossary/physics/">Физика</a>
+      <a href="/glossary/geom/">Геометрия</a>
+    </nav>
+  </div>
+</footer>
+<script defer src="/glossary/static/katex/katex.min.js"></script>
+<script defer src="/glossary/static/katex/auto-render.min.js"></script>
+<script defer src="/glossary/static/style-menu.js?v=14"></script>
+<script>
+window.glossaryRenderMath = function (root) {
+  if (!window.renderMathInElement) return;
+  window.renderMathInElement(root || document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    ignoredClasses: ["no-katex"],
+    throwOnError: false,
+    strict: "ignore",
+    trust: false
+  });
+};
+document.addEventListener("DOMContentLoaded", function () {
+  window.glossaryRenderMath(document.body);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Взаимное расположение прямых в пространстве — Глоссарий</title>
+<meta name="description" content="Конспект в глоссарии.">
+<link rel="icon" type="image/svg+xml" href="/glossary/static/favicon.svg">
+<link rel="canonical" href="/glossary/notes/vzaimnoe-raspolozhenie-pryamyh-v-prostranstve/">
+
+<meta property="og:site_name" content="Глоссарий">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Взаимное расположение прямых в пространстве">
+<meta property="og:description" content="Конспект в глоссарии.">
+<meta property="og:url" content="https://gpwsm.github.io/glossary/notes/vzaimnoe-raspolozhenie-pryamyh-v-prostranstve">
+<meta property="og:image" content="https://gpwsm.github.io/glossary/static/share-glossary.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Глоссарий по физике и геометрии">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Math&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var allowed = {
+    "source-serif": 1, "noto-serif": 1, "pt-serif": 1, "literata": 1,
+    "plex": 1, "merriweather": 1, "source-sans": 1
+  };
+  var fontUrls = {
+    "noto-serif": "https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "pt-serif": "https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap",
+    "literata": "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap",
+    "plex": "https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "merriweather": "https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap",
+    "source-sans": "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+  };
+  window.glossaryEnsureFont = function (key) {
+    var href = fontUrls[key];
+    if (!href || document.querySelector('link[data-gfont="' + key + '"]')) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.setAttribute("data-gfont", key);
+    document.head.appendChild(link);
+  };
+  try {
+    var v = localStorage.getItem("glossary-font");
+    if (allowed[v]) {
+      document.documentElement.setAttribute("data-font", v);
+      if (localStorage.getItem("glossary-glass") === "off") window.glossaryEnsureFont(v);
+    }
+    var theme = localStorage.getItem("glossary-theme");
+    if (localStorage.getItem("glossary-pattern") === "on") document.documentElement.dataset.pattern = "on";
+    var glassOn = localStorage.getItem("glossary-glass") !== "off";
+    if (glassOn) {
+      document.documentElement.dataset.glass = "on";
+      document.documentElement.dataset.glassVersion = "refraction";
+      document.documentElement.dataset.theme = "light";
+    }
+    var accent = localStorage.getItem("glossary-accent");
+    if (theme === "light" || glassOn) document.documentElement.dataset.theme = "light";
+    if (["amber", "blue", "green", "violet"].includes(accent)) {
+      document.documentElement.dataset.accent = accent;
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --font-sans: "Work Sans", sans-serif;
+    --font-serif: "Source Serif 4", "Noto Sans Math", Georgia, serif;
+    --ink: #1B1D22;
+    --surface: #24262C;
+    --surface-2: #2C2E35;
+    --line: #3A3C43;
+    --paper: #EFE9DD;
+    --paper-line: #DAD2C0;
+    --text: #EDEAE1;
+    --text-dim: #9C978A;
+    --amber: #E3A548;
+    --amber-dim: #7A5A2C;
+    --teal: #4E9E86;
+    --terracotta: #C1614B;
+  }
+  html[data-font="noto-serif"] { --font-serif: "Noto Serif", "Noto Sans Math", serif; }
+  html[data-font="pt-serif"] { --font-serif: "PT Serif", "Noto Sans Math", serif; }
+  html[data-font="literata"] { --font-serif: "Literata", "Noto Sans Math", serif; }
+  html[data-font="plex"] { --font-serif: "IBM Plex Serif", "Noto Sans Math", serif; }
+  html[data-font="merriweather"] { --font-serif: "Merriweather", "Noto Sans Math", serif; }
+  html[data-font="source-sans"] { --font-serif: "Source Sans 3", "Noto Sans Math", sans-serif; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  .serif { font-family: var(--font-serif); }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+  header.site {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 20px;
+    margin-bottom: 8px;
+  }
+  .font-pick select {
+    width: auto;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 5px 8px;
+    cursor: pointer;
+  }
+  .font-pick select:focus { outline: none; border-color: var(--amber-dim); }
+  input, textarea {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 3px;
+    padding: 9px 11px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    width: 100%;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--amber-dim); }
+  label { display: block; font-size: 12px; color: var(--text-dim); margin: 14px 0 5px; }
+  button, .btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  button:hover, .btn:hover { border-color: var(--text-dim); text-decoration: none; }
+  button.primary, .btn.primary { background: var(--amber); border-color: var(--amber); color: #24170a; }
+  button.primary:hover { background: #edb35f; }
+  button.danger { color: var(--terracotta); }
+  button.ghost { background: none; border: none; color: var(--text-dim); padding: 4px 8px; }
+  .muted { color: var(--text-dim); }
+  .mono { font-variant-numeric: tabular-nums; }
+
+  /* ——— public motion ——— */
+  body.public {
+    background:
+      radial-gradient(900px 480px at 12% -10%, rgba(227,165,72,.08), transparent 55%),
+      radial-gradient(700px 420px at 110% 8%, rgba(78,158,134,.07), transparent 50%),
+      var(--ink);
+  }
+  body.public::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+    opacity: .55;
+    animation: grain 8s steps(6) infinite;
+  }
+  body.public > .wrap { position: relative; z-index: 1; }
+  body.public .brand span {
+    display: inline-block;
+    animation: pulse-dot 2.8s ease-in-out infinite;
+  }
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 8px 18px 16px;
+    border-left: 3px solid var(--accent, var(--amber));
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: background .3s ease, padding-left .35s cubic-bezier(.22,1,.36,1), border-color .3s ease;
+  }
+  .topic-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent, var(--amber)) 16%, transparent), transparent);
+    transition: width .4s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link { display: block; text-decoration: none; color: inherit; }
+  a.topic-link:hover { text-decoration: none; }
+  a.topic-link:hover .topic-row {
+    padding-left: 22px;
+    background: var(--surface);
+  }
+  a.topic-link:hover .topic-row::before { width: 100%; }
+  a.topic-link:hover .topic-name { color: var(--paper); }
+  .topic-name { font-size: 19px; color: var(--text); font-weight: 600; transition: color .25s ease, transform .35s cubic-bezier(.22,1,.36,1); }
+  a.topic-link:hover .topic-name { transform: translateX(2px); }
+  .topic-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link:hover .topic-arrow { opacity: 1; transform: translateX(0); }
+
+  .term-row {
+    padding: 18px 4px 18px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background .3s ease, padding-left .35s ease, border-color .3s ease;
+    border-radius: 2px;
+  }
+  .term-row:hover {
+    padding-left: 10px;
+    background: linear-gradient(90deg, rgba(227,165,72,.07), transparent 70%);
+    border-color: var(--amber-dim);
+  }
+  .term-word {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--amber);
+    display: inline-block;
+    transition: letter-spacing .35s ease, color .25s ease;
+  }
+  .term-row:hover .term-word { letter-spacing: .02em; color: #edb35f; }
+  .term-def { font-size: 16px; margin-top: 6px; color: var(--text); white-space: pre-wrap; text-transform: none; }
+  .preserve-lines { white-space: pre-wrap; text-transform: none; }
+  .term-ex { font-size: 14px; margin-top: 8px; color: var(--text-dim); font-style: italic; }
+  .math-inline {
+    display: inline;
+    white-space: normal;
+    vertical-align: baseline;
+  }
+  .math-block {
+    display: block;
+    margin: 0.35em 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  /* в карточках/определениях не раздувать высоту */
+  .term-def .math-block,
+  .term-ex .math-block,
+  .term-word .math-block,
+  .face .math-block,
+  .preserve-lines .math-block {
+    display: inline;
+    margin: 0 0.15em;
+    text-align: inherit;
+    overflow: visible;
+  }
+  .katex { font-size: 1.05em; color: inherit; }
+  .katex-display { margin: 0.35em 0; overflow-x: auto; overflow-y: hidden; }
+  .katex-display > .katex { text-align: center; }
+  .term-def .katex-display,
+  .term-ex .katex-display,
+  .face .katex-display {
+    display: inline-block;
+    margin: 0.1em 0;
+    text-align: left;
+  }
+  .face .katex, .term-def .katex, .term-ex .katex { color: inherit; }
+
+  .empty-state { animation: rise .7s cubic-bezier(.22,1,.36,1) .1s both; }
+  .btn.primary, button.primary {
+    transition: background .2s ease, transform .2s ease, box-shadow .25s ease;
+  }
+  body.public .btn.primary:hover, body.public button.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(227,165,72,.22);
+  }
+  body.public .btn.primary:active, body.public button.primary:active { transform: translateY(0); }
+
+  a.realm-switch, a.realm-cta {
+    border-color: #C1614B;
+    color: #E8C4B8;
+  }
+  a.realm-cta {
+    background: rgba(193, 97, 75, 0.14);
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(193, 97, 75, 0.45);
+    font-size: 14px;
+    color: #EFE9DD;
+  }
+  a.realm-cta:hover { border-color: #C1614B; background: rgba(193, 97, 75, 0.22); text-decoration: none; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.85); }
+  }
+  @keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-1%, 1%); }
+    40% { transform: translate(1%, -1%); }
+    60% { transform: translate(-1%, -1%); }
+    80% { transform: translate(1%, 1%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.public::before, body.public .brand span { animation: none; }
+    .hero-block, .topic-row, .term-row, .empty-state {
+      animation: none;
+    }
+    .topic-row, .term-row, .topic-name, .topic-arrow, a.topic-link:hover .topic-row { transition: none; }
+  }
+
+  /* Reading layout refinement */
+  :root { --text-dim: #bbb5a8; }
+  .font-pick select { min-height:36px; border-radius:8px; }
+  input, textarea, button, .btn { border-radius:10px; }
+  input:not([type="hidden"]), button, .btn { min-height:44px; }
+  .search-form { display:flex; gap:10px; align-items:stretch; }
+  .search-form input { flex:1; min-width:0; }
+  .search-form button { flex:none; }
+  .topic-list { display:grid; gap:10px; padding-block:10px; }
+  .topic-row { background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent,var(--amber)); border-radius:12px; padding:18px; }
+  .topic-name { line-height:1.4; overflow-wrap:anywhere; }
+  .term-row { padding-block:22px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+  body.public::before, body.public .brand span { animation:none; }
+  @media(max-width:480px) {
+    .wrap { padding-inline:16px; }
+    .topic-row { gap:10px; padding:15px 12px; }
+    .topic-name { font-size:19px; }
+    .topic-arrow { display:none; }
+  }
+
+</style>
+<link rel="stylesheet" href="/glossary/static/katex/katex.min.css">
+
+
+<style>
+  .conspect-article { margin-top: 8px; }
+  .conspect-h {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 28px 0 10px;
+    color: var(--paper);
+    line-height: 1.25;
+  }
+  h3.conspect-h { font-size: 18px; margin-top: 22px; color: var(--text); }
+  .conspect-p {
+    font-family: var(--font-serif);
+    font-size: 16.5px;
+    line-height: 1.65;
+    margin: 0 0 14px;
+    color: var(--text);
+  }
+  .conspect-list {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.55;
+    margin: 0 0 16px;
+    padding-left: 1.25em;
+    color: var(--text);
+  }
+  .conspect-list li { margin: 4px 0; }
+  .conspect-plot {
+    margin: 18px 0 22px;
+    padding: 14px 14px 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .conspect-plot .plot-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    color: var(--paper);
+    text-align: center;
+    margin: 0 0 8px;
+  }
+  .conspect-plot .plot-frame {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    grid-template-rows: 1fr auto;
+    gap: 4px 6px;
+    align-items: stretch;
+  }
+  .conspect-plot .plot-ylabel {
+    grid-column: 1;
+    grid-row: 1;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: center;
+    justify-self: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    font-family: var(--font-serif);
+  }
+  .conspect-plot .plot-canvas { grid-column: 2; grid-row: 1; min-width: 0; }
+  .conspect-plot .plot-xlabel {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    font-family: var(--font-serif);
+    margin-top: 2px;
+  }
+  .conspect-plot .plot-svg { width: 100%; height: auto; display: block; color: var(--text-dim); }
+  .conspect-plot .plot-bg { fill: rgba(0,0,0,.18); }
+  .conspect-plot .plot-grid { stroke: var(--line); stroke-width: 1; opacity: .55; }
+  .conspect-plot .plot-axis { stroke: var(--text); stroke-width: 1.5; }
+  .conspect-plot .plot-tickmark { stroke: var(--text-dim); stroke-width: 1.2; }
+  .conspect-plot .plot-tick {
+    fill: var(--text-dim);
+    font-size: 11px;
+    font-family: var(--font-sans);
+  }
+  .conspect-plot .plot-legend {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--text);
+  }
+  .conspect-plot .plot-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .conspect-plot .plot-legend i {
+    width: 14px;
+    height: 3px;
+    border-radius: 1px;
+    display: inline-block;
+  }
+
+  .conspect-callout {
+    margin: 18px 0 20px;
+    padding: 14px 16px 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    position: relative;
+  }
+  .conspect-callout.axiom {
+    border-left: 3px solid var(--teal);
+    background: linear-gradient(135deg, rgba(78,158,134,.12), transparent 55%);
+  }
+  .conspect-callout.theorem {
+    border-left: 3px solid var(--amber);
+    background: linear-gradient(135deg, rgba(227,165,72,.12), transparent 55%);
+  }
+  .callout-kicker {
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .callout-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    color: var(--paper);
+  }
+  .callout-body {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .stereo-figure {
+    margin: 18px 0 22px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background:
+      radial-gradient(500px 220px at 20% 0%, rgba(227,165,72,.08), transparent 60%),
+      var(--surface);
+  }
+  .stereo-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .stereo-toolbar-actions { display: flex; gap: 6px; flex-shrink: 0; }
+  .stereo-caption { font-size: 15px; color: var(--paper); }
+  .stereo-canvas {
+    position: relative;
+    width: 100%;
+    height: min(52vw, 360px);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #16181e;
+    border: 1px solid var(--line);
+  }
+  .stereo-preview {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .stereo-gl {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    visibility: hidden;
+  }
+  .stereo-gl canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+  }
+  .stereo-figure.is-orbiting .stereo-gl canvas:active { cursor: grabbing; }
+  .stereo-overlay {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    z-index: 3;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(239,233,221,.35);
+    background: rgba(22,24,30,.82);
+    color: #EFE9DD;
+    font-size: 14px;
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+  }
+  .stereo-overlay:hover { border-color: rgba(239,233,221,.6); }
+  .stereo-figure.is-orbiting .stereo-overlay { display: none; }
+  .stereo-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .stereo-labels span {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font: 600 13px Georgia, "Times New Roman", serif;
+    color: #EFE9DD;
+    text-shadow: 0 1px 3px rgba(0,0,0,.85);
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .stereo-hint { margin: 8px 0 0; font-size: 12px; text-align: center; }
+  [data-theme="light"] .stereo-canvas { background: #fff; }
+  [data-theme="light"] .stereo-labels span {
+    color: #242b37;
+    text-shadow: 0 0 3px #fff, 0 0 5px #fff;
+  }
+  [data-theme="light"] .stereo-overlay {
+    color: #242b37;
+    background: rgba(255,255,255,.92);
+    border-color: var(--line);
+  }
+  [data-theme="light"] .stereo-overlay:hover { border-color: var(--text-dim); }
+
+  .csug-hint {
+    margin: 8px 0 0;
+    font-size: 13px;
+  }
+  .csug-flash {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    border: 1px solid var(--teal);
+    color: var(--teal);
+    border-radius: 4px;
+    font-size: 13px;
+  }
+  .csug-tip {
+    position: absolute;
+    z-index: 40;
+    transform: translate(-50%, -120%);
+    background: var(--amber);
+    color: #24170a;
+    border: none;
+    border-radius: 4px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    white-space: nowrap;
+  }
+  .csug-tip[hidden] { display: none !important; }
+  .csug-panel {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    width: min(420px, calc(100vw - 32px));
+    max-height: min(78vh, 640px);
+    overflow: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 16px 48px rgba(0,0,0,.45);
+    padding: 14px 16px 16px;
+  }
+  .csug-panel[hidden] { display: none !important; }
+  .csug-panel h2 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .csug-panel .csug-sec {
+    font-size: 12px;
+    color: var(--text-dim);
+    margin: 0 0 10px;
+  }
+  .csug-quote {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 8px 10px;
+    background: var(--ink);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 4px 4px 0;
+    max-height: 120px;
+    overflow: auto;
+    white-space: pre-wrap;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  .csug-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .csug-panel label { margin-top: 10px; }
+</style>
+
+<link rel="stylesheet" href="/glossary/static/blocks.css?v=3">
+<link rel="stylesheet" href="/glossary/static/appearance.css?v=6">
+<link rel="stylesheet" href="/glossary/static/site-header.css?v=6">
+<link rel="stylesheet" href="/glossary/static/liquid-glass.css?v=10">
+<link rel="stylesheet" href="/glossary/static/crystal-v4/glass.css">
+<script type="module">
+  const html = document.documentElement;
+  const observe = new MutationObserver(enableCrystal);
+  function enableCrystal() {
+    if (html.dataset.glass === 'on' && html.dataset.glassVersion === 'refraction') {
+      observe.disconnect();
+      import('/glossary/static/crystal-v4/glass.js').catch(() => observe.observe(html, options));
+    }
+  }
+  const options = {attributes:true, attributeFilter:['data-glass','data-glass-version']};
+  observe.observe(html, options);
+  enableCrystal();
+</script>
+</head>
+<body class="public geom-realm">
+<a class="skip-content" href="#main-content">К содержанию</a>
+
+
+
+<header class="site-header">
+  
+  
+  <div class="site-header__inner">
+    <a href="/glossary/" class="site-header__brand">Глоссарий<span>.</span></a>
+    <details class="compact-menu site-header__menu" name="header-menu">
+      <summary>Меню</summary>
+      <div class="compact-menu__panel">
+       <div class="site-header__menu-content">
+        <nav class="site-header__nav" aria-label="Разделы сайта">
+          
+          
+          <a href="/glossary/physics/">Физика</a>
+          <a href="/glossary/geom/" aria-current="true">Геометрия</a>
+        </nav>
+        
+       </div>
+      </div>
+    </details>
+    <details class="appearance site-header__appearance" name="header-menu">
+      <summary title="Оформление" aria-label="Оформление">◐</summary>
+      <div class="appearance-panel">
+       <div class="appearance-panel__content">
+        <p class="appearance-panel__title">Оформление</p>
+        <label class="pattern-option glass-option" for="site-glass">
+          <span><strong>Liquid Glass</strong><small>Стеклянные панели и переходы</small></span>
+          <input id="site-glass" type="checkbox" role="switch" aria-label="Liquid Glass">
+        </label>
+        <p class="glass-override-note" id="glass-override-note" hidden>Liquid Glass использует свой набор цветов и шрифтов.</p>
+        <fieldset><legend>Тема</legend>
+          <div class="theme-track">
+            <input type="range" min="0" max="1" step="1" id="theme-slide" aria-label="Тема">
+            <span>Светлая</span><span>Тёмная</span>
+          </div>
+        </fieldset>
+        <fieldset><legend>Шрифт текста</legend>
+          <div class="font-wheel">
+            <button type="button" data-step="-1" aria-label="Предыдущий шрифт">‹</button>
+            <output id="style-font" aria-live="polite"></output>
+            <button type="button" data-step="1" aria-label="Следующий шрифт">›</button>
+          </div>
+          <input id="font-slide" type="range" min="0" max="6" step="1" aria-label="Шрифт текста">
+        </fieldset>
+        <fieldset><legend>Акцентный цвет</legend><div class="swatches">
+          
+          <label title="Янтарный" style="--swatch:#e3a548"><input type="radio" name="style-accent" value="amber" aria-label="Янтарный"><span aria-hidden="true"></span></label>
+          
+          <label title="Синий" style="--swatch:#78adf2"><input type="radio" name="style-accent" value="blue" aria-label="Синий"><span aria-hidden="true"></span></label>
+          
+          <label title="Зелёный" style="--swatch:#79bfa1"><input type="radio" name="style-accent" value="green" aria-label="Зелёный"><span aria-hidden="true"></span></label>
+          
+          <label title="Сиреневый" style="--swatch:#bd99ed"><input type="radio" name="style-accent" value="violet" aria-label="Сиреневый"><span aria-hidden="true"></span></label>
+          
+        </div></fieldset>
+        <label class="pattern-option" for="site-pattern">Фоновый узор<input id="site-pattern" type="checkbox" role="switch"></label>
+       </div>
+      </div>
+    </details>
+  </div>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+
+
+
+
+
+
+<div class="hero-block" style="padding: 30px 0 18px;">
+  
+  <a href="/glossary/geom/" class="back-link">&larr; геометрия</a>
+  
+  <h1 class="serif" style="font-size:28px; font-weight:600; margin:10px 0 0; border-left: 4px solid #21a1de; padding-left:12px;">
+    Взаимное расположение прямых в пространстве
+  </h1>
+  <p style="margin:12px 0;"><a href="/glossary/notes/vzaimnoe-raspolozhenie-pryamyh-v-prostranstve/export.pdf" class="btn" style="text-decoration:none;">Скачать PDF</a></p>
+  
+  
+  
+  
+</div>
+
+
+
+<article class="conspect-article serif" id="conspect-body" data-slug="vzaimnoe-raspolozhenie-pryamyh-v-prostranstve">
+  <h2 class="serif conspect-h" id="2-vzaimnoe-raspolozhenie-pryamyh-v-prostranstve" data-section="§2 Взаимное расположение прямых в пространстве">§2 Взаимное расположение прямых в пространстве</h2>
+<h3 class="serif conspect-h" id="2-1-peresekayuschiesya-i-parallelnye-pryamye" data-section="§2.1 Пересекающиеся и параллельные прямые">§2.1 Пересекающиеся и параллельные прямые</h3>
+<ul class="conspect-list"><li>Пересекающиеся прямые — прямые, имеющие хотя бы одну общую точку.</li></ul>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Пересекающиеся прямые l1 и l2&quot;, &quot;points&quot;: {&quot;O&quot;: [0, 0, 0], &quot;A&quot;: [-1, 0, -1], &quot;A1&quot;: [1, 0, 1], &quot;B&quot;: [-1, 0, 1], &quot;B1&quot;: [1, 0, -1]}, &quot;edges&quot;: [[&quot;A&quot;, &quot;A1&quot;], [&quot;B&quot;, &quot;B1&quot;]], &quot;faces&quot;: [], &quot;labels&quot;: {&quot;O&quot;: &quot;O&quot;, &quot;A1&quot;: &quot;l₁&quot;, &quot;B1&quot;: &quot;l₂&quot;}, &quot;camera&quot;: {&quot;az&quot;: 35, &quot;el&quot;: 30}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Пересекающиеся прямые l1 и l2</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Пересекающиеся прямые l1 и l2"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Через любые две пересекающиеся прямые можно провести единственную плоскость.</div><div class="callout-body">Доказательство:<br>
+1. Возьмём точку <span class="math-inline" data-tex="$O = l_1 \cap l_2$">$O = \textcolor{#E15B4F}{l_1} \cap \textcolor{#5B92E1}{l_2}$</span> и по точке на каждой прямой, отличной от <span class="math-inline" data-tex="$O$">$O$</span> (<span class="math-inline" data-tex="$A \in l_1$">$A \in \textcolor{#E15B4F}{l_1}$</span>, <span class="math-inline" data-tex="$B \in l_2$">$B \in \textcolor{#5B92E1}{l_2}$</span>).<br>
+<span class="math-inline" data-tex="$(AOB)$">$(AOB)$</span> — плоскость.<br>
+<span class="math-inline" data-tex="$O, A \in (AOB) \implies l_1 \subset (AOB)$">$O, A \in (AOB) \implies \textcolor{#E15B4F}{l_1} \subset (AOB)$</span><br>
+<span class="math-inline" data-tex="$O, B \in (AOB) \implies l_2 \subset (AOB)$">$O, B \in (AOB) \implies \textcolor{#5B92E1}{l_2} \subset (AOB)$</span><br>
+2. Любая плоскость через <span class="math-inline" data-tex="$l_1, l_2$">$\textcolor{#E15B4F}{l_1}, \textcolor{#5B92E1}{l_2}$</span> будет проходить через точки на них (<span class="math-inline" data-tex="$A, O, B$">$A, O, B$</span>) <span class="math-inline" data-tex="$\implies$">$\implies$</span> равна <span class="math-inline" data-tex="$(AOB)$">$(AOB)$</span>.</div></aside>
+<ul class="conspect-list"><li>Параллельные прямые — две прямые в пространстве, которые лежат в одной плоскости и не пересекаются (<span class="math-inline" data-tex="$a \parallel b$">$\textcolor{#E15B4F}{a} \parallel \textcolor{#5B92E1}{b}$</span>).</li></ul>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Параллельные прямые l₁ ∥ l₂&quot;, &quot;points&quot;: {&quot;A&quot;: [-1, 0, -0.5], &quot;B&quot;: [1, 0, -0.5], &quot;C&quot;: [-1, 0, 0.5], &quot;D&quot;: [1, 0, 0.5]}, &quot;edges&quot;: [[&quot;A&quot;, &quot;B&quot;], [&quot;C&quot;, &quot;D&quot;]], &quot;faces&quot;: [], &quot;labels&quot;: {&quot;B&quot;: &quot;l₁&quot;, &quot;D&quot;: &quot;l₂&quot;}, &quot;camera&quot;: {&quot;az&quot;: 35, &quot;el&quot;: 30}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Параллельные прямые l₁ ∥ l₂</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Параллельные прямые l₁ ∥ l₂"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Через две параллельные прямые можно провести единственную плоскость.</div><div class="callout-body">Доказательство:<br>
+1. Существование — по определению.<br>
+2. Единственность: <span class="math-inline" data-tex="$A, B \in l_1$">$A, B \in \textcolor{#E15B4F}{l_1}$</span>, <span class="math-inline" data-tex="$C \in l_2$">$C \in \textcolor{#5B92E1}{l_2}$</span>. Плоскость <span class="math-inline" data-tex="$(ABC)$">$(ABC)$</span> — искомая плоскость, единственная (по аксиоме).</div></aside>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Через точку, не лежащую на прямой, можно провести единственную прямую, параллельную данной.</div><div class="callout-body">Доказательство:<br>
+1. Проведём плоскость через точку <span class="math-inline" data-tex="$M$">$M$</span> и прямую <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span>. В этой плоскости по аксиоме планиметрии существует единственная параллельная прямая.<br>
+2. Плоскость едина по аксиоме 1, далее единственность прямой следует из теорем планиметрии.</div></aside>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Если одна из двух параллельных прямых пересекает плоскость, то и вторая её пересекает.</div><div class="callout-body">Доказательство:<br>
+Пусть <span class="math-inline" data-tex="$a \parallel b$">$\textcolor{#E15B4F}{a} \parallel \textcolor{#5B92E1}{b}$</span> и <span class="math-inline" data-tex="$a \cap \alpha = A$">$\textcolor{#E15B4F}{a} \cap \alpha = A$</span>.<br>
+<span class="math-inline" data-tex="$\implies \exists! \beta: a \subset \beta, b \subset \beta$">$\implies \exists! \beta: \textcolor{#E15B4F}{a} \subset \beta, \textcolor{#5B92E1}{b} \subset \beta$</span>.<br>
+Пусть <span class="math-inline" data-tex="$\alpha \cap \beta = l \implies \exists! l: l = \alpha \cap \beta$">$\alpha \cap \beta = \textcolor{#E15B4F}{l} \implies \exists! \textcolor{#E15B4F}{l}: \textcolor{#E15B4F}{l} = \alpha \cap \beta$</span>.<br>
+Так как <span class="math-inline" data-tex="$l \cap a = A$">$\textcolor{#E15B4F}{l} \cap \textcolor{#E15B4F}{a} = A$</span> и <span class="math-inline" data-tex="$a \parallel b$">$\textcolor{#E15B4F}{a} \parallel \textcolor{#5B92E1}{b}$</span>, то в плоскости <span class="math-inline" data-tex="$\beta$">$\beta$</span> прямая <span class="math-inline" data-tex="$l$">$\textcolor{#E15B4F}{l}$</span> пересекает <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> в некоторой точке <span class="math-inline" data-tex="$B$">$B$</span>.<br>
+<span class="math-inline" data-tex="$B \in l \subset \alpha \implies B \in \alpha$">$B \in \textcolor{#E15B4F}{l} \subset \alpha \implies B \in \alpha$</span>, следовательно <span class="math-inline" data-tex="$B = b \cap \alpha$">$B = \textcolor{#5B92E1}{b} \cap \alpha$</span>.</div></aside>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Пересечение плоскости параллельными прямыми&quot;, &quot;points&quot;: {&quot;A1&quot;: [-1.2, 0, -0.8], &quot;B1&quot;: [1.2, 0, -0.8], &quot;C1&quot;: [1.2, 0, 0.8], &quot;D1&quot;: [-1.2, 0, 0.8], &quot;P1&quot;: [-0.5, -0.8, -0.3], &quot;P2&quot;: [-0.5, 0.8, 0.3], &quot;Q1&quot;: [0.5, -0.8, -0.3], &quot;Q2&quot;: [0.5, 0.8, 0.3], &quot;A&quot;: [-0.5, 0, 0], &quot;B&quot;: [0.5, 0, 0], &quot;La&quot;: [1.2, 0, 0.6], &quot;Lb&quot;: [-0.5, 0.8, 0.4], &quot;Lc&quot;: [0.5, 0.8, 0.4]}, &quot;edges&quot;: [[&quot;A1&quot;, &quot;B1&quot;], [&quot;B1&quot;, &quot;C1&quot;], [&quot;C1&quot;, &quot;D1&quot;], [&quot;D1&quot;, &quot;A1&quot;], [&quot;P1&quot;, &quot;P2&quot;], [&quot;Q1&quot;, &quot;Q2&quot;]], &quot;faces&quot;: [[&quot;A1&quot;, &quot;B1&quot;, &quot;C1&quot;, &quot;D1&quot;]], &quot;labels&quot;: {&quot;La&quot;: &quot;α&quot;, &quot;Lb&quot;: &quot;a&quot;, &quot;Lc&quot;: &quot;b&quot;, &quot;A&quot;: &quot;A&quot;, &quot;B&quot;: &quot;B&quot;}, &quot;camera&quot;: {&quot;az&quot;: 42, &quot;el&quot;: 28}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Пересечение плоскости параллельными прямыми</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Пересечение плоскости параллельными прямыми"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+<h2 class="serif conspect-h" id="2-2-teorema-o-treh-ploskostyah" data-section="§2.2 Теорема о трёх плоскостях">§2.2 Теорема о трёх плоскостях</h2>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Если три плоскости пересекаются по трем различным прямым, то эти прямые либо попарно параллельны, либо пересекаются в одной точке.</div><div class="callout-body">Доказательство:<br>
+Пусть плоскости <span class="math-inline" data-tex="$\alpha, \beta, \gamma$">$\alpha, \beta, \gamma$</span> пересекаются по прямым <span class="math-inline" data-tex="$a, b, c$">$\textcolor{#E15B4F}{a}, \textcolor{#5B92E1}{b}, \textcolor{#E0A84A}{c}$</span> (<span class="math-inline" data-tex="$a = \beta \cap \gamma$">$\textcolor{#E15B4F}{a} = \beta \cap \gamma$</span>, <span class="math-inline" data-tex="$b = \alpha \cap \gamma$">$\textcolor{#5B92E1}{b} = \alpha \cap \gamma$</span>, <span class="math-inline" data-tex="$c = \alpha \cap \beta$">$\textcolor{#E0A84A}{c} = \alpha \cap \beta$</span>).<br>
+Любая пара прямых из <span class="math-inline" data-tex="$(a, b, c)$">$(\textcolor{#E15B4F}{a}, \textcolor{#5B92E1}{b}, \textcolor{#E0A84A}{c})$</span> лежит в одной из плоскостей <span class="math-inline" data-tex="$\implies$">$\implies$</span> каждая пара либо параллельна, либо пересекается.<br>
+<br>
+1) Если все пары параллельны: <span class="math-inline" data-tex="$a \parallel b \parallel c$">$\textcolor{#E15B4F}{a} \parallel \textcolor{#5B92E1}{b} \parallel \textcolor{#E0A84A}{c}$</span>.<br>
+2) Если есть пересекающаяся пара, например <span class="math-inline" data-tex="$b \cap c = X$">$\textcolor{#5B92E1}{b} \cap \textcolor{#E0A84A}{c} = X$</span>.<br>
+<span class="math-inline" data-tex="$X \in b \subset \gamma$">$X \in \textcolor{#5B92E1}{b} \subset \gamma$</span> и <span class="math-inline" data-tex="$X \in c \subset \beta \implies X \in \beta \cap \gamma = a$">$X \in \textcolor{#E0A84A}{c} \subset \beta \implies X \in \beta \cap \gamma = \textcolor{#E15B4F}{a}$</span>.<br>
+Значит, точка <span class="math-inline" data-tex="$X \in a \implies a \cap b \cap c = X$">$X \in \textcolor{#E15B4F}{a} \implies \textcolor{#E15B4F}{a} \cap \textcolor{#5B92E1}{b} \cap \textcolor{#E0A84A}{c} = X$</span>.</div></aside>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Три плоскости, пересекающиеся в одной точке X&quot;, &quot;points&quot;: {&quot;X&quot;: [0, 0, 0], &quot;A1&quot;: [-1.3, 0, -1.0], &quot;A2&quot;: [1.3, 0, -1.0], &quot;A3&quot;: [1.3, 0, 1.0], &quot;A4&quot;: [-1.3, 0, 1.0], &quot;B1&quot;: [0, -1.2, -1.0], &quot;B2&quot;: [0, 1.2, -1.0], &quot;B3&quot;: [0, 1.2, 1.0], &quot;B4&quot;: [0, -1.2, 1.0], &quot;C1&quot;: [-1.0, -1.0, 0], &quot;C2&quot;: [1.0, -1.0, 0], &quot;C3&quot;: [1.0, 1.0, 0], &quot;C4&quot;: [-1.0, 1.0, 0], &quot;La&quot;: [1.3, 0, 0.35], &quot;Lb&quot;: [0, 1.2, 0.35], &quot;Lc&quot;: [1.0, 1.0, 0.15]}, &quot;edges&quot;: [[&quot;A1&quot;, &quot;A2&quot;], [&quot;A2&quot;, &quot;A3&quot;], [&quot;A3&quot;, &quot;A4&quot;], [&quot;A4&quot;, &quot;A1&quot;], [&quot;B1&quot;, &quot;B2&quot;], [&quot;B2&quot;, &quot;B3&quot;], [&quot;B3&quot;, &quot;B4&quot;], [&quot;B4&quot;, &quot;B1&quot;], [&quot;C1&quot;, &quot;C2&quot;], [&quot;C2&quot;, &quot;C3&quot;], [&quot;C3&quot;, &quot;C4&quot;], [&quot;C4&quot;, &quot;C1&quot;]], &quot;faces&quot;: [[&quot;A1&quot;, &quot;A2&quot;, &quot;A3&quot;, &quot;A4&quot;], [&quot;B1&quot;, &quot;B2&quot;, &quot;B3&quot;, &quot;B4&quot;], [&quot;C1&quot;, &quot;C2&quot;, &quot;C3&quot;, &quot;C4&quot;]], &quot;labels&quot;: {&quot;X&quot;: &quot;X&quot;, &quot;La&quot;: &quot;α&quot;, &quot;Lb&quot;: &quot;β&quot;, &quot;Lc&quot;: &quot;γ&quot;}, &quot;camera&quot;: {&quot;az&quot;: 50, &quot;el&quot;: 28}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Три плоскости, пересекающиеся в одной точке X</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Три плоскости, пересекающиеся в одной точке X"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Три плоскости, пересекающиеся по трём параллельным прямым&quot;, &quot;points&quot;: {&quot;A1&quot;: [-1.3, 1.05, 0.0], &quot;A2&quot;: [1.3, 1.05, 0.0], &quot;B1&quot;: [-1.3, -0.42, 0.92], &quot;B2&quot;: [1.3, -0.42, 0.92], &quot;C1&quot;: [-1.3, -0.62, -0.78], &quot;C2&quot;: [1.3, -0.62, -0.78], &quot;La&quot;: [1.58, 1.39, -0.02], &quot;Lb&quot;: [1.58, -0.57, 1.23], &quot;Lc&quot;: [1.58, -0.82, -1.05], &quot;Pa&quot;: [-0.55, 0.32, 0.46], &quot;Pb&quot;: [0.15, -0.52, 0.07], &quot;Pc&quot;: [0.7, 0.22, -0.39]}, &quot;edges&quot;: [[&quot;A1&quot;, &quot;A2&quot;], [&quot;B1&quot;, &quot;B2&quot;], [&quot;C1&quot;, &quot;C2&quot;], [&quot;A1&quot;, &quot;B1&quot;], [&quot;B1&quot;, &quot;C1&quot;], [&quot;C1&quot;, &quot;A1&quot;], [&quot;A2&quot;, &quot;B2&quot;], [&quot;B2&quot;, &quot;C2&quot;], [&quot;C2&quot;, &quot;A2&quot;]], &quot;faces&quot;: [[&quot;A1&quot;, &quot;A2&quot;, &quot;B2&quot;, &quot;B1&quot;], [&quot;B1&quot;, &quot;B2&quot;, &quot;C2&quot;, &quot;C1&quot;], [&quot;C1&quot;, &quot;C2&quot;, &quot;A2&quot;, &quot;A1&quot;]], &quot;labels&quot;: {&quot;La&quot;: &quot;a&quot;, &quot;Lb&quot;: &quot;b&quot;, &quot;Lc&quot;: &quot;c&quot;, &quot;Pa&quot;: &quot;α&quot;, &quot;Pb&quot;: &quot;β&quot;, &quot;Pc&quot;: &quot;γ&quot;}, &quot;camera&quot;: {&quot;az&quot;: 54, &quot;el&quot;: 24}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Три плоскости, пересекающиеся по трём параллельным прямым</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Три плоскости, пересекающиеся по трём параллельным прямым"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Следствие 1: Пусть <span class="math-inline" data-tex="$a \parallel b$">$\textcolor{#E15B4F}{a} \parallel \textcolor{#5B92E1}{b}$</span>, <span class="math-inline" data-tex="$a \subset \alpha$">$\textcolor{#E15B4F}{a} \subset \alpha$</span>, <span class="math-inline" data-tex="$b \subset \beta$">$\textcolor{#5B92E1}{b} \subset \beta$</span>, <span class="math-inline" data-tex="$a \notin \beta$">$\textcolor{#E15B4F}{a} \notin \beta$</span>, <span class="math-inline" data-tex="$b \notin \alpha$">$\textcolor{#5B92E1}{b} \notin \alpha$</span>.</div><div class="callout-body">Если <span class="math-inline" data-tex="$\alpha \cap \beta = c$">$\alpha \cap \beta = \textcolor{#E0A84A}{c}$</span>, то <span class="math-inline" data-tex="$c \parallel a \parallel b$">$\textcolor{#E0A84A}{c} \parallel \textcolor{#E15B4F}{a} \parallel \textcolor{#5B92E1}{b}$</span>.<br>
+<br>
+Доказательство:<br>
+Доставим плоскость <span class="math-inline" data-tex="$\gamma$">$\gamma$</span> через параллельные прямые <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span>. Плоскости <span class="math-inline" data-tex="$\alpha, \beta, \gamma$">$\alpha, \beta, \gamma$</span> пересекаются по прямым <span class="math-inline" data-tex="$a, b, c$">$\textcolor{#E15B4F}{a}, \textcolor{#5B92E1}{b}, \textcolor{#E0A84A}{c}$</span>. Так как <span class="math-inline" data-tex="$a \parallel b$">$\textcolor{#E15B4F}{a} \parallel \textcolor{#5B92E1}{b}$</span>, то по теореме о трёх плоскостях прямая <span class="math-inline" data-tex="$c$">$\textcolor{#E0A84A}{c}$</span> также параллельна <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span>.</div></aside>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Следствие 2: Если две прямые параллельны третьей, то они параллельны между собой.</div><div class="callout-body">Доказательство:<br>
+Пусть <span class="math-inline" data-tex="$a \parallel b$">$\textcolor{#E15B4F}{a} \parallel \textcolor{#5B92E1}{b}$</span> и <span class="math-inline" data-tex="$c \parallel b$">$\textcolor{#E0A84A}{c} \parallel \textcolor{#5B92E1}{b}$</span>. Покажем, что <span class="math-inline" data-tex="$a \parallel c$">$\textcolor{#E15B4F}{a} \parallel \textcolor{#E0A84A}{c}$</span>.<br>
+Возьмём точку <span class="math-inline" data-tex="$O \in c$">$O \in \textcolor{#E0A84A}{c}$</span>. Проведём плоскость <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> через <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$O$">$O$</span>, и плоскость <span class="math-inline" data-tex="$\beta$">$\beta$</span> через <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> и <span class="math-inline" data-tex="$O$">$O$</span>.<br>
+По Следствию 1 линия их пересечения <span class="math-inline" data-tex="$c_1 = \alpha \cap \beta$">$c_1 = \alpha \cap \beta$</span> проходит через <span class="math-inline" data-tex="$O$">$O$</span> и <span class="math-inline" data-tex="$c_1 \parallel b$">$c_1 \parallel \textcolor{#5B92E1}{b}$</span>, <span class="math-inline" data-tex="$c_1 \parallel a$">$c_1 \parallel \textcolor{#E15B4F}{a}$</span>.<br>
+Так как через точку <span class="math-inline" data-tex="$O$">$O$</span> можно провести только одну прямую, параллельную <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span>, получаем <span class="math-inline" data-tex="$c_1 = c \implies a \parallel c$">$c_1 = \textcolor{#E0A84A}{c} \implies \textcolor{#E15B4F}{a} \parallel \textcolor{#E0A84A}{c}$</span>.</div></aside>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Следствие 3 (Пространственные треугольники):</div><div class="callout-body">Дано: <span class="math-inline" data-tex="$\triangle ABC$">$\triangle ABC$</span> не лежит в плоскости <span class="math-inline" data-tex="$\triangle A_1B_1C_1$">$\triangle A_1B_1C_1$</span>.<br>
+Если <span class="math-inline" data-tex="$AB \cap A_1B_1$">$AB \cap A_1B_1$</span>, <span class="math-inline" data-tex="$BC \cap B_1C_1$">$BC \cap B_1C_1$</span>, <span class="math-inline" data-tex="$CA \cap C_1A_1$">$CA \cap C_1A_1$</span>, то прямые <span class="math-inline" data-tex="$AA_1, BB_1, CC_1$">$\textcolor{#E15B4F}{AA_1}, \textcolor{#5B92E1}{BB_1}, \textcolor{#E0A84A}{CC_1}$</span> либо пересекаются в одной точке, либо попарно параллельны.<br>
+<br>
+Доказательство:<br>
+Прямые <span class="math-inline" data-tex="$AB$">$AB$</span> и <span class="math-inline" data-tex="$A_1B_1$">$A_1B_1$</span> пересекаются <span class="math-inline" data-tex="$\implies$">$\implies$</span> задают плоскость <span class="math-inline" data-tex="$(AA_1BB_1)$">$(AA_1BB_1)$</span>. Аналогично существуют плоскости <span class="math-inline" data-tex="$(BB_1CC_1)$">$(BB_1CC_1)$</span> и <span class="math-inline" data-tex="$(CC_1AA_1)$">$(CC_1AA_1)$</span>.<br>
+Эти три плоскости пересекаются по прямым <span class="math-inline" data-tex="$AA_1, BB_1, CC_1$">$\textcolor{#E15B4F}{AA_1}, \textcolor{#5B92E1}{BB_1}, \textcolor{#E0A84A}{CC_1}$</span>. По теореме о трёх плоскостях они либо пересекаются в одной точке, либо параллельны.</div></aside>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Прямые AA1, BB1, CC1&quot;, &quot;points&quot;: {&quot;O&quot;: [0.0, 1.55, 0.0], &quot;A&quot;: [-0.55, 0.97, 0.16], &quot;A1&quot;: [-1.26, 0.24, 0.37], &quot;B&quot;: [0.51, 1.04, 0.09], &quot;B1&quot;: [1.17, 0.38, 0.2], &quot;C&quot;: [0.03, 1.02, -0.6], &quot;C1&quot;: [0.05, 0.42, -1.3]}, &quot;edges&quot;: [[&quot;O&quot;, &quot;A1&quot;, &quot;a&quot;], [&quot;O&quot;, &quot;B1&quot;, &quot;b&quot;], [&quot;O&quot;, &quot;C1&quot;, &quot;c&quot;], [&quot;A&quot;, &quot;B&quot;], [&quot;B&quot;, &quot;C&quot;], [&quot;C&quot;, &quot;A&quot;], [&quot;A1&quot;, &quot;B1&quot;], [&quot;B1&quot;, &quot;C1&quot;], [&quot;C1&quot;, &quot;A1&quot;]], &quot;faces&quot;: [], &quot;labels&quot;: {&quot;O&quot;: &quot;O&quot;, &quot;A&quot;: &quot;A&quot;, &quot;B&quot;: &quot;B&quot;, &quot;C&quot;: &quot;C&quot;, &quot;A1&quot;: &quot;A₁&quot;, &quot;B1&quot;: &quot;B₁&quot;, &quot;C1&quot;: &quot;C₁&quot;}, &quot;camera&quot;: {&quot;az&quot;: 50, &quot;el&quot;: 24}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Прямые AA1, BB1, CC1</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Прямые AA1, BB1, CC1"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+<h2 class="serif conspect-h" id="2-3-skreschivayuschiesya-pryamye" data-section="§2.3 Скрещивающиеся прямые">§2.3 Скрещивающиеся прямые</h2>
+<div class="conspect-p">Взаимное расположение двух прямых в пространстве:<br>
+- Имеют 1 общую точку <span class="math-inline" data-tex="$\rightarrow$">$\rightarrow$</span> пересекающиеся (лежат в одной плоскости);<br>
+- Имеют 0 общих точек:<br>
+  - лежат в одной плоскости <span class="math-inline" data-tex="$\rightarrow$">$\rightarrow$</span> параллельные;<br>
+  - не лежат в одной плоскости <span class="math-inline" data-tex="$\rightarrow$">$\rightarrow$</span> скрещивающиеся.</div>
+<aside class="conspect-callout axiom" data-kind="axiom"><div class="callout-kicker">Аксиома</div><div class="callout-title serif">Определение 1</div><div class="callout-body">Скрещивающиеся прямые — две прямые в пространстве, не имеющие общих точек и не параллельные. Обозначение: <span class="math-inline" data-tex="$a \div b$">$\textcolor{#E15B4F}{a} \div \textcolor{#5B92E1}{b}$</span>.</div></aside>
+<aside class="conspect-callout axiom" data-kind="axiom"><div class="callout-kicker">Аксиома</div><div class="callout-title serif">Определение 2</div><div class="callout-body">Две прямые в пространстве называются скрещивающимися, если через них нельзя провести плоскость.</div></aside>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Теорема об эквивалентности Определения 1 и Определения 2</div><div class="callout-body">Доказательство:<br>
+1) <span class="math-inline" data-tex="$1 \implies 2$">$1 \implies 2$</span>: Дано <span class="math-inline" data-tex="$a \cap b = \varnothing$">$\textcolor{#E15B4F}{a} \cap \textcolor{#5B92E1}{b} = \varnothing$</span> и <span class="math-inline" data-tex="$a \nparallel b$">$\textcolor{#E15B4F}{a} \nparallel \textcolor{#5B92E1}{b}$</span>. Если бы существовала плоскость <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>, содержащая <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span>, то прямые <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> либо пересекались бы, либо были бы параллельны в <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>, что противоречит условию.<br>
+2) <span class="math-inline" data-tex="$2 \implies 1$">$2 \implies 1$</span>: Дано, что <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> не лежат в одной плоскости. Если бы они пересекались или были параллельны, через них можно было бы провести плоскость, что противоречит условию.</div></aside>
+<h3 class="serif conspect-h" id="priznaki-skreschivayuschihsya-pryamyh" data-section="Признаки скрещивающихся прямых">Признаки скрещивающихся прямых</h3>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Признак 1:</div><div class="callout-body">Если прямая <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> лежит в плоскости <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>, а прямая <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> пересекает плоскость <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> в точке <span class="math-inline" data-tex="$B$">$B$</span>, не лежащей на прямой <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span>, то прямые <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> — скрещивающиеся.<br>
+<br>
+Доказательство:<br>
+Пусть <span class="math-inline" data-tex="$a \subset \alpha$">$\textcolor{#E15B4F}{a} \subset \alpha$</span>, <span class="math-inline" data-tex="$b \cap \alpha = B$">$\textcolor{#5B92E1}{b} \cap \alpha = B$</span>, <span class="math-inline" data-tex="$B \notin a$">$B \notin \textcolor{#E15B4F}{a}$</span>.<br>
+Предположим, что <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> не скрещиваются, то есть лежат в одной плоскости <span class="math-inline" data-tex="$\beta$">$\beta$</span>. Тогда <span class="math-inline" data-tex="$a \subset \beta$">$\textcolor{#E15B4F}{a} \subset \beta$</span> и <span class="math-inline" data-tex="$B \in b \subset \beta \implies B \in \beta$">$B \in \textcolor{#5B92E1}{b} \subset \beta \implies B \in \beta$</span>.<br>
+Так как через прямую <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и не лежащую на ней точку <span class="math-inline" data-tex="$B$">$B$</span> проходит единственная плоскость, то <span class="math-inline" data-tex="$\beta = \alpha$">$\beta = \alpha$</span>.<br>
+Отсюда <span class="math-inline" data-tex="$b \subset \alpha$">$\textcolor{#5B92E1}{b} \subset \alpha$</span>, что противоречит условию <span class="math-inline" data-tex="$b \cap \alpha = B$">$\textcolor{#5B92E1}{b} \cap \alpha = B$</span>.</div></aside>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Признак 1 скрещивающихся прямых&quot;, &quot;points&quot;: {&quot;A1&quot;: [-1.2, 0, -0.8], &quot;B1&quot;: [1.2, 0, -0.8], &quot;C1&quot;: [1.2, 0, 0.8], &quot;D1&quot;: [-1.2, 0, 0.8], &quot;P1&quot;: [-0.8, 0, -0.4], &quot;P2&quot;: [0.8, 0, 0.4], &quot;B&quot;: [0.2, 0, -0.2], &quot;Q1&quot;: [0.2, 1.0, -0.2], &quot;Q2&quot;: [0.2, -0.8, -0.2], &quot;La&quot;: [1.1, 0, 0.6]}, &quot;edges&quot;: [[&quot;A1&quot;, &quot;B1&quot;], [&quot;B1&quot;, &quot;C1&quot;], [&quot;C1&quot;, &quot;D1&quot;], [&quot;D1&quot;, &quot;A1&quot;], [&quot;P1&quot;, &quot;P2&quot;], [&quot;Q1&quot;, &quot;Q2&quot;]], &quot;faces&quot;: [[&quot;A1&quot;, &quot;B1&quot;, &quot;C1&quot;, &quot;D1&quot;]], &quot;labels&quot;: {&quot;La&quot;: &quot;α&quot;, &quot;P2&quot;: &quot;a&quot;, &quot;Q1&quot;: &quot;b&quot;, &quot;B&quot;: &quot;B&quot;}, &quot;camera&quot;: {&quot;az&quot;: 38, &quot;el&quot;: 30}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Признак 1 скрещивающихся прямых</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Признак 1 скрещивающихся прямых"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Признак 2:</div><div class="callout-body">Если на двух прямых выбрать по две точки (всего 4 точки), через которые нельзя провести одну плоскость, то эти прямые скрещивающиеся.<br>
+<br>
+Доказательство:<br>
+Пусть на прямой <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> лежат точки <span class="math-inline" data-tex="$A, B$">$A, B$</span>, а на <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> — точки <span class="math-inline" data-tex="$C, D$">$C, D$</span>. Допустим <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$b$">$\textcolor{#5B92E1}{b}$</span> лежат в одной плоскости <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>. Тогда все четыре точки <span class="math-inline" data-tex="$A, B, C, D$">$A, B, C, D$</span> лежат в <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>, что противоречит условию.</div></aside>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Признак 2 скрещивающихся прямых&quot;, &quot;points&quot;: {&quot;A1&quot;: [-0.8, -0.8, -0.5], &quot;A2&quot;: [0.8, 0.8, -0.5], &quot;B1&quot;: [-0.5, -0.8, 0.8], &quot;B2&quot;: [0.5, 0.8, 0.5], &quot;P1&quot;: [-0.4, -0.4, -0.5], &quot;P2&quot;: [0.4, 0.4, -0.5], &quot;Q1&quot;: [-0.25, -0.4, 0.725], &quot;Q2&quot;: [0.25, 0.4, 0.575]}, &quot;edges&quot;: [[&quot;A1&quot;, &quot;A2&quot;], [&quot;B1&quot;, &quot;B2&quot;]], &quot;faces&quot;: [], &quot;labels&quot;: {&quot;A2&quot;: &quot;a&quot;, &quot;B2&quot;: &quot;b&quot;, &quot;P1&quot;: &quot;A&quot;, &quot;P2&quot;: &quot;B&quot;, &quot;Q1&quot;: &quot;C&quot;, &quot;Q2&quot;: &quot;D&quot;}, &quot;camera&quot;: {&quot;az&quot;: 35, &quot;el&quot;: 32}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Признак 2 скрещивающихся прямых</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Признак 2 скрещивающихся прямых"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+<aside class="conspect-callout theorem" data-kind="theorem"><div class="callout-kicker">Теорема</div><div class="callout-title serif">Теорема о существовании скрещивающихся прямых:</div><div class="callout-body">В пространстве существуют скрещивающиеся прямые.<br>
+<br>
+Доказательство (построение):<br>
+1. Возьмём плоскость <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>.<br>
+2. Построим прямую <span class="math-inline" data-tex="$a \subset \alpha$">$\textcolor{#E15B4F}{a} \subset \alpha$</span>.<br>
+3. Возьмём точку <span class="math-inline" data-tex="$O \in a$">$O \in \textcolor{#E15B4F}{a}$</span> и точку <span class="math-inline" data-tex="$B \in \alpha$">$B \in \alpha$</span>, не лежащую на <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span>.<br>
+4. Возьмём точку <span class="math-inline" data-tex="$A \notin \alpha$">$A \notin \alpha$</span>.<br>
+5. Прямая <span class="math-inline" data-tex="$AB$">$AB$</span> пересекает плоскость <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> в точке <span class="math-inline" data-tex="$B \notin a$">$B \notin \textcolor{#E15B4F}{a}$</span>, следовательно по Признаку 1 прямые <span class="math-inline" data-tex="$a$">$\textcolor{#E15B4F}{a}$</span> и <span class="math-inline" data-tex="$AB$">$AB$</span> — скрещивающиеся.</div></aside>
+<figure class="stereo-figure" data-stereo="{&quot;title&quot;: &quot;Построение скрещивающихся прямых в пространстве&quot;, &quot;points&quot;: {&quot;A1&quot;: [-1.2, 0, -0.8], &quot;B1&quot;: [1.2, 0, -0.8], &quot;C1&quot;: [1.2, 0, 0.8], &quot;D1&quot;: [-1.2, 0, 0.8], &quot;O&quot;: [0, 0, 0], &quot;A&quot;: [-0.5, 1.2, -0.2], &quot;B&quot;: [0.5, 0.8, 0.3], &quot;P1&quot;: [-1.0, 0, -0.5], &quot;P2&quot;: [1.0, 0, 0.5], &quot;La&quot;: [1.1, 0, 0.6]}, &quot;edges&quot;: [[&quot;A1&quot;, &quot;B1&quot;], [&quot;B1&quot;, &quot;C1&quot;], [&quot;C1&quot;, &quot;D1&quot;], [&quot;D1&quot;, &quot;A1&quot;], [&quot;P1&quot;, &quot;P2&quot;], [&quot;A&quot;, &quot;B&quot;], [&quot;A&quot;, &quot;O&quot;]], &quot;faces&quot;: [[&quot;A1&quot;, &quot;B1&quot;, &quot;C1&quot;, &quot;D1&quot;]], &quot;labels&quot;: {&quot;La&quot;: &quot;α&quot;, &quot;P2&quot;: &quot;a&quot;, &quot;A&quot;: &quot;A&quot;, &quot;B&quot;: &quot;B&quot;, &quot;O&quot;: &quot;O&quot;}, &quot;camera&quot;: {&quot;az&quot;: 40, &quot;el&quot;: 28}}"><div class="stereo-toolbar"><span class="stereo-caption serif">Построение скрещивающихся прямых в пространстве</span><span class="stereo-toolbar-actions"><button type="button" class="ghost stereo-reset" hidden>Сброс</button><button type="button" class="ghost stereo-orbit">Крутить</button></span></div><div class="stereo-canvas" role="img" aria-label="Построение скрещивающихся прямых в пространстве"></div><p class="stereo-hint muted">Нажми «Крутить», чтобы вращать чертёж</p></figure>
+</article>
+
+<section id="ticket" style="scroll-margin-top:110px;margin:2rem 0;line-height:1.6;overflow-wrap:anywhere">
+  <h2 class="serif">Задачи с разбором</h2>
+  
+  <details id="ticket-step-1" style="scroll-margin-top:112px;border-bottom:1px solid var(--line);padding:.8rem 0">
+    <summary style="cursor:pointer;font-weight:600">1. Перечисли случаи взаимного расположения двух различных прямых и определи скрещивающиеся прямые.</summary>
+    <p>Две различные прямые пересекаются, параллельны или скрещиваются. Параллельные лежат в одной плоскости и не пересекаются. Скрещивающиеся не лежат в общей плоскости.</p>
+  </details>
+  
+  <details id="ticket-step-2" style="scroll-margin-top:112px;border-bottom:1px solid var(--line);padding:.8rem 0">
+    <summary style="cursor:pointer;font-weight:600">2. Докажи признак скрещивания через пересечение прямой с плоскостью.</summary>
+    <p>Пусть a лежит в α, b пересекает α только в B, причём B не лежит на a. Если бы a и b лежали в β, то α и β были бы различны и содержали бы a. Их пересечение тогда равно a. Но B принадлежит и α, и β, откуда B лежит на a. Противоречие.</p>
+  </details>
+  
+  <details id="ticket-step-3" style="scroll-margin-top:112px;border-bottom:1px solid var(--line);padding:.8rem 0">
+    <summary style="cursor:pointer;font-weight:600">3. Докажи, что через точку вне прямой проходит единственная прямая, параллельная данной.</summary>
+    <p>Прямая a и точка M вне неё задают единственную плоскость. В ней по аксиоме параллельных через M проходит ровно одна прямая b ∥ a. Любая другая параллельная a через M лежала бы в той же плоскости по определению параллельности и единственности плоскости через M и a. Поэтому она совпадает с b.</p>
+  </details>
+  
+  <details id="ticket-extra" style="scroll-margin-top:112px;padding:.8rem 0"><summary style="cursor:pointer">Дополнительный вопрос · Как расположены AB и CC₁ в кубе ABCDA₁B₁C₁D₁?</summary><p>Скрещиваются. CC₁ пересекает плоскость ABCD в точке C вне AB. Применяем признак из второго пункта.</p></details>
+  <details id="warmup" style="padding:.8rem 0;scroll-margin-top:110px">
+    <summary style="cursor:pointer;font-weight:600">Разминка с разбором (2)</summary>
+    <p><b>Какое свойство определяет скрещивающиеся прямые?</b></p><p>Никакая плоскость не содержит их обе. Если две разные прямые лежат в одной плоскости, они либо пересекаются, либо параллельны. Для скрещивающихся прямых общей плоскости нет.</p><p><b>В кубе ABCDA₁B₁C₁D₁ как расположены прямые AB и CC₁?</b></p><p>Скрещиваются. Прямая CC₁ пересекает плоскость ABCD только в C. Точка C лежит вне AB. Поэтому пересечения нет, а направления прямых различны.</p>
+  </details>
+</section>
+<script>
+(() => {
+  function revealAnswer() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target || !target.matches("#ticket > details")) return;
+    target.open = true;
+    target.scrollIntoView({block:"start"});
+  }
+  window.addEventListener("hashchange", revealAnswer);
+  window.addEventListener("load", revealAnswer, {once:true});
+  revealAnswer();
+})();
+</script>
+
+<script src="/glossary/static/geometry-editor/vendor/three.min.js" defer></script>
+<script src="/glossary/static/stereo-viewer.js?v=15" defer></script>
+
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span class="site-footer__brand">Глоссарий.</span>
+    <nav class="site-footer__nav" aria-label="Навигация в подвале">
+      <a href="/glossary/physics/">Физика</a>
+      <a href="/glossary/geom/">Геометрия</a>
+    </nav>
+  </div>
+</footer>
+<script defer src="/glossary/static/katex/katex.min.js"></script>
+<script defer src="/glossary/static/katex/auto-render.min.js"></script>
+<script defer src="/glossary/static/style-menu.js?v=14"></script>
+<script>
+window.glossaryRenderMath = function (root) {
+  if (!window.renderMathInElement) return;
+  window.renderMathInElement(root || document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    ignoredClasses: ["no-katex"],
+    throwOnError: false,
+    strict: "ignore",
+    trust: false
+  });
+};
+document.addEventListener("DOMContentLoaded", function () {
+  window.glossaryRenderMath(document.body);
+});
+</script>
+</body>
+</html>
