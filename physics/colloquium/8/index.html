@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Билет № 8. Поверхностные свойства жидкостей — Коллоквиум по физике</title>
+<meta name="description" content="Глоссарий по физике и геометрии: термины, формулы, конспекты и 3D-песочница.">
+<link rel="icon" type="image/svg+xml" href="/glossary/static/favicon.svg">
+<link rel="canonical" href="/glossary/physics/colloquium/8/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Math&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var allowed = {
+    "source-serif": 1, "noto-serif": 1, "pt-serif": 1, "literata": 1,
+    "plex": 1, "merriweather": 1, "source-sans": 1
+  };
+  var fontUrls = {
+    "noto-serif": "https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "pt-serif": "https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap",
+    "literata": "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap",
+    "plex": "https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "merriweather": "https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap",
+    "source-sans": "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+  };
+  window.glossaryEnsureFont = function (key) {
+    var href = fontUrls[key];
+    if (!href || document.querySelector('link[data-gfont="' + key + '"]')) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.setAttribute("data-gfont", key);
+    document.head.appendChild(link);
+  };
+  try {
+    var v = localStorage.getItem("glossary-font");
+    if (allowed[v]) {
+      document.documentElement.setAttribute("data-font", v);
+      if (localStorage.getItem("glossary-glass") === "off") window.glossaryEnsureFont(v);
+    }
+    var theme = localStorage.getItem("glossary-theme");
+    if (localStorage.getItem("glossary-pattern") === "on") document.documentElement.dataset.pattern = "on";
+    var glassOn = localStorage.getItem("glossary-glass") !== "off";
+    if (glassOn) {
+      document.documentElement.dataset.glass = "on";
+      document.documentElement.dataset.glassVersion = "refraction";
+      document.documentElement.dataset.theme = "light";
+    }
+    var accent = localStorage.getItem("glossary-accent");
+    if (theme === "light" || glassOn) document.documentElement.dataset.theme = "light";
+    if (["amber", "blue", "green", "violet"].includes(accent)) {
+      document.documentElement.dataset.accent = accent;
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --font-sans: "Work Sans", sans-serif;
+    --font-serif: "Source Serif 4", "Noto Sans Math", Georgia, serif;
+    --ink: #1B1D22;
+    --surface: #24262C;
+    --surface-2: #2C2E35;
+    --line: #3A3C43;
+    --paper: #EFE9DD;
+    --paper-line: #DAD2C0;
+    --text: #EDEAE1;
+    --text-dim: #9C978A;
+    --amber: #E3A548;
+    --amber-dim: #7A5A2C;
+    --teal: #4E9E86;
+    --terracotta: #C1614B;
+  }
+  html[data-font="noto-serif"] { --font-serif: "Noto Serif", "Noto Sans Math", serif; }
+  html[data-font="pt-serif"] { --font-serif: "PT Serif", "Noto Sans Math", serif; }
+  html[data-font="literata"] { --font-serif: "Literata", "Noto Sans Math", serif; }
+  html[data-font="plex"] { --font-serif: "IBM Plex Serif", "Noto Sans Math", serif; }
+  html[data-font="merriweather"] { --font-serif: "Merriweather", "Noto Sans Math", serif; }
+  html[data-font="source-sans"] { --font-serif: "Source Sans 3", "Noto Sans Math", sans-serif; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  .serif { font-family: var(--font-serif); }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+  header.site {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 20px;
+    margin-bottom: 8px;
+  }
+  .font-pick select {
+    width: auto;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 5px 8px;
+    cursor: pointer;
+  }
+  .font-pick select:focus { outline: none; border-color: var(--amber-dim); }
+  input, textarea {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 3px;
+    padding: 9px 11px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    width: 100%;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--amber-dim); }
+  label { display: block; font-size: 12px; color: var(--text-dim); margin: 14px 0 5px; }
+  button, .btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  button:hover, .btn:hover { border-color: var(--text-dim); text-decoration: none; }
+  button.primary, .btn.primary { background: var(--amber); border-color: var(--amber); color: #24170a; }
+  button.primary:hover { background: #edb35f; }
+  button.danger { color: var(--terracotta); }
+  button.ghost { background: none; border: none; color: var(--text-dim); padding: 4px 8px; }
+  .muted { color: var(--text-dim); }
+  .mono { font-variant-numeric: tabular-nums; }
+
+  /* ——— public motion ——— */
+  body.public {
+    background:
+      radial-gradient(900px 480px at 12% -10%, rgba(227,165,72,.08), transparent 55%),
+      radial-gradient(700px 420px at 110% 8%, rgba(78,158,134,.07), transparent 50%),
+      var(--ink);
+  }
+  body.public::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+    opacity: .55;
+    animation: grain 8s steps(6) infinite;
+  }
+  body.public > .wrap { position: relative; z-index: 1; }
+  body.public .brand span {
+    display: inline-block;
+    animation: pulse-dot 2.8s ease-in-out infinite;
+  }
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 8px 18px 16px;
+    border-left: 3px solid var(--accent, var(--amber));
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: background .3s ease, padding-left .35s cubic-bezier(.22,1,.36,1), border-color .3s ease;
+  }
+  .topic-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent, var(--amber)) 16%, transparent), transparent);
+    transition: width .4s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link { display: block; text-decoration: none; color: inherit; }
+  a.topic-link:hover { text-decoration: none; }
+  a.topic-link:hover .topic-row {
+    padding-left: 22px;
+    background: var(--surface);
+  }
+  a.topic-link:hover .topic-row::before { width: 100%; }
+  a.topic-link:hover .topic-name { color: var(--paper); }
+  .topic-name { font-size: 19px; color: var(--text); font-weight: 600; transition: color .25s ease, transform .35s cubic-bezier(.22,1,.36,1); }
+  a.topic-link:hover .topic-name { transform: translateX(2px); }
+  .topic-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link:hover .topic-arrow { opacity: 1; transform: translateX(0); }
+
+  .term-row {
+    padding: 18px 4px 18px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background .3s ease, padding-left .35s ease, border-color .3s ease;
+    border-radius: 2px;
+  }
+  .term-row:hover {
+    padding-left: 10px;
+    background: linear-gradient(90deg, rgba(227,165,72,.07), transparent 70%);
+    border-color: var(--amber-dim);
+  }
+  .term-word {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--amber);
+    display: inline-block;
+    transition: letter-spacing .35s ease, color .25s ease;
+  }
+  .term-row:hover .term-word { letter-spacing: .02em; color: #edb35f; }
+  .term-def { font-size: 16px; margin-top: 6px; color: var(--text); white-space: pre-wrap; text-transform: none; }
+  .preserve-lines { white-space: pre-wrap; text-transform: none; }
+  .term-ex { font-size: 14px; margin-top: 8px; color: var(--text-dim); font-style: italic; }
+  .math-inline {
+    display: inline;
+    white-space: normal;
+    vertical-align: baseline;
+  }
+  .math-block {
+    display: block;
+    margin: 0.35em 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  /* в карточках/определениях не раздувать высоту */
+  .term-def .math-block,
+  .term-ex .math-block,
+  .term-word .math-block,
+  .face .math-block,
+  .preserve-lines .math-block {
+    display: inline;
+    margin: 0 0.15em;
+    text-align: inherit;
+    overflow: visible;
+  }
+  .katex { font-size: 1.05em; color: inherit; }
+  .katex-display { margin: 0.35em 0; overflow-x: auto; overflow-y: hidden; }
+  .katex-display > .katex { text-align: center; }
+  .term-def .katex-display,
+  .term-ex .katex-display,
+  .face .katex-display {
+    display: inline-block;
+    margin: 0.1em 0;
+    text-align: left;
+  }
+  .face .katex, .term-def .katex, .term-ex .katex { color: inherit; }
+
+  .empty-state { animation: rise .7s cubic-bezier(.22,1,.36,1) .1s both; }
+  .btn.primary, button.primary {
+    transition: background .2s ease, transform .2s ease, box-shadow .25s ease;
+  }
+  body.public .btn.primary:hover, body.public button.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(227,165,72,.22);
+  }
+  body.public .btn.primary:active, body.public button.primary:active { transform: translateY(0); }
+
+  a.realm-switch, a.realm-cta {
+    border-color: #C1614B;
+    color: #E8C4B8;
+  }
+  a.realm-cta {
+    background: rgba(193, 97, 75, 0.14);
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(193, 97, 75, 0.45);
+    font-size: 14px;
+    color: #EFE9DD;
+  }
+  a.realm-cta:hover { border-color: #C1614B; background: rgba(193, 97, 75, 0.22); text-decoration: none; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.85); }
+  }
+  @keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-1%, 1%); }
+    40% { transform: translate(1%, -1%); }
+    60% { transform: translate(-1%, -1%); }
+    80% { transform: translate(1%, 1%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.public::before, body.public .brand span { animation: none; }
+    .hero-block, .topic-row, .term-row, .empty-state {
+      animation: none;
+    }
+    .topic-row, .term-row, .topic-name, .topic-arrow, a.topic-link:hover .topic-row { transition: none; }
+  }
+
+  /* Reading layout refinement */
+  :root { --text-dim: #bbb5a8; }
+  .font-pick select { min-height:36px; border-radius:8px; }
+  input, textarea, button, .btn { border-radius:10px; }
+  input:not([type="hidden"]), button, .btn { min-height:44px; }
+  .search-form { display:flex; gap:10px; align-items:stretch; }
+  .search-form input { flex:1; min-width:0; }
+  .search-form button { flex:none; }
+  .topic-list { display:grid; gap:10px; padding-block:10px; }
+  .topic-row { background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent,var(--amber)); border-radius:12px; padding:18px; }
+  .topic-name { line-height:1.4; overflow-wrap:anywhere; }
+  .term-row { padding-block:22px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+  body.public::before, body.public .brand span { animation:none; }
+  @media(max-width:480px) {
+    .wrap { padding-inline:16px; }
+    .topic-row { gap:10px; padding:15px 12px; }
+    .topic-name { font-size:19px; }
+    .topic-arrow { display:none; }
+  }
+
+</style>
+<link rel="stylesheet" href="/glossary/static/katex/katex.min.css">
+<link rel="stylesheet" href="/glossary/static/colloquium.css">
+<link rel="stylesheet" href="/glossary/static/blocks.css?v=3">
+<link rel="stylesheet" href="/glossary/static/appearance.css?v=6">
+<link rel="stylesheet" href="/glossary/static/site-header.css?v=6">
+<link rel="stylesheet" href="/glossary/static/liquid-glass.css?v=10">
+<link rel="stylesheet" href="/glossary/static/crystal-v4/glass.css">
+<script type="module">
+  const html = document.documentElement;
+  const observe = new MutationObserver(enableCrystal);
+  function enableCrystal() {
+    if (html.dataset.glass === 'on' && html.dataset.glassVersion === 'refraction') {
+      observe.disconnect();
+      import('/glossary/static/crystal-v4/glass.js').catch(() => observe.observe(html, options));
+    }
+  }
+  const options = {attributes:true, attributeFilter:['data-glass','data-glass-version']};
+  observe.observe(html, options);
+  enableCrystal();
+</script>
+</head>
+<body class="public">
+<a class="skip-content" href="#main-content">К содержанию</a>
+
+
+
+<header class="site-header">
+
+
+  <div class="site-header__inner">
+    <a href="/glossary/" class="site-header__brand">Глоссарий<span>.</span></a>
+    <details class="compact-menu site-header__menu" name="header-menu">
+      <summary>Меню</summary>
+      <div class="compact-menu__panel">
+       <div class="site-header__menu-content">
+        <nav class="site-header__nav" aria-label="Разделы сайта">
+
+
+          <a href="/glossary/physics/" aria-current="true">Физика</a>
+          <a href="/glossary/geom/">Геометрия</a>
+        </nav>
+
+       </div>
+      </div>
+    </details>
+    <details class="appearance site-header__appearance" name="header-menu">
+      <summary title="Оформление" aria-label="Оформление">◐</summary>
+      <div class="appearance-panel">
+       <div class="appearance-panel__content">
+        <p class="appearance-panel__title">Оформление</p>
+        <label class="pattern-option glass-option" for="site-glass">
+          <span><strong>Liquid Glass</strong><small>Стеклянные панели и переходы</small></span>
+          <input id="site-glass" type="checkbox" role="switch" aria-label="Liquid Glass">
+        </label>
+        <p class="glass-override-note" id="glass-override-note" hidden>Liquid Glass использует свой набор цветов и шрифтов.</p>
+        <fieldset><legend>Тема</legend>
+          <div class="theme-track">
+            <input type="range" min="0" max="1" step="1" id="theme-slide" aria-label="Тема">
+            <span>Светлая</span><span>Тёмная</span>
+          </div>
+        </fieldset>
+        <fieldset><legend>Шрифт текста</legend>
+          <div class="font-wheel">
+            <button type="button" data-step="-1" aria-label="Предыдущий шрифт">‹</button>
+            <output id="style-font" aria-live="polite"></output>
+            <button type="button" data-step="1" aria-label="Следующий шрифт">›</button>
+          </div>
+          <input id="font-slide" type="range" min="0" max="6" step="1" aria-label="Шрифт текста">
+        </fieldset>
+        <fieldset><legend>Акцентный цвет</legend><div class="swatches">
+
+          <label title="Янтарный" style="--swatch:#e3a548"><input type="radio" name="style-accent" value="amber" aria-label="Янтарный"><span aria-hidden="true"></span></label>
+
+          <label title="Синий" style="--swatch:#78adf2"><input type="radio" name="style-accent" value="blue" aria-label="Синий"><span aria-hidden="true"></span></label>
+
+          <label title="Зелёный" style="--swatch:#79bfa1"><input type="radio" name="style-accent" value="green" aria-label="Зелёный"><span aria-hidden="true"></span></label>
+
+          <label title="Сиреневый" style="--swatch:#bd99ed"><input type="radio" name="style-accent" value="violet" aria-label="Сиреневый"><span aria-hidden="true"></span></label>
+
+        </div></fieldset>
+        <label class="pattern-option" for="site-pattern">Фоновый узор<input id="site-pattern" type="checkbox" role="switch"></label>
+       </div>
+      </div>
+    </details>
+  </div>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+
+
+
+
+<div class="hero-block realm-hero">
+  <a class="back-link" href="/glossary/physics/colloquium/">← Все билеты</a>
+  <h1 class="serif">
+    Билет № 8
+    <span class="colloquium-topic">Поверхностные свойства жидкостей</span>
+  </h1>
+</div>
+<article class="conspect-article colloquium-article">
+
+
+<p>Поверхностные свойства жидкостей. Поверхностная энергия жидкости, поверхностное натяжение. Смачивание и несмачивание. Давление под искривленной поверхностью жидкости. Капиллярные явления.</p>
+
+<p>Жидкость принимает такую форму, чтобы площадь её свободной поверхности была минимальна. В отсутствии внешних сил жидкость принимает форму шара (например, капля дождя). Если внешние силы есть, то чем меньше диаметр капли, тем ближе она к шару (например, роса).</p>
+
+<h2 class="conspect-h">Опыты, подтверждающие эту идею.</h2>
+<p><strong>Опыт Ж. Плато:</strong> большую каплю анилина ввели в раствор поваренной соли, плотность которого равна плотности анилина. При этом капля находится в состоянии равновесия, так как сила тяжести компенсируется силой Архимеда. Капля принимает форму шара.</p>
+<p><strong>Опыт 2:</strong> На слегка вогнутое часовое стекло нальём очень слабый раствор серной кислоты. Затем при помощи пипетки выпустим в раствор струёй множество капелек ртути. Вскоре эти капли ртути сольются в одну большую каплю, площадь поверхности которой меньше суммарной площади поверхностей множества мелких капель.</p>
+
+<h3 class="conspect-h">Опыт 3:</h3>
+<div class="colloquium-media" style="--figure-width:266px; --figure-mobile-width:266px">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/soap-film-thread.png" width="266" height="198" loading="lazy" alt="Кольцо с мыльной плёнкой и нитью до и после прокалывания плёнки с одной стороны.">
+</figure>
+  <p>К двум точкам проволочного каркаса привяжем нить, длина которой больше диаметра каркаса, погрузив каркас в раствор мыла, получим мыльную плёнку, на которой нить будет лежать в произвольном положении.<br>
+  Если проколоть плёнку с одной стороны нити, то плёнка с другой стороны, уменьшая свою площадь, натянет нить.</p>
+</div>
+<h3 class="conspect-h">Опыт 4:</h3>
+<div class="colloquium-media" style="--figure-width:261px; --figure-mobile-width:261px">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/soap-film-loop.png" width="261" height="194" loading="lazy" alt="Замкнутая нить на мыльной плёнке до и после удаления плёнки внутри неё.">
+</figure>
+  <p>Немного модернизируем опыт 3: сначала кольцо опускаем в мыльный раствор, потом кладём на него замкнутую нить.<br>
+  После того, как мы уберём плёнку внутри нити, она примет форму окружности и расположится по центру кольца.</p>
+</div>
+<h3 class="conspect-h">Опыт 5:</h3>
+<div class="colloquium-media" style="--figure-width:200px; --figure-mobile-width:220px">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/soap-film-frames.png" width="261" height="262" loading="lazy" alt="Плёнки на проволочных каркасах в форме куба и пирамиды.">
+</figure>
+  <p>На геометрических каркасах плёнка устанавливается таким образом, что площадь её поверхности минимальна.</p>
+</div>
+
+<p>Так как молекулы жидкости могут перескакивать из одного «оседлого» положения в другое, то пока силы притяжения со стороны молекул внутри жидкости не скомпенсирована силами отталкивания, то молекулы будут перескакивать с поверхности вглубь жидкости.</p>
+<p>Рассмотрим поверхностный слой жидкости.</p>
+<div class="colloquium-media" style="--figure-width:214px; --figure-mobile-width:214px">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/surface-layer.png" width="214" height="358" loading="lazy" alt="Молекулы поверхностного слоя и направленные вверх и вниз силы.">
+</figure>
+  <div>
+    <p>Молекулы притягиваются на расстояниях в несколько молекулярных радиусов и отталкиваются на очень близких расстояниях</p>
+    <p>На молекулу 1 действует сила отталкивания $F_2$ и сила притяжения $F_{345\ldots}$<br>
+    На молекулу 2 действует две силы отталкивания: $F_1$ и $F_3$, а также сила притяжения $F_{45\ldots}$. При этом $F_3$ уравновешивает сумму сил $F_1$ и $F_{45\ldots}$, а значит $F_3>F_1$. Мы знаем, что сила отталкивания увеличивается при уменьшении расстояния между молекулами, то есть расстояние между 1 и 2 больше, чем расстояние между 2 и 3.</p>
+    <p>Вывод: молекулы поверхностного слоя в среднем находятся на большем расстоянии друг от друга, чем молекулы внутри жидкости.</p>
+  </div>
+</div>
+
+<p>Из этого можно сделать вывод, что молекулы поверхностного слоя обладают избытком потенциальной энергии по сравнению с энергией, которой они обладали бы внутри жидкости.<br>
+<strong>Поверхностная энергия</strong> – избыточная потенциальная энергия, которой обладают молекулы на поверхности жидкости. С термодинамической точки зрения это один из видов внутренней энергии.</p>
+
+<p>Так как молекулы в среднем находятся в одинаковых условиях, то они обладают одинаковой поверхностной энергией, а значит поверхностная энергия прямо пропорциональна площади.<br>
+<strong>Коэффициент поверхностного натяжения</strong> – скалярная физическая величина, равная отношению поверхностной энергии участка жидкости к площади этого участка.</p>
+$$\sigma=\frac{U_{\text{п}}}{S}$$
+<p>Поверхностное натяжение представляет собой удельную поверхностную энергию, то есть поверхностную энергию, приходящуюся на единицу площади.<br>
+Измеряется в $\mathrm{Дж/м^2}$<br>
+Поверхностное натяжение зависит от природы граничащих сред и температуры. При увеличении температуры различия между жидкостью и её насыщенным паром уменьшаются. При критической температуре различий нет, поэтому поверхностное натяжение равно 0.</p>
+$$U_{\text{п}}=\sigma S$$
+<p>Значит при уменьшении площади уменьшается поверхностная энергия. В состоянии равновесия наблюдается минимум потенциальной энергии, поэтому оно характеризуется наименьшей площадью.</p>
+
+<p><strong>Сила поверхностного натяжения</strong> – сила, действующая вдоль поверхности (по касательной) жидкости перпендикулярно линии, ограничивающей эту жидкость, и стремящаяся сократить площадь этой поверхности до минимума.</p>
+
+<h2 class="conspect-h">Измерим силу поверхностного натяжения.</h2>
+<p>Возьмём проволочную рамку, одна сторона которой АВ подвижна и перемещается с малым трением (пренебрежимо) в вертикальной плоскости. Длина АВ равна $l$.<br>
+Погрузим рамку в сосуд с мыльным раствором и вытащим, получим плёнку, которая сразу прижмёт АВ к другой стороне рамки. То есть на АВ со стороны мыльной плёнки действует некоторая сила. Чтобы измерить подсоединим к АВ пружину, закреплённую на основании штатива, а рамку подвесим на штативе вниз стороной АВ. Сила упругости и сила тяжести уравновесят силу поверхностного натяжения.</p>
+<div class="colloquium-media">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/film-frame-force.png" width="270" height="285" loading="lazy" alt="Проволочная рамка с мыльной плёнкой на штативе и схема действующих сил.">
+</figure>
+  <div>
+    <p>Пусть результирующая сил тяжести и упругости будет $F_1$. Тогда так как у плёнки рамки две поверхности (если смотреть на рисунок, то одна поверхность со стороны смотрящего, а вторая будет видна если развернуть рамку на 180 градусов), до действуют две силы поверхностного натяжения $F$. Получаем:</p>
+    $$\vec F_1=-2\vec F\Rightarrow F=\frac{F_1}{2}$$
+    <p>Переместим проволочку на высоту $h$ вниз и подсчитаем работу двумя способами:</p>
+    $$
+    \left.\begin{aligned}
+    A&=F_1h=-2Fh\\
+    A&=U_{\text{п}1}-U_{\text{п}2}\\
+     &=2\sigma(S_1-S_2)=-2\sigma lh
+    \end{aligned}\right\}
+    $$
+    $$\Rightarrow F=\sigma l$$
+  </div>
+</div>
+
+<h3 class="conspect-h">Подсчёт коэффициента поверхностного натяжения.</h3>
+<div class="colloquium-media">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/dynamometer.png" width="296" height="328" loading="lazy" alt="Динамометр с медной проволочкой над сосудом с водой.">
+</figure>
+  <div>
+    <p>Прикрепим к динамометру медную проволочку (см. рис.)<br>
+    Подставим под неё сосуд с водой, чтобы проволочка коснулась воды и «прилипла» к ней. Будем медленно опускать сосуд с водой. Вместе с проволочкой поднимается и обволакивающая её водная плёнка, а показание динамометра увеличивается. Показание будет максимально в момент разрыва этой плёнки и отрывом проволоки от воды. Это показание силы поверхностного натяжения воды.<br>
+    Подставим значения, полученные в опыте.</p>
+    $$
+    \begin{aligned}
+    F=2\sigma l&\Rightarrow \sigma=\frac{F}{2l}\\
+    &=\frac{7{,}3\cdot10^{-3}\,\mathrm{Н}}{2\cdot5\cdot10^{-2}\,\mathrm{м}}\\
+    &=7{,}3\cdot10^{-2}\,\frac{\mathrm{Н}}{\mathrm{м}}
+    \end{aligned}
+    $$
+  </div>
+</div>
+
+<p>Другие способы измерения поверхностного натяжения:</p>
+<ol class="conspect-list">
+  <li>Капиллярный метод. Основан на использовании уровня поднятия воды и радиуса капилляра (и краевого угла, лучше всего, когда его косинус равен 1).</li>
+  <li>Метод Ребиндера (Метод определения максимального давления в пузырьке). Основан на разности давлений засчёт водяного насоса.</li>
+  <li>Сталагмометрический метод (метод счёта капель). Измеряют массу капли, диаметр шейки капли перед отрывом и высчитывают поверхностное натяжение.</li>
+  <li>Метод отрыва кольца. Измеряют силу, с которой тянут кольцо, лежащее на жидкости, вычисляют суммарную силу поверхностного натяжения. Затем по 2 закону Ньютона вычисляют поверхностное натяжение.</li>
+</ol>
+
+<h2 class="conspect-h">Смачивание и несмачивание.</h2>
+<blockquote>Механизм смачивания — можно сформулировать на основе ↓, а можно глянуть видосик, честно, тут зависит от осознания</blockquote>
+<p>То, что жидкость смачивает тело, говорит о том, что силы притяжения между молекулами жидкости меньше, чем силы притяжения между молекулами тела и молекулами жидкости (например, вода смачивает стекло).<br>
+Соответственно если жидкость не смачивает поверхность, то силы притяжения между молекулами жидкости больше, чем силы притяжения между молекулами жидкости и молекулами тела (например, ртуть не смачивает стекло).</p>
+
+<p>Покажем это на опыте:</p>
+<div class="colloquium-media">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/wetting-balance.png" width="476" height="207" loading="lazy" alt="Опыт со стеклянной пластинкой, весами и двумя жидкостями.">
+</figure>
+  <p>Сначала поставим грузик на правую часть весов, слева подвесим стеклянную пластинку и опустим её сначала в воду потом в ртуть. При этом будем нагружать правую часть весов, пока пластинка не оторвётся от жидкости.</p>
+</div>
+<p>При этом когда пластина оторвётся от воды, то на ней останутся её капельки, то есть силы притяжения между молекулами жидкости меньше, чем силы притяжения между молекулами пластинки и молекулами жидкости, а значит вода смачивает стеклянную пластинку.<br>
+Когда же она будет отрываться от ртути, то останется сухой, а значит ртуть не смачивает стекло.</p>
+
+<p>Форма жидкости в месте соприкосновения зависит от того, смачивает ли жидкость поверхность или нет. Если жидкость смачивает поверхность, то угол $\theta$ между касательной к поверхности жидкости и твёрдым телом на общей границе трёх сред, отсчитываемы внутрь жидкости, острый, а если не смачивает, то $\theta$ тупой. В случае полного смачивания угол 0 градусов, а в случае полного несмачивания угол – 180 градусов.</p>
+<div class="colloquium-media" style="--figure-width:68%">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/contact-angle.png" width="513" height="185" loading="lazy" alt="Краевые углы при смачивании и несмачивании.">
+</figure>
+  <p>1 – смачивает<br>2 – не смачивает</p>
+</div>
+
+<p>По мере удаления от стенок сосуда поверхность становится всё более горизонтальной.<br>
+Удалённая от стенок поверхность жидкости полностью горизонтальна.<br>
+Будем сокращать расстояние между стенками сосуда, пока эта горизонтальная поверхность не исчезнет совсем. Изогнутая поверхность жидкости – мениск.</p>
+<div class="colloquium-media" style="--figure-width:63%">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/meniscus-shapes.png" width="443" height="150" loading="lazy" alt="Поверхность жидкости в трубках разной ширины, вогнутый и выпуклый мениски.">
+</figure>
+  <p>При смачивании мениск вогнутый (рис. 3)<br>
+  при несмачивании – выпуклый (рис. 4).</p>
+</div>
+<div class="colloquium-media" style="--figure-width:189px; --figure-mobile-width:189px">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/meniscus-radius.png" width="189" height="210" loading="lazy" alt="Радиус R мениска, радиус r канала трубки и краевой угол.">
+</figure>
+  <div>
+    <p>При полном смачивании (несмачивании) мениск представляет полусферу, радиус которой равен радиусу $r$ канала трубки.<br>
+    Если же смачивание (несмачивание) неполное, радиус кривизны мениска $R$ с радиусом трубки связан отношением</p>
+    $$r=R\cos\theta$$
+  </div>
+</div>
+
+<h2 class="conspect-h">Давление под искривлённой поверхностью.</h2>
+<h3 class="conspect-h">Опыт 1.</h3>
+<div class="colloquium-media" style="--figure-width:183px; --figure-mobile-width:183px">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/bubble-pressure.png" width="183" height="148" loading="lazy" alt="Трубка с пузырём на одном конце и отклоняющимся пламенем свечи у другого.">
+</figure>
+  <p>Возьмём трубку, с одной стороны которой надут пузырь.<br>
+  Другим концом поднесём к пламени свечи. Пламя отклонится.<br>
+  Из трубки (воронки) вытекает воздух.<br>
+  Значит давление воздуха в пузыре больше атмосферного.</p>
+</div>
+<h3 class="conspect-h">Опыт 2.</h3>
+<div class="colloquium-media">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/communicating-vessels.png" width="453" height="241" loading="lazy" alt="Сообщающиеся сосуды при трёх положениях трубки B.">
+</figure>
+  <p>Возьмём широкий сосуд A с водой, соединим его дно с дном трубки B резиновой трубкой. Наполним сообщающиеся сосуды водой. Вода установится на одном уровне и в трубке В вода горизонтальна. Теперь опустим трубку В вниз. Тогда давление в ней будет больше атмосферного. Заметим, что поверхность воды в B стала выпуклой. Тогда давление под выпуклой поверхностью воды больше атмосферного (под горизонтальной поверхностью).<br>
+  Если же мы поднимем трубку вверх, то давление под поверхностью воды в трубке станет меньше атмосферного, а сама поверхность вогнутой.</p>
+</div>
+<p>Вывод:<br>
+Давление под выпуклой поверхностью жидкости больше давления под плоской поверхностью, а давление под вогнутой – меньше.</p>
+
+<p>Найдём эту разность давлений.</p>
+<div class="colloquium-media" style="--figure-width:196px; --figure-mobile-width:220px">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/droplet-expansion.png" width="196" height="81" loading="lazy" alt="Схема увеличения сферической капли при впрыскивании жидкости.">
+</figure>
+  <p>Будем увеличивать сферическую каплю, впрыскивая внутрь неё жидкость с помощью очень тонкого шприца. Пусть объём увеличится с $V_1$ до $V_2$. При этом увеличение объёма настолько мало, что давление можно считать постоянным.</p>
+</div>
+<p>Так как объём увеличивается против сил давления:</p>
+$$A=-p_{\text{и}}\Delta V$$
+<p>С другой стороны, работа – разность потенциальных энергий в начальном и конечном положениях.</p>
+$$A=-\Delta U=-\sigma\Delta S$$
+$$
+\begin{aligned}
+\Delta V&=\tfrac43\pi(r+\Delta r)^3-\tfrac43\pi r^3\\
+        &\approx 4\pi r^2\Delta r\\
+\Delta S&=4\pi(r+\Delta r)^2-4\pi r^2\\
+        &\approx 8\pi r\Delta r
+\end{aligned}
+$$
+$$
+\begin{aligned}
+p_{\text{и}}\cdot4\pi r^2\Delta r&=\sigma\cdot8\pi r\Delta r\\
+&\Rightarrow\ p_{\text{и}}=\frac{2\sigma}{r}
+\end{aligned}
+$$
+<p>Здесь в системе мы не учитываем слагаемые, где $\Delta r$ во второй и третей степени, так как они пренебрежимо малы.</p>
+
+<p>Даная формула применима не только для сферической поверхности, но и для любых искривлённых поверхностей, имеющих форму сферы:</p>
+<figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/curved-pressure.png" width="556" height="203" loading="lazy" alt="Давление под плоской, выпуклой и вогнутой поверхностями.">
+</figure>
+
+<h2 class="conspect-h">Капиллярные явления.</h2>
+<p><strong>Капиллярные явления</strong> – явления – подъёма или опускания жидкости в узких трубках – капиллярах – по сравнению с уровнем жидкости в широких трубках.<br>
+При смачивании жидкость поднимается, при несмачивании опускается. Это объясняется изменением давления под искривлённой поверхностью жидкости.</p>
+
+<h3 class="conspect-h">Высота подъёма жидкости в капилляре.</h3>
+<p>Способ 1 (через давления).</p>
+<div class="colloquium-media" style="--figure-width:191px; --figure-mobile-width:191px">
+  <figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/capillary-height.png" width="191" height="228" loading="lazy" alt="Подъём жидкости в капилляре на высоту h. На схеме обозначены точки A, B и C.">
+</figure>
+  <div>
+    <p>Давление под изогнутой поверхностью:</p>
+    $$p_A=p_0-\frac{2\sigma}{r}$$
+    <p>В точке B давление с одной стороны равно давлению в точке C, то есть атмосферному, а с другой равно сумме давления в точке A и давления столба жидкости:</p>
+    $$
+    \begin{aligned}
+    p_B&=p_0=p_0-\frac{2\sigma}{r}+\rho gh\\
+    &\Rightarrow\ h=\frac{2\sigma}{\rho gr}
+    \end{aligned}
+    $$
+    <p>Формула применима также и для глубины опускания воды в капилляре.</p>
+  </div>
+</div>
+
+<p>Способ 2 (через силы).</p>
+<figure class="colloquium-figure">
+  <img src="/glossary/static/colloquium/ticket-8/capillary-forces.png" width="363" height="320" loading="lazy" alt="Мениск в капилляре и разложение силы поверхностного натяжения на составляющие.">
+</figure>
+$$
+\begin{aligned}
+\overrightarrow{F_{\text{пов}}}+m\vec g&=\vec 0\\
+&\Rightarrow\ F_{\text{пов}}=mg=\rho\pi r^2hg
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\overrightarrow{F_{\text{пов}}}
+&=\sum\overrightarrow{\Delta F_{\parallel}}+\sum\overrightarrow{\Delta F_{\perp}}\\
+&=\sum\overrightarrow{\Delta F_{\parallel}}\\
+\Delta F_{\parallel}
+&=\Delta F\cos\theta=\sigma\Delta l\cos\theta
+\end{aligned}
+$$
+$$\Rightarrow F=\sigma\cos\theta\sum\Delta l=2\pi r\sigma\cos\theta$$
+$$
+\begin{aligned}
+\rho\pi r^2hg&=2\pi r\sigma\cos\theta\\
+&\Rightarrow\ h=\frac{2\sigma\cos\theta}{\rho gr}
+\end{aligned}
+$$
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span class="site-footer__brand">Глоссарий.</span>
+    <nav class="site-footer__nav" aria-label="Навигация в подвале">
+      <a href="/glossary/physics/">Физика</a>
+      <a href="/glossary/geom/">Геометрия</a>
+    </nav>
+  </div>
+</footer>
+<script defer src="/glossary/static/katex/katex.min.js"></script>
+<script defer src="/glossary/static/katex/auto-render.min.js"></script>
+<script defer src="/glossary/static/style-menu.js?v=14"></script>
+<script>
+window.glossaryRenderMath = function (root) {
+  if (!window.renderMathInElement) return;
+  window.renderMathInElement(root || document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    ignoredClasses: ["no-katex"],
+    throwOnError: false,
+    strict: "ignore",
+    trust: false
+  });
+};
+document.addEventListener("DOMContentLoaded", function () {
+  window.glossaryRenderMath(document.body);
+});
+</script>
+</body>
+</html>
