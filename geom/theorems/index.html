@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теоремы по геометрии — Глоссарий</title>
+<meta name="description" content="Глоссарий по физике и геометрии: термины, формулы, конспекты и 3D-песочница.">
+<link rel="icon" type="image/svg+xml" href="/glossary/static/favicon.svg">
+<link rel="canonical" href="/glossary/geom/theorems/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Math&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var allowed = {
+    "source-serif": 1, "noto-serif": 1, "pt-serif": 1, "literata": 1,
+    "plex": 1, "merriweather": 1, "source-sans": 1
+  };
+  var fontUrls = {
+    "noto-serif": "https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "pt-serif": "https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap",
+    "literata": "https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap",
+    "plex": "https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap",
+    "merriweather": "https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap",
+    "source-sans": "https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap"
+  };
+  window.glossaryEnsureFont = function (key) {
+    var href = fontUrls[key];
+    if (!href || document.querySelector('link[data-gfont="' + key + '"]')) return;
+    var link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.setAttribute("data-gfont", key);
+    document.head.appendChild(link);
+  };
+  try {
+    var v = localStorage.getItem("glossary-font");
+    if (allowed[v]) {
+      document.documentElement.setAttribute("data-font", v);
+      if (localStorage.getItem("glossary-glass") === "off") window.glossaryEnsureFont(v);
+    }
+    var theme = localStorage.getItem("glossary-theme");
+    if (localStorage.getItem("glossary-pattern") === "on") document.documentElement.dataset.pattern = "on";
+    var glassOn = localStorage.getItem("glossary-glass") !== "off";
+    if (glassOn) {
+      document.documentElement.dataset.glass = "on";
+      document.documentElement.dataset.glassVersion = "refraction";
+      document.documentElement.dataset.theme = "light";
+    }
+    var accent = localStorage.getItem("glossary-accent");
+    if (theme === "light" || glassOn) document.documentElement.dataset.theme = "light";
+    if (["amber", "blue", "green", "violet"].includes(accent)) {
+      document.documentElement.dataset.accent = accent;
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+  :root {
+    --font-sans: "Work Sans", sans-serif;
+    --font-serif: "Source Serif 4", "Noto Sans Math", Georgia, serif;
+    --ink: #1B1D22;
+    --surface: #24262C;
+    --surface-2: #2C2E35;
+    --line: #3A3C43;
+    --paper: #EFE9DD;
+    --paper-line: #DAD2C0;
+    --text: #EDEAE1;
+    --text-dim: #9C978A;
+    --amber: #E3A548;
+    --amber-dim: #7A5A2C;
+    --teal: #4E9E86;
+    --terracotta: #C1614B;
+  }
+  html[data-font="noto-serif"] { --font-serif: "Noto Serif", "Noto Sans Math", serif; }
+  html[data-font="pt-serif"] { --font-serif: "PT Serif", "Noto Sans Math", serif; }
+  html[data-font="literata"] { --font-serif: "Literata", "Noto Sans Math", serif; }
+  html[data-font="plex"] { --font-serif: "IBM Plex Serif", "Noto Sans Math", serif; }
+  html[data-font="merriweather"] { --font-serif: "Merriweather", "Noto Sans Math", serif; }
+  html[data-font="source-sans"] { --font-serif: "Source Sans 3", "Noto Sans Math", sans-serif; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+  }
+  .serif { font-family: var(--font-serif); }
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+  header.site {
+    border-bottom: 1px solid var(--line);
+    padding: 22px 20px;
+    margin-bottom: 8px;
+  }
+  .font-pick select {
+    width: auto;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    padding: 5px 8px;
+    cursor: pointer;
+  }
+  .font-pick select:focus { outline: none; border-color: var(--amber-dim); }
+  input, textarea {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 3px;
+    padding: 9px 11px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    width: 100%;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input:focus, textarea:focus { outline: none; border-color: var(--amber-dim); }
+  label { display: block; font-size: 12px; color: var(--text-dim); margin: 14px 0 5px; }
+  button, .btn {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    padding: 9px 16px;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  button:hover, .btn:hover { border-color: var(--text-dim); text-decoration: none; }
+  button.primary, .btn.primary { background: var(--amber); border-color: var(--amber); color: #24170a; }
+  button.primary:hover { background: #edb35f; }
+  button.danger { color: var(--terracotta); }
+  button.ghost { background: none; border: none; color: var(--text-dim); padding: 4px 8px; }
+  .muted { color: var(--text-dim); }
+  .mono { font-variant-numeric: tabular-nums; }
+
+  /* ——— public motion ——— */
+  body.public {
+    background:
+      radial-gradient(900px 480px at 12% -10%, rgba(227,165,72,.08), transparent 55%),
+      radial-gradient(700px 420px at 110% 8%, rgba(78,158,134,.07), transparent 50%),
+      var(--ink);
+  }
+  body.public::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+    opacity: .55;
+    animation: grain 8s steps(6) infinite;
+  }
+  body.public > .wrap { position: relative; z-index: 1; }
+  body.public .brand span {
+    display: inline-block;
+    animation: pulse-dot 2.8s ease-in-out infinite;
+  }
+  .topic-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 8px 18px 16px;
+    border-left: 3px solid var(--accent, var(--amber));
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+    transition: background .3s ease, padding-left .35s cubic-bezier(.22,1,.36,1), border-color .3s ease;
+  }
+  .topic-row::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--accent, var(--amber)) 16%, transparent), transparent);
+    transition: width .4s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link { display: block; text-decoration: none; color: inherit; }
+  a.topic-link:hover { text-decoration: none; }
+  a.topic-link:hover .topic-row {
+    padding-left: 22px;
+    background: var(--surface);
+  }
+  a.topic-link:hover .topic-row::before { width: 100%; }
+  a.topic-link:hover .topic-name { color: var(--paper); }
+  .topic-name { font-size: 19px; color: var(--text); font-weight: 600; transition: color .25s ease, transform .35s cubic-bezier(.22,1,.36,1); }
+  a.topic-link:hover .topic-name { transform: translateX(2px); }
+  .topic-arrow {
+    color: var(--text-dim);
+    font-size: 18px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity .3s ease, transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  a.topic-link:hover .topic-arrow { opacity: 1; transform: translateX(0); }
+
+  .term-row {
+    padding: 18px 4px 18px 0;
+    border-bottom: 1px solid var(--line);
+    transition: background .3s ease, padding-left .35s ease, border-color .3s ease;
+    border-radius: 2px;
+  }
+  .term-row:hover {
+    padding-left: 10px;
+    background: linear-gradient(90deg, rgba(227,165,72,.07), transparent 70%);
+    border-color: var(--amber-dim);
+  }
+  .term-word {
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--amber);
+    display: inline-block;
+    transition: letter-spacing .35s ease, color .25s ease;
+  }
+  .term-row:hover .term-word { letter-spacing: .02em; color: #edb35f; }
+  .term-def { font-size: 16px; margin-top: 6px; color: var(--text); white-space: pre-wrap; text-transform: none; }
+  .preserve-lines { white-space: pre-wrap; text-transform: none; }
+  .term-ex { font-size: 14px; margin-top: 8px; color: var(--text-dim); font-style: italic; }
+  .math-inline {
+    display: inline;
+    white-space: normal;
+    vertical-align: baseline;
+  }
+  .math-block {
+    display: block;
+    margin: 0.35em 0;
+    overflow-x: auto;
+    text-align: center;
+  }
+  /* в карточках/определениях не раздувать высоту */
+  .term-def .math-block,
+  .term-ex .math-block,
+  .term-word .math-block,
+  .face .math-block,
+  .preserve-lines .math-block {
+    display: inline;
+    margin: 0 0.15em;
+    text-align: inherit;
+    overflow: visible;
+  }
+  .katex { font-size: 1.05em; color: inherit; }
+  .katex-display { margin: 0.35em 0; overflow-x: auto; overflow-y: hidden; }
+  .katex-display > .katex { text-align: center; }
+  .term-def .katex-display,
+  .term-ex .katex-display,
+  .face .katex-display {
+    display: inline-block;
+    margin: 0.1em 0;
+    text-align: left;
+  }
+  .face .katex, .term-def .katex, .term-ex .katex { color: inherit; }
+
+  .empty-state { animation: rise .7s cubic-bezier(.22,1,.36,1) .1s both; }
+  .btn.primary, button.primary {
+    transition: background .2s ease, transform .2s ease, box-shadow .25s ease;
+  }
+  body.public .btn.primary:hover, body.public button.primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(227,165,72,.22);
+  }
+  body.public .btn.primary:active, body.public button.primary:active { transform: translateY(0); }
+
+  a.realm-switch, a.realm-cta {
+    border-color: #C1614B;
+    color: #E8C4B8;
+  }
+  a.realm-cta {
+    background: rgba(193, 97, 75, 0.14);
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(193, 97, 75, 0.45);
+    font-size: 14px;
+    color: #EFE9DD;
+  }
+  a.realm-cta:hover { border-color: #C1614B; background: rgba(193, 97, 75, 0.22); text-decoration: none; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.85); }
+  }
+  @keyframes grain {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-1%, 1%); }
+    40% { transform: translate(1%, -1%); }
+    60% { transform: translate(-1%, -1%); }
+    80% { transform: translate(1%, 1%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    body.public::before, body.public .brand span { animation: none; }
+    .hero-block, .topic-row, .term-row, .empty-state {
+      animation: none;
+    }
+    .topic-row, .term-row, .topic-name, .topic-arrow, a.topic-link:hover .topic-row { transition: none; }
+  }
+
+  /* Reading layout refinement */
+  :root { --text-dim: #bbb5a8; }
+  .font-pick select { min-height:36px; border-radius:8px; }
+  input, textarea, button, .btn { border-radius:10px; }
+  input:not([type="hidden"]), button, .btn { min-height:44px; }
+  .search-form { display:flex; gap:10px; align-items:stretch; }
+  .search-form input { flex:1; min-width:0; }
+  .search-form button { flex:none; }
+  .topic-list { display:grid; gap:10px; padding-block:10px; }
+  .topic-row { background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--accent,var(--amber)); border-radius:12px; padding:18px; }
+  .topic-name { line-height:1.4; overflow-wrap:anywhere; }
+  .term-row { padding-block:22px; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+  body.public::before, body.public .brand span { animation:none; }
+  @media(max-width:480px) {
+    .wrap { padding-inline:16px; }
+    .topic-row { gap:10px; padding:15px 12px; }
+    .topic-name { font-size:19px; }
+    .topic-arrow { display:none; }
+  }
+
+</style>
+<link rel="stylesheet" href="/glossary/static/katex/katex.min.css">
+
+<link rel="stylesheet" href="/glossary/static/blocks.css?v=3">
+<link rel="stylesheet" href="/glossary/static/appearance.css?v=6">
+<link rel="stylesheet" href="/glossary/static/site-header.css?v=6">
+<link rel="stylesheet" href="/glossary/static/liquid-glass.css?v=10">
+<link rel="stylesheet" href="/glossary/static/crystal-v4/glass.css">
+<script type="module">
+  const html = document.documentElement;
+  const observe = new MutationObserver(enableCrystal);
+  function enableCrystal() {
+    if (html.dataset.glass === 'on' && html.dataset.glassVersion === 'refraction') {
+      observe.disconnect();
+      import('/glossary/static/crystal-v4/glass.js').catch(() => observe.observe(html, options));
+    }
+  }
+  const options = {attributes:true, attributeFilter:['data-glass','data-glass-version']};
+  observe.observe(html, options);
+  enableCrystal();
+</script>
+</head>
+<body class="public geom-realm">
+<a class="skip-content" href="#main-content">К содержанию</a>
+
+
+
+<header class="site-header">
+
+
+  <div class="site-header__inner">
+    <a href="/glossary/" class="site-header__brand">Глоссарий<span>.</span></a>
+    <details class="compact-menu site-header__menu" name="header-menu">
+      <summary>Меню</summary>
+      <div class="compact-menu__panel">
+       <div class="site-header__menu-content">
+        <nav class="site-header__nav" aria-label="Разделы сайта">
+
+
+          <a href="/glossary/physics/">Физика</a>
+          <a href="/glossary/geom/" aria-current="true">Геометрия</a>
+          <a href="/glossary/physics/colloquium/">Физика — Коллоквиум</a>
+        </nav>
+
+       </div>
+      </div>
+    </details>
+    <details class="appearance site-header__appearance" name="header-menu">
+      <summary title="Оформление" aria-label="Оформление">◐</summary>
+      <div class="appearance-panel">
+       <div class="appearance-panel__content">
+        <p class="appearance-panel__title">Оформление</p>
+        <label class="pattern-option glass-option" for="site-glass">
+          <span><strong>Liquid Glass</strong><small>Стеклянные панели и переходы</small></span>
+          <input id="site-glass" type="checkbox" role="switch" aria-label="Liquid Glass">
+        </label>
+        <p class="glass-override-note" id="glass-override-note" hidden>Liquid Glass использует свой набор цветов и шрифтов.</p>
+        <fieldset><legend>Тема</legend>
+          <div class="theme-track">
+            <input type="range" min="0" max="1" step="1" id="theme-slide" aria-label="Тема">
+            <span>Светлая</span><span>Тёмная</span>
+          </div>
+        </fieldset>
+        <fieldset><legend>Шрифт текста</legend>
+          <div class="font-wheel">
+            <button type="button" data-step="-1" aria-label="Предыдущий шрифт">‹</button>
+            <output id="style-font" aria-live="polite"></output>
+            <button type="button" data-step="1" aria-label="Следующий шрифт">›</button>
+          </div>
+          <input id="font-slide" type="range" min="0" max="6" step="1" aria-label="Шрифт текста">
+        </fieldset>
+        <fieldset><legend>Акцентный цвет</legend><div class="swatches">
+
+          <label title="Янтарный" style="--swatch:#e3a548"><input type="radio" name="style-accent" value="amber" aria-label="Янтарный"><span aria-hidden="true"></span></label>
+
+          <label title="Синий" style="--swatch:#78adf2"><input type="radio" name="style-accent" value="blue" aria-label="Синий"><span aria-hidden="true"></span></label>
+
+          <label title="Зелёный" style="--swatch:#79bfa1"><input type="radio" name="style-accent" value="green" aria-label="Зелёный"><span aria-hidden="true"></span></label>
+
+          <label title="Сиреневый" style="--swatch:#bd99ed"><input type="radio" name="style-accent" value="violet" aria-label="Сиреневый"><span aria-hidden="true"></span></label>
+
+        </div></fieldset>
+        <label class="pattern-option" for="site-pattern">Фоновый узор<input id="site-pattern" type="checkbox" role="switch"></label>
+       </div>
+      </div>
+    </details>
+  </div>
+</header>
+<main class="wrap" id="main-content" tabindex="-1">
+
+
+
+
+<div class="hero-block realm-hero">
+  <a class="back-link" href="/glossary/geom/">← Геометрия</a>
+  <h1 class="serif">Теоремы по геометрии</h1>
+</div>
+<p><a class="btn" href="/glossary/geom/theorems/export.pdf" download="Теоремы по геометрии.pdf">Скачать PDF</a></p>
+
+<section class="geometry-theorem-group">
+  <h2>§ 1. Аксиомы стереометрии и их следствия</h2>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Вне любой плоскости бесконечно много точек.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Возьмём плоскость <span class="math-inline" data-tex="$\beta\ne\alpha$">$\beta\ne\alpha$</span>.</li>
+
+      <li style="margin-block:4px">Если плоскости пересекаются по <span class="math-inline" data-tex="$l$">$l$</span>, все точки <span class="math-inline" data-tex="$\beta$">$\beta$</span> вне <span class="math-inline" data-tex="$l$">$l$</span> лежат вне <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>.</li>
+
+      <li style="margin-block:4px">Если плоскости не пересекаются, подойдёт любая точка <span class="math-inline" data-tex="$\beta$">$\beta$</span>. В обоих случаях таких точек бесконечно много.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Через две различные точки проходит единственная прямая.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Выберем плоскость, содержащую обе точки. В ней прямая существует по аксиоме планиметрии.</li>
+
+      <li style="margin-block:4px">Всякая прямая через эти точки лежит в выбранной плоскости по аксиоме стереометрии.</li>
+
+      <li style="margin-block:4px">В плоскости такая прямая единственна.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Прямая вне плоскости имеет с ней не более одной общей точки.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Если две точки прямой лежат в плоскости, вся прямая лежит в ней. Это противоречит условию.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Через прямую и точку вне неё проходит единственная плоскость.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Выберем <span class="math-inline" data-tex="$A,B\in l$">$A,B\in l$</span> и возьмём данную точку <span class="math-inline" data-tex="$M\notin l$">$M\notin l$</span>.</li>
+
+      <li style="margin-block:4px">Три неколлинеарные точки задают единственную плоскость. Она содержит <span class="math-inline" data-tex="$l$">$l$</span>, так как содержит <span class="math-inline" data-tex="$A$">$A$</span> и <span class="math-inline" data-tex="$B$">$B$</span>.</li>
+
+    </ol>
+  </article>
+
+</section>
+
+<section class="geometry-theorem-group">
+  <h2>§ 2. Взаимное расположение прямых в пространстве</h2>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Две пересекающиеся прямые задают единственную плоскость.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">К точке пересечения <span class="math-inline" data-tex="$O$">$O$</span> добавим по одной точке <span class="math-inline" data-tex="$A$">$A$</span> и <span class="math-inline" data-tex="$B$">$B$</span> на каждой прямой.</li>
+
+      <li style="margin-block:4px">Плоскость <span class="math-inline" data-tex="$(AOB)$">$(AOB)$</span> содержит обе прямые. Любая плоскость через них содержит <span class="math-inline" data-tex="$A,O,B$">$A,O,B$</span> и совпадает с <span class="math-inline" data-tex="$(AOB)$">$(AOB)$</span>.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Две параллельные прямые задают единственную плоскость.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Существование следует из определения параллельных прямых.</li>
+
+      <li style="margin-block:4px">Любая такая плоскость содержит две точки первой прямой и одну точку второй. Эти точки задают её однозначно.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Через точку вне прямой проходит единственная параллельная ей прямая.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Данные точка и прямая задают плоскость. В ней проведём параллельную по аксиоме планиметрии.</li>
+
+      <li style="margin-block:4px">Любая другая параллельная через ту же точку лежала бы в той же плоскости, где параллельная единственна.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Если одна из двух параллельных прямых пересекает плоскость, то и вторая её пересекает.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Пусть <span class="math-inline" data-tex="$a\parallel b$">$a\parallel b$</span>, а <span class="math-inline" data-tex="$\beta$">$\beta$</span> содержит <span class="math-inline" data-tex="$a$">$a$</span> и <span class="math-inline" data-tex="$b$">$b$</span>. Линия <span class="math-inline" data-tex="$l=\alpha\cap\beta$">$l=\alpha\cap\beta$</span> пересекает <span class="math-inline" data-tex="$a$">$a$</span>.</li>
+
+      <li style="margin-block:4px">В <span class="math-inline" data-tex="$\beta$">$\beta$</span> секущая <span class="math-inline" data-tex="$l$">$l$</span> пересекает и <span class="math-inline" data-tex="$b$">$b$</span>. Эта общая точка лежит в <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Теорема о трёх плоскостях. Если плоскости попарно пересекаются по трём различным прямым, то эти прямые попарно параллельны или проходят через одну точку.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Любые две линии пересечения лежат в одной из трёх плоскостей.</li>
+
+      <li style="margin-block:4px">Если две линии пересеклись в <span class="math-inline" data-tex="$X$">$X$</span>, то <span class="math-inline" data-tex="$X$">$X$</span> лежит во всех трёх плоскостях и на третьей линии.</li>
+
+      <li style="margin-block:4px">Если ни одна пара не пересекается, все пары параллельны.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Если пересекающиеся плоскости содержат по параллельной прямой, каждая из которых лежит только в своей плоскости, то линия их пересечения параллельна этим прямым.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Проведём третью плоскость через обе параллельные прямые.</li>
+
+      <li style="margin-block:4px">По теореме о трёх плоскостях третья линия пересечения тоже параллельна им.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Две различные прямые, параллельные третьей, параллельны между собой.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Пусть <span class="math-inline" data-tex="$a\parallel b$">$a\parallel b$</span> и <span class="math-inline" data-tex="$c\parallel b$">$c\parallel b$</span>. Возьмём <span class="math-inline" data-tex="$O\in c$">$O\in c$</span>.</li>
+
+      <li style="margin-block:4px">Если <span class="math-inline" data-tex="$(a,O)=(b,O)$">$(a,O)=(b,O)$</span>, применяем транзитивность параллельности в этой плоскости.</li>
+
+      <li style="margin-block:4px">Иначе линия пересечения этих плоскостей через <span class="math-inline" data-tex="$O$">$O$</span> параллельна <span class="math-inline" data-tex="$a$">$a$</span> и <span class="math-inline" data-tex="$b$">$b$</span> по предыдущему следствию. По единственности параллельной к <span class="math-inline" data-tex="$b$">$b$</span> это <span class="math-inline" data-tex="$c$">$c$</span>.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Если соответствующие стороны двух пространственных треугольников пересекаются попарно и задают три различные плоскости с различными линиями пересечения, то прямые <span class="math-inline" data-tex="$AA_1$">$AA_1$</span>, <span class="math-inline" data-tex="$BB_1$">$BB_1$</span>, <span class="math-inline" data-tex="$CC_1$">$CC_1$</span> параллельны или проходят через одну точку.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Пары соответствующих сторон задают плоскости <span class="math-inline" data-tex="$(AA_1BB_1)$">$(AA_1BB_1)$</span>, <span class="math-inline" data-tex="$(BB_1CC_1)$">$(BB_1CC_1)$</span> и <span class="math-inline" data-tex="$(CC_1AA_1)$">$(CC_1AA_1)$</span>.</li>
+
+      <li style="margin-block:4px">Их линии пересечения — <span class="math-inline" data-tex="$AA_1$">$AA_1$</span>, <span class="math-inline" data-tex="$BB_1$">$BB_1$</span>, <span class="math-inline" data-tex="$CC_1$">$CC_1$</span>. Применяем теорему о трёх плоскостях.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Две прямые не лежат в одной плоскости тогда и только тогда, когда не пересекаются и не параллельны.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">В одной плоскости прямые либо пересекаются, либо параллельны.</li>
+
+      <li style="margin-block:4px">Обратно, через пересекающиеся или параллельные прямые можно провести плоскость.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Если <span class="math-inline" data-tex="$a\subset\alpha$">$a\subset\alpha$</span>, а <span class="math-inline" data-tex="$b$">$b$</span> пересекает <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> в точке <span class="math-inline" data-tex="$B\notin a$">$B\notin a$</span>, то <span class="math-inline" data-tex="$a$">$a$</span> и <span class="math-inline" data-tex="$b$">$b$</span> скрещиваются.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Плоскость через обе прямые содержала бы <span class="math-inline" data-tex="$a$">$a$</span> и <span class="math-inline" data-tex="$B$">$B$</span>, а значит, совпала бы с <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>.</li>
+
+      <li style="margin-block:4px">Тогда <span class="math-inline" data-tex="$b$">$b$</span> лежала бы в <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>, хотя пересекает её только в <span class="math-inline" data-tex="$B$">$B$</span>.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Если по две точки двух прямых не лежат в одной плоскости, то прямые скрещиваются.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Общая плоскость прямых содержала бы все четыре точки. Это противоречит условию.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">В пространстве существуют скрещивающиеся прямые.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Возьмём <span class="math-inline" data-tex="$a\subset\alpha$">$a\subset\alpha$</span>, <span class="math-inline" data-tex="$B\in\alpha$">$B\in\alpha$</span> вне <span class="math-inline" data-tex="$a$">$a$</span> и <span class="math-inline" data-tex="$A\notin\alpha$">$A\notin\alpha$</span>.</li>
+
+      <li style="margin-block:4px">Прямая <span class="math-inline" data-tex="$AB$">$AB$</span> пересекает <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> в <span class="math-inline" data-tex="$B\notin a$">$B\notin a$</span>, поэтому скрещивается с <span class="math-inline" data-tex="$a$">$a$</span>.</li>
+
+    </ol>
+  </article>
+
+</section>
+
+<section class="geometry-theorem-group">
+  <h2>§ 3.1. Параллельность прямой и плоскости</h2>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Прямая вне плоскости, параллельная прямой этой плоскости, параллельна самой плоскости.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Пусть <span class="math-inline" data-tex="$a\parallel b$">$a\parallel b$</span>, <span class="math-inline" data-tex="$b\subset\alpha$">$b\subset\alpha$</span>. Допустим, что <span class="math-inline" data-tex="$a$">$a$</span> пересекает <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> в <span class="math-inline" data-tex="$X$">$X$</span>.</li>
+
+      <li style="margin-block:4px">Если <span class="math-inline" data-tex="$X\in b$">$X\in b$</span>, то <span class="math-inline" data-tex="$a$">$a$</span> и <span class="math-inline" data-tex="$b$">$b$</span> пересекаются. Если <span class="math-inline" data-tex="$X\notin b$">$X\notin b$</span>, плоскости <span class="math-inline" data-tex="$(a,b)$">$(a,b)$</span> и <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> совпадают, так как обе содержат <span class="math-inline" data-tex="$b$">$b$</span> и <span class="math-inline" data-tex="$X$">$X$</span>.</li>
+
+      <li style="margin-block:4px">Первый случай противоречит <span class="math-inline" data-tex="$a\parallel b$">$a\parallel b$</span>, второй — тому, что <span class="math-inline" data-tex="$a$">$a$</span> не лежит в <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Если <span class="math-inline" data-tex="$a\subset\alpha$">$a\subset\alpha$</span>, <span class="math-inline" data-tex="$a\parallel\beta$">$a\parallel\beta$</span> и <span class="math-inline" data-tex="$\alpha\cap\beta=b$">$\alpha\cap\beta=b$</span>, то <span class="math-inline" data-tex="$a\parallel b$">$a\parallel b$</span>.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px"><span class="math-inline" data-tex="$a$">$a$</span> и <span class="math-inline" data-tex="$b$">$b$</span> лежат в <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>. Пересечение невозможно, поскольку <span class="math-inline" data-tex="$b\subset\beta$">$b\subset\beta$</span>, а <span class="math-inline" data-tex="$a\parallel\beta$">$a\parallel\beta$</span>.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Прямая, параллельная двум пересекающимся плоскостям, параллельна линии их пересечения.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Пусть <span class="math-inline" data-tex="$b=\alpha\cap\beta$">$b=\alpha\cap\beta$</span>. Через <span class="math-inline" data-tex="$X\in b$">$X\in b$</span> и данную прямую <span class="math-inline" data-tex="$a$">$a$</span> проведём <span class="math-inline" data-tex="$\gamma$">$\gamma$</span>.</li>
+
+      <li style="margin-block:4px">Обе линии, по которым <span class="math-inline" data-tex="$\gamma$">$\gamma$</span> пересекает <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> и <span class="math-inline" data-tex="$\beta$">$\beta$</span>, проходят через <span class="math-inline" data-tex="$X$">$X$</span> и параллельны <span class="math-inline" data-tex="$a$">$a$</span> по предыдущей теореме.</li>
+
+      <li style="margin-block:4px">По единственности параллельной они совпадают с <span class="math-inline" data-tex="$b$">$b$</span>. Значит, <span class="math-inline" data-tex="$a\parallel b$">$a\parallel b$</span>.</li>
+
+    </ol>
+  </article>
+
+</section>
+
+<section class="geometry-theorem-group">
+  <h2>§ 3.2. Параллельные плоскости</h2>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Если две пересекающиеся прямые одной плоскости соответственно параллельны двум прямым другой, то различные плоскости параллельны.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Допустим, <span class="math-inline" data-tex="$\alpha\cap\beta=c$">$\alpha\cap\beta=c$</span>. Каждая из пересекающихся прямых <span class="math-inline" data-tex="$a,b\subset\alpha$">$a,b\subset\alpha$</span> либо совпадает с <span class="math-inline" data-tex="$c$">$c$</span>, либо параллельна <span class="math-inline" data-tex="$\beta$">$\beta$</span> по признаку.</li>
+
+      <li style="margin-block:4px">Во втором случае она параллельна <span class="math-inline" data-tex="$c$">$c$</span>. Тогда у <span class="math-inline" data-tex="$a$">$a$</span> и <span class="math-inline" data-tex="$b$">$b$</span> одно направление, хотя они пересекаются.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Линии пересечения параллельных плоскостей третьей плоскостью параллельны.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Обе линии лежат в третьей плоскости. Их общая точка принадлежала бы обеим параллельным плоскостям.</li>
+
+      <li style="margin-block:4px">Общих точек нет, следовательно, линии параллельны.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Отрезки параллельных прямых между параллельными плоскостями равны.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Проведём плоскость через обе прямые. Её следы на параллельных плоскостях параллельны.</li>
+
+      <li style="margin-block:4px">Следы и данные прямые образуют параллелограмм. Искомые отрезки — его противоположные стороны.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Через точку вне плоскости проходит единственная плоскость, параллельная данной.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Через <span class="math-inline" data-tex="$A$">$A$</span> проведём две прямые, параллельные двум пересекающимся прямым в <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>. По признаку они задают плоскость, параллельную <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>.</li>
+
+      <li style="margin-block:4px">Допустим, что две такие плоскости пересекаются по <span class="math-inline" data-tex="$c$">$c$</span>. Возьмём в <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> прямую <span class="math-inline" data-tex="$l$">$l$</span> другого направления.</li>
+
+      <li style="margin-block:4px">Плоскость <span class="math-inline" data-tex="$(A,l)$">$(A,l)$</span> пересекает обе предполагаемые плоскости по прямым через <span class="math-inline" data-tex="$A$">$A$</span>, параллельным <span class="math-inline" data-tex="$l$">$l$</span>.</li>
+
+      <li style="margin-block:4px">Эти прямые совпадают, а их общее направление отлично от направления <span class="math-inline" data-tex="$c$">$c$</span>. Противоречие.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Две различные плоскости, параллельные третьей, параллельны между собой.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Через их общую точку проходили бы две плоскости, параллельные третьей. Это противоречит единственности.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Через две скрещивающиеся прямые можно провести по плоскости так, чтобы плоскости были параллельны.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Через <span class="math-inline" data-tex="$A\in a$">$A\in a$</span> проведём <span class="math-inline" data-tex="$b_1\parallel b$">$b_1\parallel b$</span>, а через <span class="math-inline" data-tex="$B\in b$">$B\in b$</span> — <span class="math-inline" data-tex="$a_1\parallel a$">$a_1\parallel a$</span>.</li>
+
+      <li style="margin-block:4px">Плоскости <span class="math-inline" data-tex="$(a,b_1)$">$(a,b_1)$</span> и <span class="math-inline" data-tex="$(a_1,b)$">$(a_1,b)$</span> различны, так как <span class="math-inline" data-tex="$a$">$a$</span> и <span class="math-inline" data-tex="$b$">$b$</span> скрещиваются. По признаку эти плоскости параллельны.</li>
+
+    </ol>
+  </article>
+
+</section>
+
+<section class="geometry-theorem-group">
+  <h2>§ 4.1. Угол между прямыми в пространстве</h2>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Углы с соответственно параллельными и сонаправленными сторонами равны.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Параллельный перенос совмещает вершины и соответствующие лучи.</li>
+
+      <li style="margin-block:4px">Перенос сохраняет величину угла. Поэтому угол между скрещивающимися прямыми не зависит от точки, через которую проведены параллельные им прямые.</li>
+
+    </ol>
+  </article>
+
+</section>
+
+<section class="geometry-theorem-group">
+  <h2>§ 4.2. Параллельное проектирование</h2>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Проекция прямой, не направленной вдоль проектирования, — прямая. Проекция отрезка на ней — отрезок.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Прямая <span class="math-inline" data-tex="$a$">$a$</span> и пересекающая её проектирующая прямая задают плоскость <span class="math-inline" data-tex="$\beta$">$\beta$</span>.</li>
+
+      <li style="margin-block:4px">Все проектирующие прямые через точки <span class="math-inline" data-tex="$a$">$a$</span> лежат в <span class="math-inline" data-tex="$\beta$">$\beta$</span>. Их точки пересечения с <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> заполняют <span class="math-inline" data-tex="$a_1=\alpha\cap\beta$">$a_1=\alpha\cap\beta$</span>.</li>
+
+      <li style="margin-block:4px">В <span class="math-inline" data-tex="$\beta$">$\beta$</span> точки между концами отрезка проецируются между проекциями концов, и наоборот.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Параллельные прямые, не направленные вдоль проектирования, проецируются в одну прямую или в две параллельные прямые. То же расположение сохраняется для проекций их отрезков.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Если одна проектирующая прямая пересекает обе данные прямые, они лежат в одной проектирующей плоскости и имеют общий след на <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>.</li>
+
+      <li style="margin-block:4px">Иначе проектирующие плоскости параллельны по признаку, а значит, их следы на <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> параллельны.</li>
+
+      <li style="margin-block:4px">Для каждого отрезка берём часть полученной прямой между проекциями его концов.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Длины проекций параллельных отрезков пропорциональны длинам исходных отрезков, если их направление отлично от направления проектирования.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Для отрезков на одной прямой отношение длин сохраняется по теореме Фалеса в проектирующей плоскости.</li>
+
+      <li style="margin-block:4px">Равные параллельные отрезки можно взять за противоположные стороны параллелограмма. Его проекция сохраняет равенство этих сторон, в вырожденном случае — по теореме Фалеса.</li>
+
+      <li style="margin-block:4px">Для произвольных <span class="math-inline" data-tex="$AB$">$AB$</span> и <span class="math-inline" data-tex="$CD$">$CD$</span> отложим на прямой <span class="math-inline" data-tex="$CD$">$CD$</span> отрезок <span class="math-inline" data-tex="$CE=AB$">$CE=AB$</span>. Тогда <span class="math-inline" data-tex="$A_1B_1=C_1E_1$">$A_1B_1=C_1E_1$</span>, а <span class="math-inline" data-tex="$CE/CD=C_1E_1/C_1D_1$">$CE/CD=C_1E_1/C_1D_1$</span>. Подстановка даёт требуемое отношение.</li>
+
+    </ol>
+  </article>
+
+</section>
+
+<section class="geometry-theorem-group">
+  <h2>§ 4.4. Перпендикулярность прямой и плоскости</h2>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Через точку проходит не более одной прямой, перпендикулярной данной плоскости.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Два перпендикуляра через одну точку задали бы плоскость, пересекающую данную по прямой <span class="math-inline" data-tex="$c$">$c$</span>.</li>
+
+      <li style="margin-block:4px">В полученной плоскости обе прямые были бы перпендикулярны <span class="math-inline" data-tex="$c$">$c$</span>. Это противоречит единственности перпендикуляра в планиметрии.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Признак перпендикулярности прямой и плоскости. Если прямая перпендикулярна двум пересекающимся прямым плоскости, то она перпендикулярна плоскости.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Пусть <span class="math-inline" data-tex="$b,c\subset\alpha$">$b,c\subset\alpha$</span> пересекаются в <span class="math-inline" data-tex="$O$">$O$</span> и <span class="math-inline" data-tex="$a\perp b,c$">$a\perp b,c$</span>. Перенесём направление <span class="math-inline" data-tex="$a$">$a$</span> в <span class="math-inline" data-tex="$O$">$O$</span>.</li>
+
+      <li style="margin-block:4px">Выберем <span class="math-inline" data-tex="$B\in b$">$B\in b$</span>, <span class="math-inline" data-tex="$C\in c$">$C\in c$</span> так, чтобы <span class="math-inline" data-tex="$BC$">$BC$</span> пересекала проверяемую прямую <span class="math-inline" data-tex="$\ell$">$\ell$</span> через <span class="math-inline" data-tex="$O$">$O$</span> в точке <span class="math-inline" data-tex="$D\ne O$">$D\ne O$</span>. Возьмём симметричные относительно <span class="math-inline" data-tex="$O$">$O$</span> точки <span class="math-inline" data-tex="$B_1,C_1,D_1$">$B_1,C_1,D_1$</span>.</li>
+
+      <li style="margin-block:4px">Для <span class="math-inline" data-tex="$A\in a$">$A\in a$</span> вне <span class="math-inline" data-tex="$O$">$O$</span> из перпендикулярности получаем <span class="math-inline" data-tex="$AB=AB_1$">$AB=AB_1$</span>, <span class="math-inline" data-tex="$AC=AC_1$">$AC=AC_1$</span>. Также <span class="math-inline" data-tex="$BC=B_1C_1$">$BC=B_1C_1$</span> по симметрии.</li>
+
+      <li style="margin-block:4px">Из равенства <span class="math-inline" data-tex="$\triangle ABC$">$\triangle ABC$</span> и <span class="math-inline" data-tex="$\triangle AB_1C_1$">$\triangle AB_1C_1$</span> следует <span class="math-inline" data-tex="$AD=AD_1$">$AD=AD_1$</span>. Так как <span class="math-inline" data-tex="$O$">$O$</span> — середина <span class="math-inline" data-tex="$DD_1$">$DD_1$</span>, прямая <span class="math-inline" data-tex="$AO$">$AO$</span> перпендикулярна <span class="math-inline" data-tex="$\ell$">$\ell$</span>.</li>
+
+      <li style="margin-block:4px">Направление <span class="math-inline" data-tex="$\ell$">$\ell$</span> произвольно. Для <span class="math-inline" data-tex="$b$">$b$</span> и <span class="math-inline" data-tex="$c$">$c$</span> перпендикулярность дана.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Через любую точку пространства проходит единственная плоскость, перпендикулярная данной прямой.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Если <span class="math-inline" data-tex="$A\in a$">$A\in a$</span>, проведём через <span class="math-inline" data-tex="$A$">$A$</span> два разных перпендикуляра к <span class="math-inline" data-tex="$a$">$a$</span>. Они задают искомую плоскость по признаку.</li>
+
+      <li style="margin-block:4px">Две такие плоскости дали бы два разных перпендикуляра через <span class="math-inline" data-tex="$A$">$A$</span> в одном сечении, проведённом через <span class="math-inline" data-tex="$a$">$a$</span>. Это невозможно.</li>
+
+      <li style="margin-block:4px">Если <span class="math-inline" data-tex="$A\notin a$">$A\notin a$</span>, опустим перпендикуляр <span class="math-inline" data-tex="$AB$">$AB$</span> на <span class="math-inline" data-tex="$a$">$a$</span>. Искомая плоскость через <span class="math-inline" data-tex="$B$">$B$</span> содержит <span class="math-inline" data-tex="$AB$">$AB$</span>, поскольку её пересечение с плоскостью <span class="math-inline" data-tex="$(A,a)$">$(A,a)$</span> — перпендикуляр к <span class="math-inline" data-tex="$a$">$a$</span> через <span class="math-inline" data-tex="$B$">$B$</span>.</li>
+
+      <li style="margin-block:4px">Любая подходящая плоскость через <span class="math-inline" data-tex="$A$">$A$</span> должна пересекать <span class="math-inline" data-tex="$a$">$a$</span> в <span class="math-inline" data-tex="$B$">$B$</span>: её след в <span class="math-inline" data-tex="$(A,a)$">$(A,a)$</span> — единственный перпендикуляр из <span class="math-inline" data-tex="$A$">$A$</span> к <span class="math-inline" data-tex="$a$">$a$</span>.</li>
+
+    </ol>
+  </article>
+
+</section>
+
+<section class="geometry-theorem-group">
+  <h2>§ 4.5. Связь параллельности и перпендикулярности</h2>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Если одна из двух параллельных прямых перпендикулярна плоскости, то и вторая перпендикулярна ей.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Возьмём в плоскости две пересекающиеся прямые. Первая данная прямая перпендикулярна обеим.</li>
+
+      <li style="margin-block:4px">У второй прямой то же направление, поэтому она также перпендикулярна обеим. Применяем признак.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Две различные плоскости, перпендикулярные одной прямой, параллельны.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Через общую точку проходили бы две плоскости, перпендикулярные одной прямой. Это противоречит единственности.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Две различные прямые, перпендикулярные одной плоскости, параллельны.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Через точку первой прямой проведём параллельную второй. Она тоже перпендикулярна плоскости.</li>
+
+      <li style="margin-block:4px">По единственности перпендикуляра через эту точку проведённая прямая совпадает с первой.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Через любую точку проходит единственная прямая, перпендикулярная плоскости.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Для <span class="math-inline" data-tex="$A\in\alpha$">$A\in\alpha$</span> проведём <span class="math-inline" data-tex="$a\subset\alpha$">$a\subset\alpha$</span> через <span class="math-inline" data-tex="$A$">$A$</span> и плоскость <span class="math-inline" data-tex="$\beta\perp a$">$\beta\perp a$</span> через <span class="math-inline" data-tex="$A$">$A$</span>.</li>
+
+      <li style="margin-block:4px">В <span class="math-inline" data-tex="$\beta$">$\beta$</span> проведём <span class="math-inline" data-tex="$b$">$b$</span> через <span class="math-inline" data-tex="$A$">$A$</span> перпендикулярно <span class="math-inline" data-tex="$c=\alpha\cap\beta$">$c=\alpha\cap\beta$</span>. Тогда <span class="math-inline" data-tex="$b\perp a$">$b\perp a$</span> и <span class="math-inline" data-tex="$b\perp c$">$b\perp c$</span>, значит, <span class="math-inline" data-tex="$b\perp\alpha$">$b\perp\alpha$</span>.</li>
+
+      <li style="margin-block:4px">Для <span class="math-inline" data-tex="$A\notin\alpha$">$A\notin\alpha$</span> проведём через <span class="math-inline" data-tex="$A$">$A$</span> прямую направления уже построенного перпендикуляра.</li>
+
+      <li style="margin-block:4px">Единственность доказана в § 4.4.</li>
+
+    </ol>
+  </article>
+
+</section>
+
+<section class="geometry-theorem-group">
+  <h2>§ 4.6. Теорема о трёх перпендикулярах</h2>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Теорема о трёх перпендикулярах. Прямая <span class="math-inline" data-tex="$m$">$m$</span> в плоскости перпендикулярна наклонной <span class="math-inline" data-tex="$a$">$a$</span> тогда и только тогда, когда она перпендикулярна её ортогональной проекции <span class="math-inline" data-tex="$a_1$">$a_1$</span>.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Из точки <span class="math-inline" data-tex="$A\in a$">$A\in a$</span> вне плоскости опустим перпендикуляр <span class="math-inline" data-tex="$AA_1$">$AA_1$</span>. Прямые <span class="math-inline" data-tex="$a,a_1,AA_1$">$a,a_1,AA_1$</span> лежат в одной плоскости <span class="math-inline" data-tex="$\beta$">$\beta$</span>.</li>
+
+      <li style="margin-block:4px"><span class="math-inline" data-tex="$m\perp AA_1$">$m\perp AA_1$</span>, поскольку <span class="math-inline" data-tex="$m$">$m$</span> лежит в плоскости проекции.</li>
+
+      <li style="margin-block:4px">Если <span class="math-inline" data-tex="$m\perp a_1$">$m\perp a_1$</span>, то по признаку <span class="math-inline" data-tex="$m\perp\beta$">$m\perp\beta$</span>, откуда <span class="math-inline" data-tex="$m\perp a$">$m\perp a$</span>.</li>
+
+      <li style="margin-block:4px">Если <span class="math-inline" data-tex="$m\perp a$">$m\perp a$</span>, то по тому же признаку <span class="math-inline" data-tex="$m\perp\beta$">$m\perp\beta$</span>, откуда <span class="math-inline" data-tex="$m\perp a_1$">$m\perp a_1$</span>.</li>
+
+    </ol>
+  </article>
+
+</section>
+
+<section class="geometry-theorem-group">
+  <h2>§ 4.7. Перпендикулярность плоскостей</h2>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Если <span class="math-inline" data-tex="$\alpha\perp\beta$">$\alpha\perp\beta$</span> и прямая <span class="math-inline" data-tex="$a\subset\alpha$">$a\subset\alpha$</span> перпендикулярна <span class="math-inline" data-tex="$c=\alpha\cap\beta$">$c=\alpha\cap\beta$</span>, то <span class="math-inline" data-tex="$a\perp\beta$">$a\perp\beta$</span>.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Через <span class="math-inline" data-tex="$O=a\cap c$">$O=a\cap c$</span> в <span class="math-inline" data-tex="$\beta$">$\beta$</span> проведём <span class="math-inline" data-tex="$b\perp c$">$b\perp c$</span>.</li>
+
+      <li style="margin-block:4px">По определению <span class="math-inline" data-tex="$a\perp b$">$a\perp b$</span>. Прямая <span class="math-inline" data-tex="$a$">$a$</span> перпендикулярна двум пересекающимся прямым <span class="math-inline" data-tex="$b,c$">$b,c$</span> плоскости <span class="math-inline" data-tex="$\beta$">$\beta$</span>, поэтому <span class="math-inline" data-tex="$a\perp\beta$">$a\perp\beta$</span>.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Если <span class="math-inline" data-tex="$\alpha\perp\beta$">$\alpha\perp\beta$</span>, перпендикуляр к <span class="math-inline" data-tex="$\beta$">$\beta$</span> через любую точку <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> лежит в <span class="math-inline" data-tex="$\alpha$">$\alpha$</span>.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Через данную точку в <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> проведём <span class="math-inline" data-tex="$l\perp(\alpha\cap\beta)$">$l\perp(\alpha\cap\beta)$</span>.</li>
+
+      <li style="margin-block:4px">По предыдущему свойству <span class="math-inline" data-tex="$l\perp\beta$">$l\perp\beta$</span>. По единственности это искомый перпендикуляр.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Если две пересекающиеся плоскости перпендикулярны третьей, то линия их пересечения перпендикулярна третьей.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Через точку линии пересечения проведём перпендикуляр к третьей плоскости.</li>
+
+      <li style="margin-block:4px">По предыдущему свойству он лежит в обеих плоскостях, то есть совпадает с их линией пересечения.</li>
+
+    </ol>
+  </article>
+
+  <article class="term term-row" style="display:block; margin-block:12px; padding:16px; border:1px solid var(--line, var(--pdf-line)); border-radius:12px">
+    <h3 class="serif" style="margin:0 0 8px">Признак перпендикулярности плоскостей. Если <span class="math-inline" data-tex="$\alpha$">$\alpha$</span> содержит прямую <span class="math-inline" data-tex="$a\perp\beta$">$a\perp\beta$</span>, то <span class="math-inline" data-tex="$\alpha\perp\beta$">$\alpha\perp\beta$</span>.</h3>
+    <p style="margin:0 0 4px"><strong>Доказательство</strong></p>
+    <ol class="conspect-list" style="margin:0; padding-inline-start:1.5em">
+
+      <li style="margin-block:4px">Пусть <span class="math-inline" data-tex="$O=a\cap\beta$">$O=a\cap\beta$</span> и <span class="math-inline" data-tex="$c=\alpha\cap\beta$">$c=\alpha\cap\beta$</span>. Тогда <span class="math-inline" data-tex="$a\perp c$">$a\perp c$</span>.</li>
+
+      <li style="margin-block:4px">В <span class="math-inline" data-tex="$\beta$">$\beta$</span> проведём через <span class="math-inline" data-tex="$O$">$O$</span> прямую <span class="math-inline" data-tex="$b\perp c$">$b\perp c$</span>. Так как <span class="math-inline" data-tex="$a\perp\beta$">$a\perp\beta$</span>, получаем <span class="math-inline" data-tex="$a\perp b$">$a\perp b$</span>.</li>
+
+      <li style="margin-block:4px">Прямые <span class="math-inline" data-tex="$a$">$a$</span> и <span class="math-inline" data-tex="$b$">$b$</span> перпендикулярны ребру <span class="math-inline" data-tex="$c$">$c$</span> и образуют прямой угол. Следовательно, <span class="math-inline" data-tex="$\alpha\perp\beta$">$\alpha\perp\beta$</span>.</li>
+
+    </ol>
+  </article>
+
+</section>
+
+
+</main>
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span class="site-footer__brand">Глоссарий.</span>
+    <nav class="site-footer__nav" aria-label="Навигация в подвале">
+      <a href="/glossary/physics/">Физика</a>
+      <a href="/glossary/geom/">Геометрия</a>
+    </nav>
+  </div>
+</footer>
+<script defer src="/glossary/static/katex/katex.min.js"></script>
+<script defer src="/glossary/static/katex/auto-render.min.js"></script>
+<script defer src="/glossary/static/style-menu.js?v=14"></script>
+<script>
+window.glossaryRenderMath = function (root) {
+  if (!window.renderMathInElement) return;
+  window.renderMathInElement(root || document.body, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "\\[", right: "\\]", display: true },
+      { left: "$", right: "$", display: false },
+      { left: "\\(", right: "\\)", display: false }
+    ],
+    ignoredClasses: ["no-katex"],
+    throwOnError: false,
+    strict: "ignore",
+    trust: false
+  });
+};
+document.addEventListener("DOMContentLoaded", function () {
+  window.glossaryRenderMath(document.body);
+});
+</script>
+</body>
+</html>
