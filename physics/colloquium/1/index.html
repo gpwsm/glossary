@@ -427,6 +427,7 @@
     <span class="colloquium-topic">Основные положения молекулярно-кинетической теории</span>
   </h1>
 </div>
+<button type="button" class="btn colloquium-print" onclick="printColloquiumTicket()">Печать билета</button>
 <article class="conspect-article colloquium-article">
 
 
@@ -655,6 +656,17 @@ $\vec l$ – вектор, проведённый от отрицательно�
 В область $r&lt;r_1$ частица попасть не может, так как в ней потенциальная энергия больше полной, значит кинетическая меньше 0, а такого быть не может.</p>
 <p>Во втором случае молекула будет находится в потенциальной яме. Она будет колебаться между точками поворота $r_2$ и $r_3$, при этом молекулы перейдут в связанное состояние. Чтобы разделить систему на 2 независимые частицы необходимо увеличить полную энергию до значения большего 0.</p>
 </article>
+<script>
+async function printColloquiumTicket() {
+  const images = document.querySelectorAll('.colloquium-article img');
+  await Promise.all(Array.from(images, image => {
+    image.loading = 'eager';
+    return image.decode().catch(() => {});
+  }));
+  window.print();
+}
+</script>
+
 
 </main>
 <footer class="site-footer">

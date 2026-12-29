@@ -427,6 +427,7 @@
     <span class="colloquium-topic">Закон Дальтона и влажность воздуха</span>
   </h1>
 </div>
+<button type="button" class="btn colloquium-print" onclick="printColloquiumTicket()">Печать билета</button>
 <article class="conspect-article colloquium-article">
   <p>Закон Дальтона. Влажность атмосферного воздуха. Измерение влажности.</p>
 
@@ -498,6 +499,17 @@ $$\varphi=\frac{p}{p_{\text{н}}}\cdot100\%=\frac{\rho}{\rho_{\text{н}}}\cdot10
 <p>Для человека влажность имеет достаточно большое значение: так как человеческий организм нагревается, ему необходимо охлаждаться. Происходи охлаждения благодаря потоотделению: из потовых желёз выделяются капельки пота, которые испаряются, поглощая тело. При этом тело человека охлаждается.<br>
 Если влажность будет очень большой, то испарения пота будет происходить медленно, и человек будет перегреваться.</p>
 </article>
+<script>
+async function printColloquiumTicket() {
+  const images = document.querySelectorAll('.colloquium-article img');
+  await Promise.all(Array.from(images, image => {
+    image.loading = 'eager';
+    return image.decode().catch(() => {});
+  }));
+  window.print();
+}
+</script>
+
 
 </main>
 <footer class="site-footer">

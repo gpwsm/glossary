@@ -427,6 +427,7 @@
     <span class="colloquium-topic">Тепловые машины, цикл Карно и второе начало термодинамики</span>
   </h1>
 </div>
+<button type="button" class="btn colloquium-print" onclick="printColloquiumTicket()">Печать билета</button>
 <article class="conspect-article colloquium-article">
 
 
@@ -591,6 +592,17 @@ T_1V_1^{\gamma-1}&=T_4V_4^{\gamma-1}
 
 <p>КПД реальных тепловых машин отличается от КПД идеальных тепловых машин из-за потерь энергии. Так КПД паровой турбины должно было бы равняться 62% ($T_1=800\,\text{К}$, $T_2=300\,\text{К}$), но на самом деле оно приблизительно равно 40%. Максимальный КПД – около 44% - имеют ДВС.</p>
 </article>
+<script>
+async function printColloquiumTicket() {
+  const images = document.querySelectorAll('.colloquium-article img');
+  await Promise.all(Array.from(images, image => {
+    image.loading = 'eager';
+    return image.decode().catch(() => {});
+  }));
+  window.print();
+}
+</script>
+
 
 </main>
 <footer class="site-footer">

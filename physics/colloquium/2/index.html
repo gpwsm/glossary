@@ -427,6 +427,7 @@
     <span class="colloquium-topic">Давление идеального газа и основное уравнение МКТ</span>
   </h1>
 </div>
+<button type="button" class="btn colloquium-print" onclick="printColloquiumTicket()">Печать билета</button>
 <article class="conspect-article colloquium-article">
   <p>МКТ идеального газа. Давление идеального газа. Вывод основного уравнения молекулярно-кинетической теории идеального газа.</p>
 
@@ -519,6 +520,17 @@ pV&=\frac{2}{3}N\cdot\frac{m_0\overline{v^2}}{2}\\
 &=\frac{2}{3}N\cdot\overline{W_k}
 \end{aligned}$$</p>
 </article>
+<script>
+async function printColloquiumTicket() {
+  const images = document.querySelectorAll('.colloquium-article img');
+  await Promise.all(Array.from(images, image => {
+    image.loading = 'eager';
+    return image.decode().catch(() => {});
+  }));
+  window.print();
+}
+</script>
+
 
 </main>
 <footer class="site-footer">

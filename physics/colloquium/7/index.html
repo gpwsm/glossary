@@ -427,6 +427,7 @@
     <span class="colloquium-topic">Термодинамическая система и первое начало термодинамики</span>
   </h1>
 </div>
+<button type="button" class="btn colloquium-print" onclick="printColloquiumTicket()">Печать билета</button>
 <article class="conspect-article colloquium-article">
   <p>Термодинамическая система и её параметры. Постулаты термодинамики. Внутренняя энергия. Распределение энергии по степеням свободы. Количество теплоты. Работа в термодинамике. Первое начало термодинамики.</p>
 
@@ -709,6 +710,17 @@ $$
 <p><strong>Первой начало термодинамики:</strong> количество теплоты, переданное ТДС в результате теплообмена, идёт на приращение её внутренней энергии, а также на работу, совершаемую газом над внешними телами.</p>
 $$Q=\Delta U+A$$
 </article>
+<script>
+async function printColloquiumTicket() {
+  const images = document.querySelectorAll('.colloquium-article img');
+  await Promise.all(Array.from(images, image => {
+    image.loading = 'eager';
+    return image.decode().catch(() => {});
+  }));
+  window.print();
+}
+</script>
+
 
 </main>
 <footer class="site-footer">

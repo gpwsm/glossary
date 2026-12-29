@@ -427,6 +427,7 @@
     <span class="colloquium-topic">Изопроцессы и уравнение Менделеева — Клапейрона</span>
   </h1>
 </div>
+<button type="button" class="btn colloquium-print" onclick="printColloquiumTicket()">Печать билета</button>
 <article class="conspect-article colloquium-article">
   <p>Изопроцессы в газах. Уравнение Менделеева-Клапейрона состояния идеального газа.</p>
 
@@ -540,6 +541,17 @@ $$
 $$\boxed{pV=\nu RT}$$
 <p><strong>Физический смысл универсальной газовой постоянной:</strong> работа, которую совершает 1 моль идеального газ при изобарном расширении при нагревании на 1 К.</p>
 </article>
+<script>
+async function printColloquiumTicket() {
+  const images = document.querySelectorAll('.colloquium-article img');
+  await Promise.all(Array.from(images, image => {
+    image.loading = 'eager';
+    return image.decode().catch(() => {});
+  }));
+  window.print();
+}
+</script>
+
 
 </main>
 <footer class="site-footer">

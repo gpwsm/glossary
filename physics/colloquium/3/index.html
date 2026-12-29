@@ -427,6 +427,7 @@
     <span class="colloquium-topic">Модель идеального газа и опыт Штерна</span>
   </h1>
 </div>
+<button type="button" class="btn colloquium-print" onclick="printColloquiumTicket()">Печать билета</button>
 <article class="conspect-article colloquium-article">
 
 
@@ -642,6 +643,17 @@ f(v)=\frac{\Delta N}{N\Delta v}\\
   </div>
 </div>
 </article>
+<script>
+async function printColloquiumTicket() {
+  const images = document.querySelectorAll('.colloquium-article img');
+  await Promise.all(Array.from(images, image => {
+    image.loading = 'eager';
+    return image.decode().catch(() => {});
+  }));
+  window.print();
+}
+</script>
+
 
 </main>
 <footer class="site-footer">

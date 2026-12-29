@@ -427,6 +427,7 @@
     <span class="colloquium-topic">Реальные газы и фазовые переходы</span>
   </h1>
 </div>
+<button type="button" class="btn colloquium-print" onclick="printColloquiumTicket()">Печать билета</button>
 <article class="conspect-article colloquium-article">
 
 
@@ -591,6 +592,17 @@ T_{\mathrm{crit}}=\dfrac{8a}{27bR}
   <p>При переходе из одного агрегатного состояния в другое происходит <strong>фазовый переход первого рода</strong> – переход из одной фазы в другую с поглощением или выделением тепла.</p>
 </div>
 </article>
+<script>
+async function printColloquiumTicket() {
+  const images = document.querySelectorAll('.colloquium-article img');
+  await Promise.all(Array.from(images, image => {
+    image.loading = 'eager';
+    return image.decode().catch(() => {});
+  }));
+  window.print();
+}
+</script>
+
 
 </main>
 <footer class="site-footer">

@@ -427,6 +427,7 @@
     <span class="colloquium-topic">Первое начало термодинамики в изопроцессах</span>
   </h1>
 </div>
+<button type="button" class="btn colloquium-print" onclick="printColloquiumTicket()">Печать билета</button>
 <article class="conspect-article colloquium-article">
 
 
@@ -534,6 +535,17 @@ pV&=\nu RT\\
 \Rightarrow T^\gamma p^{1-\gamma}=\mathrm{const}_3
 \end{gathered}$$</p>
 </article>
+<script>
+async function printColloquiumTicket() {
+  const images = document.querySelectorAll('.colloquium-article img');
+  await Promise.all(Array.from(images, image => {
+    image.loading = 'eager';
+    return image.decode().catch(() => {});
+  }));
+  window.print();
+}
+</script>
+
 
 </main>
 <footer class="site-footer">

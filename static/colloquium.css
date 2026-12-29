@@ -93,3 +93,25 @@
 @media (max-width: 440px) {
   .colloquium-row .colloquium-status { display: none; }
 }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  html, body, body.public { background: white !important; color: black !important; }
+  body.public::before, .site-header, .site-footer, .skip-content,
+  .back-link, .colloquium-print { display: none !important; }
+  body.public > .wrap { max-width: none; margin: 0; padding: 0; }
+  .realm-hero, .colloquium-article {
+    color: black !important;
+    background: white !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  .realm-hero::before, .realm-hero::after { display: none !important; }
+  .colloquium-topic { color: black !important; max-width: none; }
+  .colloquium-article h2, .colloquium-article h3 { break-after: avoid; }
+  .colloquium-figure { break-inside: avoid; }
+  .colloquium-media { display: block; }
+  .colloquium-media .colloquium-figure { max-width: 300px; margin: 8px auto; }
+  .colloquium-table-scroll, .katex-display { overflow: visible !important; }
+  .colloquium-table { font-size: 9pt; }
+}
