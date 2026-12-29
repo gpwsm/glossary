@@ -446,64 +446,34 @@
 Теперь найдём зависимость этого давления от некоторых параметров газа.</p>
 
 <h2 class="conspect-h">Вывод основного уравнения МКТ.</h2>
-<div class="colloquium-media" style="--figure-width:180px; --figure-mobile-width:180px">
-  <figure class="colloquium-figure">
-    <img src="/glossary/static/colloquium/ticket-2/elastic-collision.png" width="217" height="164" loading="lazy" alt="Упругий удар частицы газа о стенку сосуда.">
-  </figure>
-  <div>
-    <p>$$F\Delta t=\Delta P$$</p>
-    <p>$F_{\mathrm{удар}}\Delta t=2m_0v_x$ – на одну частицу</p>
-    <p>$$F_{\mathrm{удар}}=\frac{2m_0v_x}{\Delta t}$$</p>
-  </div>
-</div>
-<div class="colloquium-media" style="--figure-width:180px; --figure-mobile-width:180px">
-  <figure class="colloquium-figure">
-    <img src="/glossary/static/colloquium/ticket-2/gas-layer.png" width="186" height="216" loading="lazy" alt="Слой газа толщиной vₓΔt перед стенкой.">
-  </figure>
-  <p>Пусть $\Delta t=\lambda/v$, тогда о стенку ударятся все молекулы, находящиеся от стенки не дальше $v_x\Delta t$ и летящие к ней.</p>
-</div>
 <ol class="conspect-list">
   <li>
-    $$\begin{gathered}
-    \Delta V=|v_x|\Delta t\cdot S\\
-    \Delta N=n\cdot\Delta V\\
-    =n|v_x|\Delta t\cdot S\\
-    \Delta N=\Delta N_{\leftarrow}+\Delta N_{\rightarrow}\\
-    \Rightarrow\Delta N_{\rightarrow}=\frac{\Delta N}{2}\\
-    =\frac{nv_x\Delta t\cdot S}{2}
-    \end{gathered}$$
+    <p><strong>Импульс при ударе о стенку.</strong> При упругом ударе молекулы с проекцией скорости $v_{ix}>0$ её импульс меняется на $-2m_0v_{ix}$. Стенка получает импульс:</p>
+    <p>$$\Delta p_i=2m_0v_{ix}$$</p>
   </li>
   <li>
-    $$\begin{gathered}
-    F_{\mathrm{удар}}\Delta t=\Delta N_{\rightarrow}\cdot 2m_0v_x\\
-    F_{\mathrm{удар}}=\frac{nv_x\Delta t S\cdot 2m_0v_x}{2}\\
-    =m_0nv_x^2 S\\
-    p=\frac{F_{\mathrm{давл}}}{S}
-    =\frac{m_0nv_x^2 S}{S}\\
-    =m_0nv_x^2
-    \end{gathered}$$
+    <p><strong>Давление газа.</strong> Пусть $n_i$ — концентрация молекул с модулем проекции скорости $v_{ix}$. К стенке движется половина из них. За время $\Delta t$ стенки площадью $S$ достигнет:</p>
+    <p>$$\Delta N_i=\frac12 n_i v_{ix}\Delta t\,S$$</p>
+    <p>Суммируя импульсы по группам скоростей, получаем:</p>
+    <p>$$\begin{aligned}
+    \Delta p&=\sum_i 2m_0v_{ix}\Delta N_i\\
+    &=m_0S\Delta t\sum_i n_i v_{ix}^{\,2}
+    \end{aligned}$$</p>
+    <p>$$\begin{aligned}
+    p&=\frac{F}{S}=\frac{\Delta p}{S\Delta t}\\
+    &=m_0\sum_i n_i v_{ix}^{\,2}
+    =m_0n\overline{v_x^2}
+    \end{aligned}$$</p>
   </li>
   <li>
-    $$\begin{cases}
-    v_1^2=v_{1x}^2+v_{1z}^2+v_{1y}^2\\
-    \dots\\
-    v_N^2=v_{Nx}^2+v_{Nz}^2+v_{Ny}^2
-    \end{cases}$$
-    <p>$\overline{v_x^2}=\overline{v_y^2}=\overline{v_z^2}$ (равновероятность)</p>
+    <p><strong>Основное уравнение МКТ.</strong> Движение молекул равновероятно по всем направлениям:</p>
+    <p>$$\overline{v_x^2}=\overline{v_y^2}=\overline{v_z^2}$$</p>
+    <p>$$\overline{v^2}
+    =\overline{v_x^2}+\overline{v_y^2}+\overline{v_z^2}
+    =3\overline{v_x^2}$$</p>
+    <p>$$\boxed{p=\frac13 m_0n\overline{v^2}}$$</p>
   </li>
 </ol>
-<p>$$\begin{aligned}
-\overline{v^2}
-&=\frac{v_1^2+\ldots+v_N^2}{N}\\
-&=\frac{\begin{gathered}
-\bigl(v_{1x}^2+\ldots+v_{1z}^2\bigr)+\ldots\\
-+\bigl(v_{Nx}^2+\ldots+v_{Ny}^2\bigr)
-\end{gathered}}{N}\\
-&=\overline{v_x^2}+\overline{v_y^2}+\overline{v_z^2}\\
-&=3\overline{v_x^2}=3\overline{v_y^2}=3\overline{v_z^2}
-\end{aligned}$$</p>
-<p>$$\overline{v_x^2}=\frac{1}{3}\overline{v^2}$$</p>
-<p>$$\boxed{p=\frac{1}{3}m_0n\overline{v^2}}$$</p>
 
 <h3 class="conspect-h">Другие формы записи</h3>
 <p>$n$ – концентрация, $n=\frac{N}{V}$</p>
