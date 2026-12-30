@@ -97,7 +97,7 @@
   @page { size: A4; margin: 14mm; }
   html, body, body.public { background: white !important; color: black !important; }
   body.public::before, .site-header, .site-footer, .skip-content,
-  .back-link, .colloquium-print { display: none !important; }
+  .back-link { display: none !important; }
   body.public > .wrap { max-width: none; margin: 0; padding: 0; }
   .realm-hero, .colloquium-article {
     color: black !important;
@@ -113,5 +113,68 @@
   .colloquium-media { display: block; }
   .colloquium-media .colloquium-figure { max-width: 300px; margin: 8px auto; }
   .colloquium-table-scroll, .katex-display { overflow: visible !important; }
-  .colloquium-table { font-size: 9pt; }
 }
+
+.colloquium-print-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin: 16px 0;
+}
+.colloquium-print-controls label {
+  display: grid;
+  gap: 4px;
+}
+.colloquium-print-controls select {
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px;
+}
+.colloquium-sheet {
+  display: contents;
+}
+.colloquium-pdf-host {
+  position: fixed;
+  inset: 0 auto auto -10000px;
+  width: 182mm;
+}
+.colloquium-pdf-sheet {
+  display: block;
+  background: white;
+}
+@media print {
+  .colloquium-print-controls, .colloquium-pdf-host { display: none !important; }
+  .colloquium-sheet { display: block; zoom: var(--ticket-scale, 1); }
+  .colloquium-sheet .colloquium-article,
+  .colloquium-sheet .colloquium-table { font-size: var(--ticket-font, 11pt); }
+}
+.colloquium-pdf-sheet .realm-hero,
+.colloquium-pdf-sheet .colloquium-article {
+  color: black !important;
+  background: white !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+.colloquium-pdf-sheet .realm-hero::before,
+.colloquium-pdf-sheet .realm-hero::after { display: none !important; }
+.colloquium-pdf-sheet .colloquium-topic { color: black; max-width: none; }
+.colloquium-pdf-sheet {
+  --pdf-font: calc(var(--ticket-font, 11pt) * var(--ticket-scale, 1));
+  --text: #111;
+  --text-dim: #222;
+  --line: #bbb;
+  --amber: #555;
+}
+.colloquium-pdf-sheet .colloquium-article,
+.colloquium-pdf-sheet .colloquium-table { font-size: var(--pdf-font); }
+.colloquium-pdf-sheet h1 { font-size: calc(21pt * var(--ticket-scale, 1)); }
+.colloquium-pdf-sheet .colloquium-topic { font-size: calc(15pt * var(--ticket-scale, 1)); }
+.colloquium-pdf-sheet .colloquium-article h2 { font-size: 1.35em; }
+.colloquium-pdf-sheet .colloquium-article h3 { font-size: 1.15em; }
+.colloquium-pdf-sheet .colloquium-media { display: block; }
+.colloquium-pdf-sheet .colloquium-figure { max-width: min(100%, calc(300px * var(--ticket-scale, 1))); margin: 8px auto; }
