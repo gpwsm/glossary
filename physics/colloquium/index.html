@@ -425,7 +425,11 @@
   <h1 class="serif">Физика — Коллоквиум</h1>
   <p class="muted">Билеты по физике</p>
 </div>
-<ol class="topic-list colloquium-list" aria-label="Билеты">
+<section class="trainer"><h2>Тренажёр билетов</h2><p>Выберите билет, изучайте его по частям и пересказывайте по памяти.</p>
+<label>Билет <select id="trainer-ticket"></select></label> <button class="btn" id="trainer-start">Начать</button>
+<p id="trainer-status" role="status"></p><div id="trainer-work" hidden><h3 id="trainer-heading"></h3><p id="trainer-instruction"></p>
+<div id="trainer-content" class="conspect-article colloquium-article"></div>
+<p><button class="btn" id="trainer-back">Назад</button> <button class="btn" id="trainer-next">Далее</button></p></div></section><ol class="topic-list colloquium-list" aria-label="Билеты">
 
   <li>
     <a class="topic-link" href="/glossary/physics/colloquium/1/">
@@ -584,6 +588,7 @@
   </li>
 
 </ol>
+<script defer src="/glossary/static/colloquium-trainer.js"></script>
 
 </main>
 <footer class="site-footer">

@@ -189,3 +189,6 @@
   width: var(--ticket-image-size, 100%);
   margin-inline: auto;
 }
+
+.trainer { padding: 22px; margin: 20px 0; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.trainer select { max-width: 100%; padding: 8px; margin: 4px 8px; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
