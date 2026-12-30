@@ -178,3 +178,14 @@
 .colloquium-pdf-sheet .colloquium-article h3 { font-size: 1.15em; }
 .colloquium-pdf-sheet .colloquium-media { display: block; }
 .colloquium-pdf-sheet .colloquium-figure { max-width: min(100%, calc(300px * var(--ticket-scale, 1))); margin: 8px auto; }
+
+@media print {
+  .colloquium-sheet .colloquium-figure img {
+    width: var(--ticket-image-size, 100%);
+    margin-inline: auto;
+  }
+}
+.colloquium-pdf-sheet .colloquium-figure img {
+  width: var(--ticket-image-size, 100%);
+  margin-inline: auto;
+}

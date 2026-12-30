@@ -2,11 +2,13 @@ const ticketControls = document.querySelector('.colloquium-print-controls');
 const ticketSheet = document.querySelector('.colloquium-sheet');
 const ticketScale = ticketControls.querySelector('[name="scale"]');
 const ticketFont = ticketControls.querySelector('[name="font"]');
+const ticketImageSize = ticketControls.querySelector('[name="image-size"]');
 const ticketStatus = ticketControls.querySelector('[role="status"]');
 
 function applyTicketSettings() {
   ticketSheet.style.setProperty('--ticket-scale', Number(ticketScale.value) / 100);
   ticketSheet.style.setProperty('--ticket-font', ticketFont.value + 'pt');
+  ticketSheet.style.setProperty('--ticket-image-size', ticketImageSize.value + '%');
 }
 
 async function prepareTicket() {
